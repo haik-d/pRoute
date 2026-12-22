@@ -2,12 +2,12 @@
 
 把蛋白质结构预测的形态带到 PCB 板级：布局进来，布通概率、拥塞热点、每器件置信度出去；基序锁定关键器件，集成采样生成多候选，硬指标自洽过滤，LLM 做风险解释、改板策略与迭代终止判断。参加嘉立创 EDA「AI 驱动硬件开发工具生态热身赛」（AI Agent 赛道），范围 20–60 器件、2 层板为主。
 
-当前状态（2026-12-22）：原型验证阶段。集成生成、LLM 决策、EDA 写回闭环已在真实板/实机上跑通；拥塞预测 U-Net 第二版（PCBench 全量 1016 块折外）已明确打过 RUDY（Pearson 0.294 vs 0.147），但离 0.5 阈值还远；库存选型已做（11 位置每位置 ≥3 候选，经济型换料费 ¥40–60 vs 只看单价 ¥160）；置信度对齐与自洽过滤已在单板上测完，密板补测后过滤分数与布通率方向反了（第 4、5 项，部分）。逐项数字见下面验收表，未达的明说未达。
+当前状态（2026-12-22）：原型验证阶段。集成生成、LLM 决策、EDA 写回闭环已在真实板/实机上跑通；拥塞预测 U-Net 第三版已把 32×32 热点区域定为正式评估口径（v2 全量折外 Pearson 0.484 / AUC 0.742，RUDY 同口径 0.301 / 0.644），base32 + net class 单折 128 逐格 0.305 / 0.720，离阈值仍远（第 2 项未达）；库存选型已做（11 位置每位置 ≥3 候选，经济型换料费 ¥40–60 vs 只看单价 ¥160）；置信度对齐与自洽过滤已在单板上测完，密板补测后过滤分数与布通率方向反了（第 4、5 项，部分）。逐项数字见下面验收表，未达的明说未达。
 
 ## 目录
 
 - `tests/` 3 个可运行案例（盲测折叠 / 预测+决策 mock / 异常处理），纯标准库，见 `tests/README.md`
-- `experiments/` 原型代码：`ensemble_sampler.py` 集成采样、`self_consistency_filter.py` 全实布过滤与置信度对齐、`shrink_board.py` 板框缩放做密板、`llm_decision.py` LLM 决策层、`schematic_baseline.py` / `candidate_benchmark.py` 原理图段表格模型、`dsn_features.py` + `train_layout_unet.py` 布局段 U-Net 第一版、`dsn_features_v2.py` + `train_layout_unet_v2.py` 第二版（PCBench 全量）、`eda_loop/` 嘉立创 EDA 实机闭环、`inventory_selection.py` 库存感知选型
+- `experiments/` 原型代码：`ensemble_sampler.py` 集成采样、`self_consistency_filter.py` 全实布过滤与置信度对齐、`shrink_board.py` 板框缩放做密板、`llm_decision.py` LLM 决策层、`schematic_baseline.py` / `candidate_benchmark.py` 原理图段表格模型、`dsn_features.py` + `train_layout_unet.py` 布局段 U-Net 第一版、`dsn_features_v2.py` + `train_layout_unet_v2.py` 第二版（PCBench 全量）、`eval_coarse_grid.py` 粗网格正式口径评估、`netclass_features.py` + `train_layout_unet_v3.py` 第三版（base32 + net class 单折）、`eda_loop/` 嘉立创 EDA 实机闭环、`inventory_selection.py` 库存感知选型
 - `notes/` 每步的实测报告（方法、数字、卡点、复现命令）
 - `research/` 论文、数据集、比赛规则调研
 
@@ -18,7 +18,7 @@
 | # | 目标 | 阈值 | 当前实测 | 状态 |
 |---|---|---|---|---|
 | 1 | 网表解析与基序锁定 | 锁定 3 个关键器件，全部候选中位置朝向不变 | 真实板 4 个安装孔锁定、20 候选不变；案例 A 合成板同验 20/20 | ✅ 达标 |
-| 2 | 预测段（拥塞图） | Pearson ≥0.5，热点 ROC-AUC ≥0.85 且优于 RUDY，单板推理 ≤2s | PCBench 全量过滤后 1016 块 4 折折外：U-Net Pearson 0.294、AUC 0.715，97.8% 的板赢 RUDY（0.147 / 0.615）；单板推理 16ms（8-TTA 137ms）达标。Pearson/AUC 离阈值仍远；32×32 粗网格 Pearson 0.471。见 `notes/布局段UNet第二版.md` | ❌ 未达 |
+| 2 | 预测段（拥塞图） | Pearson ≥0.5，热点 ROC-AUC ≥0.85 且优于 RUDY，单板推理 ≤2s | 128 逐格：v2 全量 1016 块 4 折折外 Pearson 0.294、AUC 0.715（RUDY 0.147 / 0.615）；v3 base32 + net class 单折（fold 0，254 块）0.305 / 0.720，同折 v2 0.298 / 0.717。32×32 正式口径（热点区域，板内格平均，入选 ≥半块在板内）：v2 折外 0.484 / 0.742，RUDY 同口径 0.301 / 0.644，预测 top10% 块捕获 22.9% 铜皮；v3 单折 0.497 / 0.748。单板推理 v3 33ms（8-TTA 240ms）达标。两种口径 Pearson/AUC 均未到阈值，32 口径 AUC 差 0.108。见 `notes/布局段UNet第三版.md` | ❌ 未达 |
 | 3 | 集成生成盲测 | 20 候选至少 1 个合法化后 DRC 0 违规，总线长中位 ≤人工 1.5 倍 | 真实板（40 器件）20/20 几何零违规，HPWL 中位 0.96× 人工；抽 3 候选 Freerouting 实布 3/3 布通，实布线长中位 1.44×。仅 1 块偏宽松通孔板，几何口径非嘉立创 DRC | ✅ 达标（单板） |
 | 4 | 置信度校准 | 高置信组与人工距离显著小于低置信组，给可靠性图与 ECE，温度缩放后优于缩放前 | 对称对齐（D4＋等价器件交换）后位置标准差均值 15.2→13.8mm，置信度与到人工距离 Spearman −0.41→−0.55（p=0.0007）；高置信组到人工 16.2mm vs 低置信组 24.4mm（p=0.0012）；ECE 0.104（原始 0.168），可靠性表在报告内；温度缩放样本内 ECE 不降、留一法更差。单板 34 器件 | 🟡 部分 |
 | 5 | 自洽过滤 | 过滤分数与实际布通率正相关并报系数，过滤后布通率高于未过滤 | 原板 20/20 布通测不了相关性；板框缩到 0.80（占用率 39.7%→62.1%）密板补测：17/20 全布通、2 个差 1/3 条、1 个超时，组合分与布通率 Spearman +0.54（p=0.047，正号=分数越差布通率越高，方向反了），组合分前 5 布通率 79.6% vs 未过滤 94.6%、后 5 为 100%；线长过滤仍有效，前 5 平均线长 634mm vs 未过滤 730mm。见 `notes/密板布通率过滤.md` | 🟡 部分 |
