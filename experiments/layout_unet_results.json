@@ -1,0 +1,237 @@
+{
+ "n_boards": 12,
+ "params": 212273,
+ "epochs": 40,
+ "folds": [
+  [
+   "LeeChee_1800",
+   "Planet_Vocab",
+   "1-Wire-Wing-pcb_1-Wire_Wing"
+  ],
+  [
+   "perfplusplus_Ard-perf++",
+   "SPEX_HAB_Mainboard_Hardware_Power",
+   "prog-cc-100mA_prog-cc-100mA"
+  ],
+  [
+   "59pct_keyboard",
+   "Microdox-PCB_pcbbackup",
+   "ottawa-badges-2016_ottawa-badge-tagger-2016"
+  ],
+  [
+   "iotuz-esp32-hardware_IoTuz",
+   "FMCW_RADAR_Radar RF",
+   "Arduino-Theremin_arduino-theremin-v1"
+  ]
+ ],
+ "train_seconds": 1266,
+ "unet": {
+  "pearson": {
+   "mean": 0.19890314472549764,
+   "min": 0.023627344471275725,
+   "max": 0.32592153826316
+  },
+  "hotspot_auc": {
+   "mean": 0.642670055521829,
+   "min": 0.5291267571973156,
+   "max": 0.7517059288017371
+  },
+  "mae": {
+   "mean": 0.16314013923207918,
+   "min": 0.08350379019975662,
+   "max": 0.34477367997169495
+  }
+ },
+ "rudy": {
+  "pearson": {
+   "mean": 0.1964958996529217,
+   "min": 0.060690364827133386,
+   "max": 0.3343802544062823
+  },
+  "hotspot_auc": {
+   "mean": 0.6389724017865833,
+   "min": 0.5114604119246758,
+   "max": 0.7247049153249837
+  },
+  "mae": {
+   "mean": 0.2529360832025607,
+   "min": 0.07306590676307678,
+   "max": 0.6045302748680115
+  }
+ },
+ "pin_density": {
+  "pearson": {
+   "mean": 0.11026009412260461,
+   "min": -0.2910836035456019,
+   "max": 0.35631126497016763
+  },
+  "hotspot_auc": {
+   "mean": 0.5263508457734524,
+   "min": 0.3312621644523254,
+   "max": 0.6199365976012327
+  },
+  "mae": {
+   "mean": 0.1585839157924056,
+   "min": 0.05480455234646797,
+   "max": 0.3983723521232605
+  }
+ },
+ "per_board": [
+  {
+   "board": "1-Wire-Wing-pcb_1-Wire_Wing",
+   "unet": {
+    "pearson": 0.2735012412675887,
+    "hotspot_auc": 0.7517059288017371,
+    "mae": 0.09368600696325302
+   },
+   "rudy": {
+    "pearson": 0.28545846094450533,
+    "hotspot_auc": 0.7175824175824176,
+    "mae": 0.1110089123249054
+   }
+  },
+  {
+   "board": "59pct_keyboard",
+   "unet": {
+    "pearson": 0.24484155811998315,
+    "hotspot_auc": 0.6307412607392295,
+    "mae": 0.10106377303600311
+   },
+   "rudy": {
+    "pearson": 0.3343802544062823,
+    "hotspot_auc": 0.7247049153249837,
+    "mae": 0.6045302748680115
+   }
+  },
+  {
+   "board": "Arduino-Theremin_arduino-theremin-v1",
+   "unet": {
+    "pearson": 0.023627344471275725,
+    "hotspot_auc": 0.5291267571973156,
+    "mae": 0.1184057891368866
+   },
+   "rudy": {
+    "pearson": 0.060690364827133386,
+    "hotspot_auc": 0.5114604119246758,
+    "mae": 0.08101246505975723
+   }
+  },
+  {
+   "board": "FMCW_RADAR_Radar RF",
+   "unet": {
+    "pearson": 0.19929356243898674,
+    "hotspot_auc": 0.6713555566173747,
+    "mae": 0.21124102175235748
+   },
+   "rudy": {
+    "pearson": 0.17954472436634705,
+    "hotspot_auc": 0.6273407212347305,
+    "mae": 0.2450038343667984
+   }
+  },
+  {
+   "board": "LeeChee_1800",
+   "unet": {
+    "pearson": 0.32592153826316,
+    "hotspot_auc": 0.7128545719251889,
+    "mae": 0.10738323628902435
+   },
+   "rudy": {
+    "pearson": 0.13722680940863635,
+    "hotspot_auc": 0.6239375140552088,
+    "mae": 0.41879305243492126
+   }
+  },
+  {
+   "board": "Microdox-PCB_pcbbackup",
+   "unet": {
+    "pearson": 0.10704101836271036,
+    "hotspot_auc": 0.5982145211413504,
+    "mae": 0.18546001613140106
+   },
+   "rudy": {
+    "pearson": 0.1285770370477591,
+    "hotspot_auc": 0.6003584336469113,
+    "mae": 0.2779892385005951
+   }
+  },
+  {
+   "board": "Planet_Vocab",
+   "unet": {
+    "pearson": 0.1636422507678227,
+    "hotspot_auc": 0.6463508046489083,
+    "mae": 0.17797011137008667
+   },
+   "rudy": {
+    "pearson": 0.15950418395331772,
+    "hotspot_auc": 0.6775856767945184,
+    "mae": 0.16421668231487274
+   }
+  },
+  {
+   "board": "SPEX_HAB_Mainboard_Hardware_Power",
+   "unet": {
+    "pearson": 0.2966691379257097,
+    "hotspot_auc": 0.6623031535481816,
+    "mae": 0.2165149450302124
+   },
+   "rudy": {
+    "pearson": 0.2168768585900796,
+    "hotspot_auc": 0.6171069970404615,
+    "mae": 0.21330715715885162
+   }
+  },
+  {
+   "board": "iotuz-esp32-hardware_IoTuz",
+   "unet": {
+    "pearson": 0.2592911930658252,
+    "hotspot_auc": 0.6527843123460102,
+    "mae": 0.11517463624477386
+   },
+   "rudy": {
+    "pearson": 0.2908281293631109,
+    "hotspot_auc": 0.7051066612533571,
+    "mae": 0.31909915804862976
+   }
+  },
+  {
+   "board": "ottawa-badges-2016_ottawa-badge-tagger-2016",
+   "unet": {
+    "pearson": 0.1839474823083842,
+    "hotspot_auc": 0.6567934301917486,
+    "mae": 0.08350379019975662
+   },
+   "rudy": {
+    "pearson": 0.1974316996652035,
+    "hotspot_auc": 0.6580991367716537,
+    "mae": 0.07306590676307678
+   }
+  },
+  {
+   "board": "perfplusplus_Ard-perf++",
+   "unet": {
+    "pearson": 0.2413342110242207,
+    "hotspot_auc": 0.623486495570982,
+    "mae": 0.34477367997169495
+   },
+   "rudy": {
+    "pearson": 0.24839159599314467,
+    "hotspot_auc": 0.6003573807908831,
+    "mae": 0.32143059372901917
+   }
+  },
+  {
+   "board": "prog-cc-100mA_prog-cc-100mA",
+   "unet": {
+    "pearson": 0.06772719869030475,
+    "hotspot_auc": 0.576323873533921,
+    "mae": 0.20250466465950012
+   },
+   "rudy": {
+    "pearson": 0.11904067726954055,
+    "hotspot_auc": 0.6040285550191996,
+    "mae": 0.20577572286128998
+   }
+  }
+ ]
+}
