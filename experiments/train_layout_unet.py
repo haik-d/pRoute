@@ -21,7 +21,7 @@ except ImportError:
 
 torch.set_num_threads(2)
 SEED = 20261222
-EPOCHS, BATCH, LR, BASE = 60, 8, 2e-3, 16
+EPOCHS, BATCH, LR, BASE = 40, 8, 2e-3, 16
 LOG_CH = [0, 1, 2, 3, 5, 6]  # 密度类通道 log1p; 4 禁布 / 7 容量原样
 
 # ---------- 指标 (numpy, 无 sklearn 依赖) ----------
@@ -109,17 +109,17 @@ def dihedral(x, y, m, k):
 def train_fold(X, Yt, W, M, tr, te, epochs=EPOCHS):
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
-    mu = np.stack([X[tr][:, c][M[tr]].mean() for c in range(8)])
-    sd = np.stack([X[tr][:, c][M[tr]].std() + 1e-6 for c in range(8)])
-    Xn = (X - mu[None, :, None, None]) / sd[None, :, None, None]
+    mu = np.stack([X[tr][:, c][M[tr] > 0].mean() for c in range(8)])
+    sd = np.stack([X[tr][:, c][M[tr] > 0].std() + 1e-6 for c in range(8)])
+    Xn = ((X - mu[None, :, None, None]) / sd[None, :, None, None]).astype(np.float32)
     model = UNet()
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
-    steps_per_epoch = math.ceil(len(tr) * 24 / BATCH)
+    steps_per_epoch = math.ceil(len(tr) * 16 / BATCH)
     sched = torch.optim.lr_scheduler.OneCycleLR(
         opt, LR, total_steps=epochs * steps_per_epoch)
     for ep in range(epochs):
         model.train()
-        idx = rng.choice(tr, size=len(tr) * 24)
+        idx = rng.choice(tr, size=len(tr) * 16)
         ks = rng.integers(0, 8, size=len(idx))
         for s in range(0, len(idx), BATCH):
             xb, yb, wb, mb = [], [], [], []
