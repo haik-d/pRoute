@@ -1,0 +1,26 @@
+{
+ "features": [
+  "layers",
+  "signal_layers",
+  "log_nets",
+  "log_comps",
+  "log_pins",
+  "log_conn",
+  "log_area_cm2",
+  "log_long_mm",
+  "aspect",
+  "smd_ratio",
+  "comp_density",
+  "pin_density",
+  "net_density",
+  "conn_density",
+  "pins_per_comp",
+  "pins_per_net",
+  "conn_per_net",
+  "conn_per_area_layer",
+  "pin_per_area_layer",
+  "area_per_pin"
+ ],
+ "count": 20,
+ "note": "原理图阶段全局特征, 定义见 schematic_baseline.py / candidate_benchmark.py features()"
+}

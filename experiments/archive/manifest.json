@@ -1,0 +1,53 @@
+{
+ "selected_model": "random_forest",
+ "selection_rule": "max OOF AUC on non-Tier-A subset, tie-break full AUC",
+ "ranking": [
+  "random_forest",
+  "hgb",
+  "lightgbm",
+  "logreg",
+  "mlp"
+ ],
+ "n_boards": 1156,
+ "pos_rate": 0.7517301038062284,
+ "label": "Freerouting 2.5.0 plain, latest run per board, unrouted_connections==0",
+ "data_source": "freerouting benchmarks.jsonl (PCBench)",
+ "cv": "StratifiedKFold(5, shuffle=True, random_state=42), OOF metrics",
+ "features": [
+  "layers",
+  "signal_layers",
+  "log_nets",
+  "log_comps",
+  "log_pins",
+  "log_conn",
+  "log_area_cm2",
+  "log_long_mm",
+  "aspect",
+  "smd_ratio",
+  "comp_density",
+  "pin_density",
+  "net_density",
+  "conn_density",
+  "pins_per_comp",
+  "pins_per_net",
+  "conn_per_net",
+  "conn_per_area_layer",
+  "pin_per_area_layer",
+  "area_per_pin"
+ ],
+ "model_file": {
+  "name": "model.pkl",
+  "bytes": 12766149,
+  "sha256": "9e54a42b893f16757855812b63c094cc56e01b01a85a5b5d35b397055d9bba69",
+  "note": "local only, not pushed to git (see .gitignore)"
+ },
+ "full_fit_time_s": 1.906899403999887,
+ "versions": {
+  "python": "3.12.3",
+  "sklearn": "1.10.0",
+  "numpy": "2.5.5",
+  "lightgbm": "4.7.0",
+  "shap": "0.54.1"
+ },
+ "reproduce": "python experiments/candidate_benchmark.py <benchmarks.jsonl> --out experiments/archive"
+}

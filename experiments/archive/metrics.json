@@ -1,0 +1,216 @@
+{
+ "results": {
+  "logreg": {
+   "auc": 0.8290758330894175,
+   "acc": 0.7975778546712803,
+   "brier": 0.1383655913086982,
+   "logloss": 0.43623379527965594,
+   "ece": 0.02064922967016296,
+   "auc_fold_mean": 0.8307948799851829,
+   "auc_fold_sd": 0.02728622947318709,
+   "auc_non_tier_a": 0.7460169562662637,
+   "acc_non_tier_a": 0.6813655761024182,
+   "train_time_5fold_s": 0.36258825499953673,
+   "params": "StandardScaler + LogisticRegression(C=1.0)"
+  },
+  "random_forest": {
+   "auc": 0.8417881901981934,
+   "acc": 0.8062283737024222,
+   "brier": 0.13147991870399903,
+   "logloss": 0.4083319155580481,
+   "ece": 0.027714637664334935,
+   "auc_fold_mean": 0.8441416546114656,
+   "auc_fold_sd": 0.029637167472340426,
+   "auc_non_tier_a": 0.7656089985729875,
+   "acc_non_tier_a": 0.6955903271692745,
+   "train_time_5fold_s": 6.948684026000592,
+   "params": "RandomForest(500 trees, min_samples_leaf=2)"
+  },
+  "hgb": {
+   "auc": 0.8331455515771663,
+   "acc": 0.801038062283737,
+   "brier": 0.1497581453774114,
+   "logloss": 0.52219016966029,
+   "ece": 0.10525504726812251,
+   "auc_fold_mean": 0.8356519473234438,
+   "auc_fold_sd": 0.02957896672868144,
+   "auc_non_tier_a": 0.7640980441534458,
+   "acc_non_tier_a": 0.6941678520625889,
+   "train_time_5fold_s": 3.2430113680011345,
+   "params": "HistGradientBoosting(300 iter, lr=0.05, leaves=31, min_leaf=20, L2=1.0)"
+  },
+  "mlp": {
+   "auc": 0.8268665573389253,
+   "acc": 0.7897923875432526,
+   "brier": 0.13979458934940636,
+   "logloss": 0.428285132088969,
+   "ece": 0.038630094341778116,
+   "auc_fold_mean": 0.8304929482952155,
+   "auc_fold_sd": 0.019811430768315687,
+   "auc_non_tier_a": 0.745051624276001,
+   "acc_non_tier_a": 0.662873399715505,
+   "train_time_5fold_s": 0.4291578660013329,
+   "params": "StandardScaler + MLP(64,32; alpha=1.0, early_stopping)"
+  },
+  "lightgbm": {
+   "auc": 0.828149621295654,
+   "acc": 0.7975778546712803,
+   "brier": 0.15719573197364975,
+   "logloss": 0.5809709410477484,
+   "ece": 0.12311494183489019,
+   "auc_fold_mean": 0.8300601206553093,
+   "auc_fold_sd": 0.029787120403463506,
+   "auc_non_tier_a": 0.7602535045748342,
+   "acc_non_tier_a": 0.6941678520625889,
+   "train_time_5fold_s": 5.602961003000928,
+   "params": "LGBM(400 trees, lr=0.05, leaves=31, min_child=20, lambda=1.0)"
+  }
+ },
+ "selected": "random_forest",
+ "permutation_importance": {
+  "log_pins": 0.015306422169463516,
+  "smd_ratio": 0.01496425522853273,
+  "log_conn": 0.012345028918213666,
+  "log_comps": 0.006138136586865017,
+  "log_nets": 0.005797218274161446,
+  "area_per_pin": 0.0054063873895502604,
+  "pin_per_area_layer": 0.004669038758843054,
+  "pin_density": 0.004373991908053076,
+  "conn_density": 0.004110772114476053,
+  "aspect": 0.0034375012435034916,
+  "conn_per_area_layer": 0.0027401852857373487,
+  "comp_density": 0.0025841186145769512,
+  "log_long_mm": 0.002392943242823171,
+  "net_density": 0.0022159571753276406,
+  "pins_per_net": 0.001893609720497409,
+  "conn_per_net": 0.0015253325223781424,
+  "log_area_cm2": 0.0008942806798084347,
+  "pins_per_comp": 0.0005358518283249492,
+  "signal_layers": -7.428865671999408e-05,
+  "layers": -0.00022189005857598868
+ },
+ "shap": {
+  "available": true,
+  "model": "random_forest",
+  "global_mean_abs": {
+   "log_conn": 0.03967485113191706,
+   "log_pins": 0.03863847550112795,
+   "area_per_pin": 0.02784963089735564,
+   "pin_density": 0.026297360760586648,
+   "smd_ratio": 0.022740449129056053,
+   "conn_density": 0.022439105111119604,
+   "log_nets": 0.02190032373549626,
+   "log_comps": 0.020235857911512684,
+   "pin_per_area_layer": 0.01871091167848911,
+   "conn_per_area_layer": 0.01610406936739129,
+   "net_density": 0.012660357904018283,
+   "comp_density": 0.012072672821837795,
+   "log_long_mm": 0.011868261013548674,
+   "aspect": 0.01028368675903552,
+   "log_area_cm2": 0.010250357894361212,
+   "pins_per_net": 0.009844209533035725,
+   "pins_per_comp": 0.00922342230399054,
+   "conn_per_net": 0.007802705422859574,
+   "layers": 0.00041007234261316954,
+   "signal_layers": 0.00038890686319412686
+  },
+  "local": {
+   "highest_pred": {
+    "board": "PCBench/Eggbot-Spherebot-polargraph-Controller_eggbot-spherebot-polargraph-controller/unrouted.dsn",
+    "y": 1,
+    "pred": 1.0,
+    "top": [
+     {
+      "feature": "log_conn",
+      "value": 4.060443010546419,
+      "shap": 0.03205344057646391
+     },
+     {
+      "feature": "smd_ratio",
+      "value": 0.0,
+      "shap": 0.026703419298923458
+     },
+     {
+      "feature": "area_per_pin",
+      "value": 0.3796875,
+      "shap": 0.026608945696129285
+     },
+     {
+      "feature": "pin_density",
+      "value": 2.633744855967078,
+      "shap": 0.026571616312859172
+     },
+     {
+      "feature": "pin_per_area_layer",
+      "value": 1.316872427983539,
+      "shap": 0.022074624805076184
+     }
+    ]
+   },
+   "median_pred": {
+    "board": "PCBench/Protoboard-DIP-for-CHIP_chip-dip-protoboard/unrouted.dsn",
+    "y": 1,
+    "pred": 0.9021333333333335,
+    "top": [
+     {
+      "feature": "smd_ratio",
+      "value": 0.0,
+      "shap": 0.06987141332973487
+     },
+     {
+      "feature": "log_conn",
+      "value": 4.51085950651685,
+      "shap": 0.030325357754237142
+     },
+     {
+      "feature": "log_long_mm",
+      "value": 4.026422545736642,
+      "shap": 0.026198298313012777
+     },
+     {
+      "feature": "log_pins",
+      "value": 5.616771097666572,
+      "shap": -0.022256255289365732
+     },
+     {
+      "feature": "pins_per_comp",
+      "value": 2.2644628099173554,
+      "shap": 0.01879977405239307
+     }
+    ]
+   },
+   "lowest_pred": {
+    "board": "PCBench/HACK_hack/unrouted.dsn",
+    "y": 0,
+    "pred": 0.03593333333333334,
+    "top": [
+     {
+      "feature": "area_per_pin",
+      "value": 0.04982758620689655,
+      "shap": -0.10649372537864142
+     },
+     {
+      "feature": "pin_density",
+      "value": 20.069204152249135,
+      "shap": -0.1007294181962848
+     },
+     {
+      "feature": "conn_density",
+      "value": 14.53287197231834,
+      "shap": -0.08544303689067731
+     },
+     {
+      "feature": "pin_per_area_layer",
+      "value": 10.034602076124568,
+      "shap": -0.07848289523642654
+     },
+     {
+      "feature": "conn_per_area_layer",
+      "value": 7.26643598615917,
+      "shap": -0.0686118080527893
+     }
+    ]
+   }
+  }
+ }
+}
