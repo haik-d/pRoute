@@ -1,0 +1,109 @@
+{
+ "project": "pRoute-eda-loop-1797900826",
+ "eda": "JLCEDA Pro V4.1.128.eafc08c8 HALF_OFFLINE",
+ "components": 24,
+ "nets": 15,
+ "pins": 58,
+ "schematic_drc_after_reopen_activate": 0,
+ "pcb_import": "importChanges(undefined,true)=True, 24 comps, 15 nets",
+ "baseline": {
+  "hpwl_mm": 441.3,
+  "rudy": {
+   "rudy_mean": 0.078,
+   "rudy_p90": 0.2035,
+   "rudy_p99": 0.3669,
+   "rudy_max": 0.5846,
+   "frac_cells_rudy_gt_0.20": 0.1056,
+   "frac_cells_rudy_gt_0.35": 0.0238
+  },
+  "hotspot0": {
+   "x_mm": 22.97,
+   "y_mm": 14.22,
+   "radius_mm": 2.0,
+   "severity": 0.614,
+   "rudy_peak": 0.585,
+   "nearby_refs": [
+    "R6",
+    "R7",
+    "R8",
+    "R12",
+    "C6",
+    "C7",
+    "C8"
+   ]
+  },
+  "proxy": 0.888,
+  "pcb_drc": {
+   "Clearance Error": 7,
+   "Connection Error": 58
+  }
+ },
+ "decision": {
+  "strategy": "local_move",
+  "risk": "medium 0.55",
+  "iteration": "continue",
+  "llm_calls": 1,
+  "model": "deepseek-flash",
+  "prompt_tokens": 4376,
+  "completion_tokens": 7571,
+  "latency_s": 39.67,
+  "balance_cny_before_after": [
+   11.87,
+   11.87
+  ],
+  "targets": [
+   "R7",
+   "R8",
+   "C7",
+   "C8",
+   "R5",
+   "R6",
+   "R11",
+   "C6"
+  ]
+ },
+ "after_writeback": {
+  "hpwl_mm": 437.0,
+  "rudy": {
+   "rudy_mean": 0.0769,
+   "rudy_p90": 0.2057,
+   "rudy_p99": 0.3326,
+   "rudy_max": 0.3783,
+   "frac_cells_rudy_gt_0.20": 0.1069,
+   "frac_cells_rudy_gt_0.35": 0.0009
+  },
+  "hotspot0": {
+   "x_mm": 25.16,
+   "y_mm": 15.16,
+   "radius_mm": 2.0,
+   "severity": 0.532,
+   "rudy_peak": 0.378,
+   "nearby_refs": [
+    "R3",
+    "R12",
+    "C7"
+   ]
+  },
+  "proxy": 0.944,
+  "pcb_drc": {
+   "Clearance Error": 0,
+   "Connection Error": 58
+  }
+ },
+ "timings_s": {
+  "doctor": 0.79,
+  "open_headless": 1.47,
+  "createProject": 2.28,
+  "device_search_10_terms": 3.87,
+  "place_sch_24": 7.7,
+  "move_sch_24": 1.54,
+  "wire_43": 1.57,
+  "import_first_try_fail": 5.82,
+  "activate_sch_drc_import": 8.04,
+  "pcb_read_drc": 1.42,
+  "baseline_write24_drc": 2.14,
+  "llm_decision": 39.67,
+  "writeback8_drc_save": 1.93,
+  "close_session": 0.86
+ }
+}
