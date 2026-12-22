@@ -198,6 +198,10 @@ def filter_scores(sampler, state):
         "signal_hpwl_mm": round(sampler.hpwl(state, signal_only=True), 2),
         "weighted_hpwl_mm": round(sampler.hpwl(state, weighted=True), 2),
         "mst_crossings": mst_crossings(sampler, state),
+        # geometric (bbox clearance / board edge) violations of the
+        # placement itself; zero on loose boards, nonzero once the
+        # sampler can no longer legalise a dense board
+        "geometric_violations": len(sampler.geometric_violations(state)),
     }
     scores.update(congestion_scores(sampler, state))
     return scores
@@ -531,6 +535,14 @@ def main(argv=None):
     ap.add_argument("--freerouting-jar", required=True)
     ap.add_argument("--timeout", type=float, default=240)
     ap.add_argument("--reroute", action="store_true")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="parallel Freerouting processes (wall times then "
+                         "reflect shared CPU and are not comparable to "
+                         "sequential runs)")
+    ap.add_argument("--filter-only", action="store_true",
+                    help="skip human-reference routing and the confidence "
+                         "part; for boards whose stored placement is not a "
+                         "valid human layout (e.g. a shrunk outline)")
     ap.add_argument("--out")
     args = ap.parse_args(argv)
 
@@ -573,11 +585,14 @@ def main(argv=None):
     for sub in ("dsn", "ses", "logs"):
         (work / sub).mkdir(parents=True, exist_ok=True)
     jobs = [(f"seed{c['seed']}", c["state"]) for c in candidates]
-    jobs.append(("human", human_state))
+    if not args.filter_only:
+        jobs.append(("human", human_state))
     timing_path = work / "timing.json"
     timing = json.loads(timing_path.read_text()) if timing_path.exists() else {}
     routing = {}
-    for tag, state in jobs:
+
+    def route_job(job):
+        tag, state = job
         dsn = work / "dsn" / f"{tag}.dsn"
         if tag == "human":
             dsn.write_text(Path(args.dsn).read_text(errors="ignore"))
@@ -588,7 +603,6 @@ def main(argv=None):
                         args.timeout, args.reroute)
         if run["wall_s"] is not None:
             timing[tag] = run["wall_s"]
-            timing_path.write_text(json.dumps(timing, indent=2))
         elif tag in timing:
             run["wall_s"] = timing[tag]  # wall time of the original run
         entry = dict(run)
@@ -603,7 +617,19 @@ def main(argv=None):
             entry["completion"] = round(1 - entry["unrouted"] / base, 4)
         routing[tag] = entry
         print(f"routed {tag}: {entry}", flush=True)
+        return tag, entry
 
+    if args.jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            for tag, entry in pool.map(route_job, jobs):
+                routing[tag] = entry
+    else:
+        for job in jobs:
+            tag, entry = route_job(job)
+            routing[tag] = entry
+
+    timing_path.write_text(json.dumps(timing, indent=2))
     for c in candidates:
         c["routing"] = routing[f"seed{c['seed']}"]
     score_keys = list(candidates[0]["scores"])
@@ -637,7 +663,8 @@ def main(argv=None):
         def agg(key, fn):
             vals = [c["routing"][key] for c in subset
                     if c["routing"].get(key) is not None]
-            return round(fn(vals), 2) if vals else None
+            digits = 4 if key == "completion" else 2
+            return round(fn(vals), digits) if vals else None
         return {
             "seeds": [c["seed"] for c in subset],
             "n": len(subset),
@@ -661,6 +688,30 @@ def main(argv=None):
     oracle = sorted(candidates,
                     key=lambda c: c["routing"].get("routed_length_mm") or 1e9)
     filtering["oracle_top5_by_routed_length"] = subset_stats(oracle[:5])
+    oracle_c = sorted(candidates,
+                      key=lambda c: -(c["routing"].get("completion") or 0))
+    filtering["oracle_top5_by_completion"] = subset_stats(oracle_c[:5])
+
+    if args.filter_only:
+        result = {
+            "board": board.name,
+            "board_size_mm": [round(board.width, 2), round(board.height, 2)],
+            "d4_symmetry_of_locked_parts": d4_ok,
+            "router": {"optimizer_enabled": False,
+                       "timeout_s": args.timeout, "jobs": args.jobs,
+                       "human_reference": None},
+            "candidates": [{"seed": c["seed"], "scores": c["scores"],
+                            "routing": c["routing"]} for c in candidates],
+            "correlations_filter_score_vs_outcome": correlations,
+            "filtering": filtering,
+            "confidence": None,
+        }
+        print(json.dumps({k: v for k, v in result.items()
+                          if k != "candidates"}, indent=2, ensure_ascii=False))
+        if args.out:
+            Path(args.out).write_text(json.dumps(result, indent=2,
+                                                 ensure_ascii=False))
+        return 0
 
     # ---- symmetry-aligned confidence
     classes = equivalent_classes(board, sampler.movable)
