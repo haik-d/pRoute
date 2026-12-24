@@ -1,0 +1,179 @@
+{"type": "DOCHEAD", "id": "fp1", "ticket": 1}||{"docType": "FOOTPRINT", "title": "SOIC8"}|
+{"type": "PAD", "id": "pad1", "ticket": 1}||{"num": "1", "centerX": -74.80314960629921, "centerY": -50.0, "layerId": 1}|
+{"type": "PAD", "id": "pad2", "ticket": 1}||{"num": "2", "centerX": -74.80314960629921, "centerY": -25.0, "layerId": 1}|
+{"type": "PAD", "id": "pad3", "ticket": 1}||{"num": "3", "centerX": -74.80314960629921, "centerY": 0.0, "layerId": 1}|
+{"type": "PAD", "id": "pad4", "ticket": 1}||{"num": "4", "centerX": -74.80314960629921, "centerY": 25.0, "layerId": 1}|
+{"type": "PAD", "id": "pad5", "ticket": 1}||{"num": "5", "centerX": 74.80314960629921, "centerY": -50.0, "layerId": 1}|
+{"type": "PAD", "id": "pad6", "ticket": 1}||{"num": "6", "centerX": 74.80314960629921, "centerY": -25.0, "layerId": 1}|
+{"type": "PAD", "id": "pad7", "ticket": 1}||{"num": "7", "centerX": 74.80314960629921, "centerY": 0.0, "layerId": 1}|
+{"type": "PAD", "id": "pad8", "ticket": 1}||{"num": "8", "centerX": 74.80314960629921, "centerY": 25.0, "layerId": 1}|
+{"type": "DOCHEAD", "id": "pcb1", "ticket": 1}||{"docType": "PCB", "title": "sample"}|
+{"type": "POLY", "id": "outline", "ticket": 1}||{"layerId": 11, "points": [[0, 0], [2362.2047244094488, 0], [2362.2047244094488, 1574.8031496062993], [0, 1574.8031496062993]]}|
+{"type": "COMPONENT", "id": "U1", "ticket": 1}||{"positionX": 282.44638718174366, "positionY": 287.25109700796355, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U2", "ticket": 1}||{"positionX": 581.7410978423544, "positionY": 197.310298364722, "angle": 90, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U3", "ticket": 1}||{"positionX": 1000.6174563182402, "positionY": 218.41069397634934, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U4", "ticket": 1}||{"positionX": 1373.479460168744, "positionY": 226.9302045596153, "angle": 270, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U5", "ticket": 1}||{"positionX": 1783.2753247844819, "positionY": 205.78386944600865, "angle": 90, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U6", "ticket": 1}||{"positionX": 2119.0899961361692, "positionY": 209.58449520982555, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U7", "ticket": 1}||{"positionX": 228.8891998625951, "positionY": 585.2066066378899, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U8", "ticket": 1}||{"positionX": 621.0407639796643, "positionY": 624.4513880423451, "angle": 90, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U9", "ticket": 1}||{"positionX": 1036.5851483742128, "positionY": 644.0034311329722, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U10", "ticket": 1}||{"positionX": 1415.7498419891963, "positionY": 634.1045970333137, "angle": 270, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U11", "ticket": 1}||{"positionX": 1737.477575097153, "positionY": 566.4126702695689, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U12", "ticket": 1}||{"positionX": 2103.819161949747, "positionY": 646.1936238831796, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U13", "ticket": 1}||{"positionX": 244.72882778492868, "positionY": 1001.8869969612931, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U14", "ticket": 1}||{"positionX": 591.6491253514166, "positionY": 974.2218444127642, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U15", "ticket": 1}||{"positionX": 940.5531405800755, "positionY": 980.9622974540085, "angle": 270, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U16", "ticket": 1}||{"positionX": 1334.3692648397068, "positionY": 976.1182234625933, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U17", "ticket": 1}||{"positionX": 1693.1709446120192, "positionY": 993.893412033982, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U18", "ticket": 1}||{"positionX": 2106.6413586962135, "positionY": 992.2701906852407, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U19", "ticket": 1}||{"positionX": 230.13657433424984, "positionY": 1304.775198745403, "angle": 180, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U20", "ticket": 1}||{"positionX": 662.696328878127, "positionY": 1289.7790847423742, "angle": 90, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U21", "ticket": 1}||{"positionX": 1023.1929678002823, "positionY": 1301.3670636091326, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U22", "ticket": 1}||{"positionX": 1349.9601973724466, "positionY": 1314.1534442093696, "angle": 0, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U23", "ticket": 1}||{"positionX": 1776.8537578569362, "positionY": 1259.814672575891, "angle": 270, "layerId": 1, "attrs": {}}|
+{"type": "COMPONENT", "id": "U24", "ticket": 1}||{"positionX": 2146.5611475235823, "positionY": 1275.8378663567262, "angle": 270, "layerId": 1, "attrs": {}}|
+{"type": "PAD_NET", "id": "U4", "ticket": 1}||{"padNum": "2", "padNet": "NET0", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "2", "padNet": "NET0", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U6", "ticket": 1}||{"padNum": "3", "padNet": "NET0", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "5", "padNet": "NET0", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U3", "ticket": 1}||{"padNum": "8", "padNet": "NET1", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "2", "padNet": "NET1", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "1", "padNet": "NET1", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "6", "padNet": "NET1", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "4", "padNet": "NET2", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "1", "padNet": "NET2", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "4", "padNet": "NET2", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "6", "padNet": "NET3", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "7", "padNet": "NET3", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "4", "padNet": "NET3", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "7", "padNet": "NET3", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "8", "padNet": "NET4", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U7", "ticket": 1}||{"padNum": "6", "padNet": "NET4", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "2", "padNet": "NET4", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U19", "ticket": 1}||{"padNum": "3", "padNet": "NET4", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "4", "padNet": "NET5", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U12", "ticket": 1}||{"padNum": "2", "padNet": "NET5", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U10", "ticket": 1}||{"padNum": "2", "padNet": "NET5", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "8", "padNet": "NET6", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U2", "ticket": 1}||{"padNum": "1", "padNet": "NET6", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "7", "padNet": "NET6", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U12", "ticket": 1}||{"padNum": "1", "padNet": "NET6", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "2", "padNet": "NET7", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U7", "ticket": 1}||{"padNum": "2", "padNet": "NET7", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "6", "padNet": "NET8", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U16", "ticket": 1}||{"padNum": "8", "padNet": "NET8", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "5", "padNet": "NET8", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "6", "padNet": "NET8", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "8", "padNet": "NET9", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "8", "padNet": "NET9", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U4", "ticket": 1}||{"padNum": "1", "padNet": "NET9", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U1", "ticket": 1}||{"padNum": "5", "padNet": "NET9", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "2", "padNet": "NET10", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "1", "padNet": "NET10", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "6", "padNet": "NET10", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "7", "padNet": "NET10", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U4", "ticket": 1}||{"padNum": "4", "padNet": "NET11", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "2", "padNet": "NET11", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "6", "padNet": "NET11", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "7", "padNet": "NET12", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "8", "padNet": "NET12", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "3", "padNet": "NET12", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "5", "padNet": "NET12", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U19", "ticket": 1}||{"padNum": "7", "padNet": "NET13", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U2", "ticket": 1}||{"padNum": "4", "padNet": "NET13", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U4", "ticket": 1}||{"padNum": "3", "padNet": "NET14", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U6", "ticket": 1}||{"padNum": "2", "padNet": "NET14", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "7", "padNet": "NET14", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "8", "padNet": "NET15", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U10", "ticket": 1}||{"padNum": "2", "padNet": "NET15", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U16", "ticket": 1}||{"padNum": "8", "padNet": "NET15", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "4", "padNet": "NET16", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "4", "padNet": "NET16", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "7", "padNet": "NET16", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "5", "padNet": "NET16", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U7", "ticket": 1}||{"padNum": "7", "padNet": "NET17", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U12", "ticket": 1}||{"padNum": "4", "padNet": "NET17", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "2", "padNet": "NET18", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U3", "ticket": 1}||{"padNum": "7", "padNet": "NET18", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "5", "padNet": "NET18", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "5", "padNet": "NET18", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "5", "padNet": "NET19", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U19", "ticket": 1}||{"padNum": "8", "padNet": "NET19", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "2", "padNet": "NET19", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "1", "padNet": "NET20", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "7", "padNet": "NET20", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U16", "ticket": 1}||{"padNum": "4", "padNet": "NET20", "padId": "pad4"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "2", "padNet": "NET20", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U6", "ticket": 1}||{"padNum": "7", "padNet": "NET21", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U23", "ticket": 1}||{"padNum": "1", "padNet": "NET21", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U9", "ticket": 1}||{"padNum": "6", "padNet": "NET21", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "5", "padNet": "NET21", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "1", "padNet": "NET22", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U12", "ticket": 1}||{"padNum": "2", "padNet": "NET22", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "6", "padNet": "NET22", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "1", "padNet": "NET23", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U3", "ticket": 1}||{"padNum": "1", "padNet": "NET23", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "8", "padNet": "NET24", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "7", "padNet": "NET24", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "6", "padNet": "NET24", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "6", "padNet": "NET25", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "2", "padNet": "NET25", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "5", "padNet": "NET26", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "3", "padNet": "NET26", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U7", "ticket": 1}||{"padNum": "7", "padNet": "NET27", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "3", "padNet": "NET27", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "3", "padNet": "NET27", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "8", "padNet": "NET27", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "6", "padNet": "NET28", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "1", "padNet": "NET28", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U10", "ticket": 1}||{"padNum": "6", "padNet": "NET29", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "2", "padNet": "NET29", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "8", "padNet": "NET30", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "5", "padNet": "NET30", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "2", "padNet": "NET30", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "5", "padNet": "NET31", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "8", "padNet": "NET31", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "2", "padNet": "NET32", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U2", "ticket": 1}||{"padNum": "3", "padNet": "NET32", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U1", "ticket": 1}||{"padNum": "2", "padNet": "NET33", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U2", "ticket": 1}||{"padNum": "5", "padNet": "NET33", "padId": "pad5"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "7", "padNet": "NET33", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "8", "padNet": "NET34", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "7", "padNet": "NET34", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U9", "ticket": 1}||{"padNum": "3", "padNet": "NET35", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U19", "ticket": 1}||{"padNum": "2", "padNet": "NET35", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "7", "padNet": "NET35", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "7", "padNet": "NET35", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "8", "padNet": "NET36", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U3", "ticket": 1}||{"padNum": "7", "padNet": "NET36", "padId": "pad7"}|
+{"type": "PAD_NET", "id": "U1", "ticket": 1}||{"padNum": "6", "padNet": "NET37", "padId": "pad6"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "1", "padNet": "NET37", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "2", "padNet": "NET38", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U23", "ticket": 1}||{"padNum": "2", "padNet": "NET38", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "2", "padNet": "NET39", "padId": "pad2"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "3", "padNet": "NET39", "padId": "pad3"}|
+{"type": "PAD_NET", "id": "U1", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U2", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U3", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U4", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U5", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U6", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U7", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U8", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U9", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U10", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U11", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U12", "ticket": 1}||{"padNum": "1", "padNet": "GND", "padId": "pad1"}|
+{"type": "PAD_NET", "id": "U13", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U14", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U15", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U16", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U17", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U18", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U19", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U20", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U21", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U22", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U23", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|
+{"type": "PAD_NET", "id": "U24", "ticket": 1}||{"padNum": "8", "padNet": "VCC", "padId": "pad8"}|

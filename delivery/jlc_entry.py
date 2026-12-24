@@ -1,8 +1,9 @@
 """JLCEDA 入口(工具生态): 读 .eprj3 工程目录或 DSN 文件, 输出 triage 判定+置信度+拥塞热点。
 
 用法: python3 jlc_entry.py <工程.eprj3目录|board.dsn> [--png out.png]
-DSN 输入走结构 GBM(44 拥塞特征, data/gbm_struct_model.json, 247 板全量训练,
-OOF AUC 0.812 [0.752,0.863]); .eprj3 目录暂走密度基线并明标。
+DSN 与 .eprj3 工程目录(pcb/*.epcb2)均走结构 GBM(44 拥塞特征,
+data/gbm_struct_model.json, 247 板全量训练, OOF AUC 0.812 [0.752,0.863]);
+.eprj3 解析见 eprj3.py, 失败时回退密度基线并明标。
 共形集按 q=0.716(校准124)。拥塞图为器件密度热图。
 """
 import sys, os, re, json, math
@@ -21,35 +22,39 @@ def parse_dsn(path):
         xs=[p[0] for p in pts] or [0,100]; ys=[p[1] for p in pts] or [0,100]
         area=max((max(xs)-min(xs))*(max(ys)-min(ys)),1.0)
     return comps,nets,area,pts
-def parse_eprj3(path):
-    # .eprj3 为目录: 找 pcb json 统计器件与焊盘(字段随版本变, 容错计数)
-    comps=pins=0; pts=[]
-    for root,_,fs in os.walk(path):
-        for f in fs:
-            if f.endswith(('.json','.eprj3','.pcb')):
-                try: t=open(os.path.join(root,f),errors='ignore').read()
-                except OSError: continue
-                comps+=t.count('"component"')+t.count('"Component"')
-                pins+=t.count('"pad"')+t.count('"Pad"')
-    return comps,pins,10000.0,pts
 def main():
     if len(sys.argv)<2: print(__doc__); return 2
     path=sys.argv[1]
-    comps,pins,area,pts=(parse_eprj3 if os.path.isdir(path) else parse_dsn)(path)
+    is_eprj3=os.path.isdir(path) or path.endswith('.epcb2')
+    if is_eprj3:
+        comps=pins=0; area=10000.0; pts=[]
+    else:
+        comps,pins,area,pts=parse_dsn(path)
     density=pins/(area/100) if area else 0
-    model_name='density-baseline(.eprj3未接结构特征)'
+    model_name='density-baseline(回退)'
     z=0.6-0.55*density; p=1/(1+math.exp(-z))
-    if not os.path.isdir(path):
+    if True:
         try:
-            from struct_features import struct_one
-            _,feats,_,err=struct_one((path,'entry'))
+            from struct_features import struct_one, struct_from_board
+            if is_eprj3:
+                from eprj3 import parse_eprj3
+                board=parse_eprj3(path)
+                comps=len(board['places']); pins=len(board['pin_xy'])
+                pts=list(board['pin_xy'].values())
+                xs=[q[0] for q in board['boundary']]; ys=[q[1] for q in board['boundary']]
+                area=max((max(xs)-min(xs))*(max(ys)-min(ys))/1e6,1.0)  # mm^2
+                density=pins/(area/100) if area else 0
+                feats=struct_from_board(board)
+            else:
+                _,feats,_,err=struct_one((path,'entry'))
+                if feats is None: raise ValueError(err)
             M=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data/gbm_struct_model.json')))
             F=M['init']
             for st in M['stumps']:
                 c=M['features'][st['j']]; v=feats.get(c,0.0)
                 if c in M['log_features']: v=math.log1p(max(v,0.0))
                 F+=M['lr']*(st['lv'] if v<=st['thr'] else st['rv'])
-            p=1/(1+math.exp(-F)); model_name='gbm_struct(44特征,247板训练)'
+            p=1/(1+math.exp(-F)); model_name='gbm_struct(44特征,247板训练)'+(' via .eprj3' if is_eprj3 else ' via DSN')
         except Exception as e:
             model_name=f'density-baseline(结构特征失败:{e})'
     pset='{0,1}' if 1-Q<p<Q else ('{1}' if p>=Q else '{0}')

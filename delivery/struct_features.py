@@ -355,9 +355,16 @@ def struct_one(args):
     path, bid = args
     try:
         b = parse_board(path)
-        ch, mask, grid, meta = features(b)
     except Exception as e:
         return bid, None, None, str(e)
+    try:
+        return bid, struct_from_board(b), None, None
+    except Exception as e:
+        return bid, None, None, str(e)
+
+def struct_from_board(b):
+    """board dict(parse_board 同构) -> 44 结构特征 dict. DSN 与 .eprj3 共用."""
+    ch, mask, grid, meta = features(b)
     layers = max(len(b["layers"]), 1)
     cap = layers / PITCH  # 线/mm
     # RUDY 图 (与 features_board 同口径, 64 网格信号网)
@@ -440,5 +447,5 @@ def struct_one(args):
         f["pin_rudy_at_pin_p90"] = float(np.percentile(rudy[rows, cols], 90))
     except Exception:
         pass
-    return bid, f, None, None
+    return f
 

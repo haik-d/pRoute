@@ -1,0 +1,46 @@
+{
+ "cut_capacity_rule": {
+  "auc": 0.718,
+  "ci95": [
+   0.652,
+   0.779
+  ]
+ },
+ "rudy_overflow_rule": {
+  "auc": 0.6,
+  "ci95": [
+   0.55,
+   0.648
+  ]
+ },
+ "hand_rule_rankavg3": {
+  "auc": 0.804,
+  "ci95": [
+   0.748,
+   0.855
+  ]
+ },
+ "gbm_struct_oof": {
+  "auc": 0.812,
+  "ci95": [
+   0.754,
+   0.864
+  ]
+ },
+ "density_logreg_oof": {
+  "auc": 0.62,
+  "ci95": [
+   0.543,
+   0.689
+  ]
+ },
+ "gbm_minus_hand": {
+  "diff": 0.008,
+  "ci95": [
+   -0.031,
+   0.049
+  ]
+ },
+ "n": 247,
+ "note": "手写规则等权未拟合, 组合事后选定; CI 谱系组聚类 bootstrap"
+}
