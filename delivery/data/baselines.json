@@ -14,10 +14,10 @@
   ]
  },
  "hand_rule_rankavg3": {
-  "auc": 0.804,
+  "auc": 0.807,
   "ci95": [
-   0.748,
-   0.855
+   0.751,
+   0.858
   ]
  },
  "gbm_struct_oof": {
@@ -35,12 +35,97 @@
   ]
  },
  "gbm_minus_hand": {
-  "diff": 0.008,
+  "diff": 0.005,
   "ci95": [
-   -0.031,
-   0.049
+   -0.028,
+   0.037
   ]
  },
+ "combo_distribution": {
+  "n_combos": 13244,
+  "percentiles": {
+   "5": 0.608,
+   "25": 0.661,
+   "50": 0.697,
+   "75": 0.724,
+   "90": 0.758,
+   "95": 0.775,
+   "99": 0.795
+  },
+  "max_auc": 0.815,
+  "max_combo": [
+   "rudy_p99",
+   "pindens_smooth_peak",
+   "cut19_ratio_mean"
+  ],
+  "selected_auc": 0.807,
+  "selected_rank_desc": 16,
+  "selected_percentile": 99.89,
+  "n_combos_ge_0.80": 80
+ },
+ "fold_reselection": {
+  "protocol": "谱系5折x10重复, 折内全组合选优, 测试经训练CDF映射",
+  "oof_auc_mean": 0.767,
+  "oof_auc_sd": 0.014,
+  "oof_auc_per_repeat": [
+   0.771,
+   0.785,
+   0.753,
+   0.774,
+   0.774,
+   0.738,
+   0.762,
+   0.769,
+   0.758,
+   0.785
+  ],
+  "in_fold_selected_train_auc_mean": 0.821,
+  "fixed_hand_combo_oof_auc_mean": 0.807,
+  "chosen_combo_top5": [
+   [
+    [
+     "rudy_p99",
+     "pindens_p99",
+     "pindens_smooth_peak"
+    ],
+    13
+   ],
+   [
+    [
+     "rudy_p99",
+     "pindens_smooth_peak",
+     "cut19_ratio_mean"
+    ],
+    8
+   ],
+   [
+    [
+     "rudy_over_0.5cap_frac",
+     "pindens_smooth_peak",
+     "cut19_ratio_p90"
+    ],
+    5
+   ],
+   [
+    [
+     "pinrudy_peak",
+     "pindens_smooth_peak",
+     "cut19_ratio_p90"
+    ],
+    3
+   ],
+   [
+    [
+     "rudy_p95",
+     "rudy_overflow_p95",
+     "pindens_smooth_peak"
+    ],
+    3
+   ]
+  ],
+  "n_distinct_chosen": 20,
+  "hand_combo_chosen_times": 0
+ },
  "n": 247,
- "note": "手写规则等权未拟合, 组合事后选定; CI 谱系组聚类 bootstrap"
+ "note": "手写规则等权未拟合, 组合事后选定; 秩为并列平均秩(旧版未处理并列得 0.804, 已修正); CI 谱系组聚类 bootstrap"
 }
