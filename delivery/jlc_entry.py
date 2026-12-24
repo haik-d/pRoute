@@ -1,12 +1,12 @@
 """JLCEDA 入口(工具生态): 读 .eprj3 工程目录或 DSN 文件, 输出 triage 判定+置信度+拥塞热点。
 
 用法: python3 jlc_entry.py <工程.eprj3目录|board.dsn> [--png out.png]
-现状: 解析器件/引脚/板框算密度类结构特征, 用密度基线系数出概率, 共形集按 q=0.718。
-结构 GBM 权重未打包进本入口(特征管线在 experiments), 概率口径明标 density-baseline,
-不冒充 0.812 模型。拥塞图为引脚密度热图(numpy+可选 matplotlib)。
+DSN 输入走结构 GBM(44 拥塞特征, data/gbm_struct_model.json, 247 板全量训练,
+OOF AUC 0.812 [0.752,0.863]); .eprj3 目录暂走密度基线并明标。
+共形集按 q=0.716(校准124)。拥塞图为器件密度热图。
 """
 import sys, os, re, json, math
-Q=0.718
+Q=0.716
 def parse_dsn(path):
     t=open(path,errors='ignore').read()
     pins=len(re.findall(r'\(pin\s',t)); comps=len(re.findall(r'\(component\s',t)); nets=len(re.findall(r'\(net\s',t))
@@ -36,14 +36,27 @@ def main():
     if len(sys.argv)<2: print(__doc__); return 2
     path=sys.argv[1]
     comps,pins,area,pts=(parse_eprj3 if os.path.isdir(path) else parse_dsn)(path)
-    density=pins/(area/100) if area else 0  # 连接/cm2, 与管线同口径
-    # 密度基线逻辑回归近似系数(与管线 density_logreg 同方向, 截距按基率47.8%校准)
+    density=pins/(area/100) if area else 0
+    model_name='density-baseline(.eprj3未接结构特征)'
     z=0.6-0.55*density; p=1/(1+math.exp(-z))
+    if not os.path.isdir(path):
+        try:
+            from struct_features import struct_one
+            _,feats,_,err=struct_one((path,'entry'))
+            M=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data/gbm_struct_model.json')))
+            F=M['init']
+            for st in M['stumps']:
+                c=M['features'][st['j']]; v=feats.get(c,0.0)
+                if c in M['log_features']: v=math.log1p(max(v,0.0))
+                F+=M['lr']*(st['lv'] if v<=st['thr'] else st['rv'])
+            p=1/(1+math.exp(-F)); model_name='gbm_struct(44特征,247板训练)'
+        except Exception as e:
+            model_name=f'density-baseline(结构特征失败:{e})'
     pset='{0,1}' if 1-Q<p<Q else ('{1}' if p>=Q else '{0}')
     advice={'{0,1}':'不确定: 快速档先跑, 失败优先升级高努力','{1}':'快速档大概率成功','{0}':'快速档大概率失败, 直接高努力或改布局'}[pset]
     print(json.dumps({'input':path,'components':comps,'pins':pins,'density':round(density,3),
       'p_fast_success':round(p,3),'confidence_0_100':round(p*100,1),'conformal_set':pset,
-      'triage_advice':advice,'model':'density-baseline(非结构GBM)','q':Q},ensure_ascii=False,indent=1))
+      'triage_advice':advice,'model':model_name,'q':Q},ensure_ascii=False,indent=1))
     if '--png' in sys.argv and pts:
         try:
             import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

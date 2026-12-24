@@ -1,0 +1,156 @@
+{
+ "mondrian": {
+  "q_global": 0.716,
+  "global_test_coverage": 0.911,
+  "global_test_n": 123,
+  "tiers": {
+   "low": {
+    "cal_n": 44,
+    "test_n": 38,
+    "q_mondrian": 0.75,
+    "coverage_global_q": 0.816,
+    "coverage_mondrian": 0.816,
+    "coverage_mondrian_ci95_groupboot": [
+     0.676,
+     0.943
+    ],
+    "set_size_mondrian": 1.5
+   },
+   "mid": {
+    "cal_n": 41,
+    "test_n": 41,
+    "q_mondrian": 0.617,
+    "coverage_global_q": 0.951,
+    "coverage_mondrian": 0.854,
+    "coverage_mondrian_ci95_groupboot": [
+     0.737,
+     0.953
+    ],
+    "set_size_mondrian": 1.244
+   },
+   "high": {
+    "cal_n": 39,
+    "test_n": 44,
+    "q_mondrian": 0.783,
+    "coverage_global_q": 0.955,
+    "coverage_mondrian": 1.0,
+    "coverage_mondrian_ci95_groupboot": [
+     1.0,
+     1.0
+    ],
+    "set_size_mondrian": 1.477
+   }
+  },
+  "mondrian_test_coverage": 0.894,
+  "mondrian_set_size": 1.407,
+  "global_set_size": 1.415
+ },
+ "auc_ci": {
+  "gbm_struct_247": 0.812,
+  "gbm_struct_247_ci95": [
+   0.752,
+   0.863
+  ],
+  "single_pindens_smooth_peak": 0.746,
+  "single_ci95": [
+   0.683,
+   0.806
+  ],
+  "gap_model_minus_single": 0.066,
+  "gap_ci95_paired_groupboot": [
+   0.01,
+   0.124
+  ]
+ },
+ "preexp_keys": [
+  "n",
+  "fast_success",
+  "high_success",
+  "gap",
+  "fast_cost_mean",
+  "high_cost_mean",
+  "fast_timeouts",
+  "high_timeouts",
+  "auc_struct_gbm",
+  "auc_struct_gbm_ci",
+  "auc_full9_gbm",
+  "auc_full9_gbm_ci",
+  "auc_density",
+  "auc_density_ci",
+  "margin_struct",
+  "margin_full9",
+  "random_saving_mean",
+  "n_needed_power0.8",
+  "n_needed_power0.9",
+  "n_needed_ci_excludes0_expected"
+ ],
+ "nested_cv": {
+  "grid": [
+   [
+    80,
+    0.1,
+    3
+   ],
+   [
+    40,
+    0.1,
+    3
+   ],
+   [
+    120,
+    0.05,
+    3
+   ],
+   [
+    80,
+    0.1,
+    8
+   ],
+   [
+    40,
+    0.05,
+    8
+   ]
+  ],
+  "chosen_per_outer": [
+   [
+    120,
+    0.05,
+    3
+   ],
+   [
+    80,
+    0.1,
+    3
+   ],
+   [
+    80,
+    0.1,
+    3
+   ],
+   [
+    80,
+    0.1,
+    8
+   ],
+   [
+    40,
+    0.1,
+    3
+   ]
+  ],
+  "nested_auc": 0.811,
+  "nested_ci95": [
+   0.751,
+   0.864
+  ],
+  "fixed_same_outer_auc": 0.812,
+  "oof_reported_auc": 0.812,
+  "note": "外层单重复5折; 报告OOF为50重复平均, 口径不同只比量级"
+ },
+ "exported_model": {
+  "path": "delivery/data/gbm_struct_model.json",
+  "n_stumps": 80,
+  "insample_auc": 0.908
+ }
+}
