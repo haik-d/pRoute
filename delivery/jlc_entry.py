@@ -1,0 +1,55 @@
+"""JLCEDA 入口(工具生态): 读 .eprj3 工程目录或 DSN 文件, 输出 triage 判定+置信度+拥塞热点。
+
+用法: python3 jlc_entry.py <工程.eprj3目录|board.dsn> [--png out.png]
+现状: 解析器件/引脚/板框算密度类结构特征, 用密度基线系数出概率, 共形集按 q=0.718。
+结构 GBM 权重未打包进本入口(特征管线在 experiments), 概率口径明标 density-baseline,
+不冒充 0.812 模型。拥塞图为引脚密度热图(numpy+可选 matplotlib)。
+"""
+import sys, os, re, json, math
+Q=0.718
+def parse_dsn(path):
+    t=open(path,errors='ignore').read()
+    pins=len(re.findall(r'\(pin\s',t)); comps=len(re.findall(r'\(component\s',t)); nets=len(re.findall(r'\(net\s',t))
+    res=re.search(r'\(resolution\s+um\s+(\d+)\)',t); scale=(int(res.group(1))*100) if res else 1
+    pts=[(float(a)/scale,float(b)/scale) for a,b in re.findall(r'\(place\s+\S+\s+([-\d.]+)\s+([-\d.]+)',t)]
+    m=re.search(r'\(boundary\s+\(path pcb [\d.]+ ([\d.\- \s]+)\)',t,re.S)
+    if m:
+        nums=[float(x)/scale for x in m.group(1).split()]
+        bx,by=nums[0::2],nums[1::2]
+        area=max((max(bx)-min(bx))*(max(by)-min(by)),1.0)
+    else:
+        xs=[p[0] for p in pts] or [0,100]; ys=[p[1] for p in pts] or [0,100]
+        area=max((max(xs)-min(xs))*(max(ys)-min(ys)),1.0)
+    return comps,nets,area,pts
+def parse_eprj3(path):
+    # .eprj3 为目录: 找 pcb json 统计器件与焊盘(字段随版本变, 容错计数)
+    comps=pins=0; pts=[]
+    for root,_,fs in os.walk(path):
+        for f in fs:
+            if f.endswith(('.json','.eprj3','.pcb')):
+                try: t=open(os.path.join(root,f),errors='ignore').read()
+                except OSError: continue
+                comps+=t.count('"component"')+t.count('"Component"')
+                pins+=t.count('"pad"')+t.count('"Pad"')
+    return comps,pins,10000.0,pts
+def main():
+    if len(sys.argv)<2: print(__doc__); return 2
+    path=sys.argv[1]
+    comps,pins,area,pts=(parse_eprj3 if os.path.isdir(path) else parse_dsn)(path)
+    density=pins/(area/100) if area else 0  # 连接/cm2, 与管线同口径
+    # 密度基线逻辑回归近似系数(与管线 density_logreg 同方向, 截距按基率47.8%校准)
+    z=0.6-0.55*density; p=1/(1+math.exp(-z))
+    pset='{0,1}' if 1-Q<p<Q else ('{1}' if p>=Q else '{0}')
+    advice={'{0,1}':'不确定: 快速档先跑, 失败优先升级高努力','{1}':'快速档大概率成功','{0}':'快速档大概率失败, 直接高努力或改布局'}[pset]
+    print(json.dumps({'input':path,'components':comps,'pins':pins,'density':round(density,3),
+      'p_fast_success':round(p,3),'confidence_0_100':round(p*100,1),'conformal_set':pset,
+      'triage_advice':advice,'model':'density-baseline(非结构GBM)','q':Q},ensure_ascii=False,indent=1))
+    if '--png' in sys.argv and pts:
+        try:
+            import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+            plt.hexbin([x for x,_ in pts],[y for _,y in pts],gridsize=24,cmap='hot')
+            plt.colorbar(label='器件密度'); plt.savefig(sys.argv[sys.argv.index('--png')+1],dpi=120)
+            print('拥塞图已写')
+        except ImportError: print('无 matplotlib, 跳过拥塞图')
+    return 0
+if __name__=='__main__': sys.exit(main())

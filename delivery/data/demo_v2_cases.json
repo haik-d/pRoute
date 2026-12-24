@@ -1,0 +1,117 @@
+{
+ "q": 0.7176525409878274,
+ "model": "gbm_struct OOF",
+ "cases": [
+  {
+   "tier": "low",
+   "key": "pcbench__custom_cpu--register_custom_cpu--register",
+   "density": 1.1746,
+   "p_board_struct_oof": 0.686,
+   "p_unet_oof": 0.93,
+   "conformal_set": "{0,1}",
+   "set_size": 2,
+   "triage_advice": "预测集 {0,1} 不确定: 快速档先跑, 失败则优先升级高努力 (triage 第一梯队)",
+   "true_fast": true,
+   "true_fast_completion": 1.0,
+   "true_high": true,
+   "true_high_completion": 1.0,
+   "hotspots": [
+    {
+     "ref": "P23",
+     "conf": 26.2
+    },
+    {
+     "ref": "P25",
+     "conf": 26.2
+    },
+    {
+     "ref": "P1",
+     "conf": 26.2
+    },
+    {
+     "ref": "P2",
+     "conf": 26.2
+    },
+    {
+     "ref": "P12",
+     "conf": 65.7
+    }
+   ],
+   "png": "case_low.png"
+  },
+  {
+   "tier": "mid",
+   "key": "corpus__UzixLS__atfblast__atfblast",
+   "density": 2.8729,
+   "p_board_struct_oof": 0.416,
+   "p_unet_oof": 0.773,
+   "conformal_set": "{0,1}",
+   "set_size": 2,
+   "triage_advice": "预测集 {0,1} 不确定: 快速档先跑, 失败则优先升级高努力 (triage 第一梯队)",
+   "true_fast": true,
+   "true_fast_completion": 1.0,
+   "true_high": true,
+   "true_high_completion": 1.0,
+   "hotspots": [
+    {
+     "ref": "R4",
+     "conf": 10.1
+    },
+    {
+     "ref": "R6",
+     "conf": 10.1
+    },
+    {
+     "ref": "Q2",
+     "conf": 16.0
+    },
+    {
+     "ref": "R1",
+     "conf": 19.7
+    },
+    {
+     "ref": "R7",
+     "conf": 19.7
+    }
+   ],
+   "png": "case_mid.png"
+  },
+  {
+   "tier": "high",
+   "key": "pcbench__stm32_ccd_camera_ccd",
+   "density": 7.4497,
+   "p_board_struct_oof": 0.114,
+   "p_unet_oof": 0.13,
+   "conformal_set": "{0}",
+   "set_size": 1,
+   "triage_advice": "预测集 {0}: 快速档大概率失败, 预算紧可直接高努力或改布局; 级联口径下失败后排升级队尾",
+   "true_fast": false,
+   "true_fast_completion": 0.9412,
+   "true_high": true,
+   "true_high_completion": 1.0,
+   "hotspots": [
+    {
+     "ref": "C3",
+     "conf": 5.0
+    },
+    {
+     "ref": "R1",
+     "conf": 5.0
+    },
+    {
+     "ref": "R3",
+     "conf": 5.0
+    },
+    {
+     "ref": "C13",
+     "conf": 5.0
+    },
+    {
+     "ref": "C14",
+     "conf": 5.0
+    }
+   ],
+   "png": "case_high.png"
+  }
+ ]
+}

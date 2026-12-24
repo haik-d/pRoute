@@ -1,0 +1,357 @@
+{
+ "conformal": {
+  "gbm_struct": {
+   "q": 0.7176525409878274,
+   "cal_n": 124,
+   "test_coverage": 0.9105691056910569,
+   "set_size_dist_all": {
+    "0": 0,
+    "1": 130,
+    "2": 117
+   },
+   "set_size_dist_fastfail": {
+    "0": 0,
+    "1": 73,
+    "2": 56
+   },
+   "gap_rate_by_setsize_fail": {
+    "0": null,
+    "1": 0.5205479452054794,
+    "2": 0.7321428571428571
+   }
+  },
+  "gbm_full9": {
+   "q": 0.739806164823863,
+   "cal_n": 124,
+   "test_coverage": 0.926829268292683,
+   "set_size_dist_all": {
+    "0": 0,
+    "1": 89,
+    "2": 158
+   },
+   "set_size_dist_fastfail": {
+    "0": 0,
+    "1": 65,
+    "2": 64
+   },
+   "gap_rate_by_setsize_fail": {
+    "0": null,
+    "1": 0.5230769230769231,
+    "2": 0.703125
+   }
+  }
+ },
+ "pareto_table": {
+  "20": {
+   "conformal_setsize_struct": {
+    "success": 134,
+    "mean_cost_s": 119.1
+   },
+   "conformal_setsize_only": {
+    "success": 135,
+    "mean_cost_s": 122.4
+   },
+   "margin_band_struct": {
+    "success": 134,
+    "mean_cost_s": 119.1
+   },
+   "margin_band_full9_old": {
+    "success": 133,
+    "mean_cost_s": 121.6
+   }
+  },
+  "40": {
+   "conformal_setsize_struct": {
+    "success": 149,
+    "mean_cost_s": 144.2
+   },
+   "conformal_setsize_only": {
+    "success": 146,
+    "mean_cost_s": 155.8
+   },
+   "margin_band_struct": {
+    "success": 149,
+    "mean_cost_s": 144.2
+   },
+   "margin_band_full9_old": {
+    "success": 146,
+    "mean_cost_s": 143.1
+   }
+  },
+  "60": {
+   "conformal_setsize_struct": {
+    "success": 161,
+    "mean_cost_s": 183.8
+   },
+   "conformal_setsize_only": {
+    "success": 159,
+    "mean_cost_s": 189.2
+   },
+   "margin_band_struct": {
+    "success": 161,
+    "mean_cost_s": 183.8
+   },
+   "margin_band_full9_old": {
+    "success": 159,
+    "mean_cost_s": 174.1
+   }
+  },
+  "80": {
+   "conformal_setsize_struct": {
+    "success": 172,
+    "mean_cost_s": 209.4
+   },
+   "conformal_setsize_only": {
+    "success": 169,
+    "mean_cost_s": 229.5
+   },
+   "margin_band_struct": {
+    "success": 172,
+    "mean_cost_s": 209.4
+   },
+   "margin_band_full9_old": {
+    "success": 172,
+    "mean_cost_s": 199.0
+   }
+  },
+  "100": {
+   "conformal_setsize_struct": {
+    "success": 188,
+    "mean_cost_s": 234.6
+   },
+   "conformal_setsize_only": {
+    "success": 179,
+    "mean_cost_s": 268.9
+   },
+   "margin_band_struct": {
+    "success": 188,
+    "mean_cost_s": 234.6
+   },
+   "margin_band_full9_old": {
+    "success": 185,
+    "mean_cost_s": 243.2
+   }
+  },
+  "129": {
+   "conformal_setsize_struct": {
+    "success": 197,
+    "mean_cost_s": 316.2
+   },
+   "conformal_setsize_only": {
+    "success": 197,
+    "mean_cost_s": 316.2
+   },
+   "margin_band_struct": {
+    "success": 197,
+    "mean_cost_s": 316.2
+   },
+   "margin_band_full9_old": {
+    "success": 197,
+    "mean_cost_s": 316.2
+   }
+  },
+  "target170": {
+   "conformal_setsize_struct": {
+    "k": 76,
+    "cost": 203.1,
+    "saving_pct": 17.5
+   },
+   "conformal_setsize_only": {
+    "k": 82,
+    "cost": 232.8,
+    "saving_pct": 5.4
+   },
+   "margin_band_struct": {
+    "k": 76,
+    "cost": 203.1,
+    "saving_pct": 17.5
+   },
+   "margin_band_full9_old": {
+    "k": 76,
+    "cost": 191.3,
+    "saving_pct": 22.3
+   }
+  },
+  "target180": {
+   "conformal_setsize_struct": {
+    "k": 91,
+    "cost": 223.4,
+    "saving_pct": 9.3
+   },
+   "conformal_setsize_only": {
+    "k": 101,
+    "cost": 271.1,
+    "saving_pct": -10.1
+   },
+   "margin_band_struct": {
+    "k": 91,
+    "cost": 223.4,
+    "saving_pct": 9.3
+   },
+   "margin_band_full9_old": {
+    "k": 90,
+    "cost": 213.0,
+    "saving_pct": 13.5
+   }
+  },
+  "target190": {
+   "conformal_setsize_struct": {
+    "k": 103,
+    "cost": 239.6,
+    "saving_pct": 2.7
+   },
+   "conformal_setsize_only": {
+    "k": 116,
+    "cost": 299.5,
+    "saving_pct": -21.6
+   },
+   "margin_band_struct": {
+    "k": 103,
+    "cost": 239.6,
+    "saving_pct": 2.7
+   },
+   "margin_band_full9_old": {
+    "k": 109,
+    "cost": 263.7,
+    "saving_pct": -7.1
+   }
+  },
+  "budget0.6": {
+   "conformal_setsize_struct": {
+    "k": 42,
+    "success": 151
+   },
+   "conformal_setsize_only": {
+    "k": 32,
+    "success": 140
+   },
+   "margin_band_struct": {
+    "k": 42,
+    "success": 151
+   },
+   "margin_band_full9_old": {
+    "k": 42,
+    "success": 148
+   }
+  },
+  "budget0.8": {
+   "conformal_setsize_struct": {
+    "k": 69,
+    "success": 166
+   },
+   "conformal_setsize_only": {
+    "k": 65,
+    "success": 162
+   },
+   "margin_band_struct": {
+    "k": 69,
+    "success": 166
+   },
+   "margin_band_full9_old": {
+    "k": 78,
+    "success": 170
+   }
+  }
+ },
+ "bootstrap_paired_diff_success_rate": {
+  "40": {
+   "conformal_setsize_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "conformal_setsize_only": {
+    "diff_vs_margin_struct": -0.0042,
+    "ci95": [
+     -0.0133,
+     0.0042
+    ]
+   },
+   "margin_band_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "margin_band_full9_old": {
+    "diff_vs_margin_struct": -0.0021,
+    "ci95": [
+     -0.0159,
+     0.0117
+    ]
+   }
+  },
+  "60": {
+   "conformal_setsize_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "conformal_setsize_only": {
+    "diff_vs_margin_struct": -0.0157,
+    "ci95": [
+     -0.0328,
+     0.0
+    ]
+   },
+   "margin_band_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "margin_band_full9_old": {
+    "diff_vs_margin_struct": -0.0025,
+    "ci95": [
+     -0.0132,
+     0.0086
+    ]
+   }
+  },
+  "80": {
+   "conformal_setsize_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "conformal_setsize_only": {
+    "diff_vs_margin_struct": -0.0068,
+    "ci95": [
+     -0.024,
+     0.0
+    ]
+   },
+   "margin_band_struct": {
+    "diff_vs_margin_struct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "margin_band_full9_old": {
+    "diff_vs_margin_struct": -0.0019,
+    "ci95": [
+     -0.0112,
+     0.0
+    ]
+   }
+  }
+ },
+ "all_fast": {
+  "success": 118,
+  "mean_cost_s": 93.5
+ },
+ "all_high": {
+  "success": 197,
+  "mean_cost_s": 246.3
+ },
+ "note": "q from calibration 124 OOF scores; set size on all 247 OOF; cost elapsed_s 4-worker wall"
+}
