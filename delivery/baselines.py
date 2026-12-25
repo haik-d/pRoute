@@ -9,7 +9,7 @@ RUDY 超容量面积占比)。秩用并列平均秩: rudy_overflow_frac_pos 有 
      20261224), 每折只用训练折在全部组合中选 AUC 最高者, 测试折特征经
      训练折经验 CDF 映射后打分, 汇总 OOF AUC。这估计的是"事后挑组合"
      这一程序本身的样本外表现, 不是固定组合的。
-输入 data/oof_struct.npz 与 data/struct_feats.json(247 板 44 特征)。
+输入 data/oof_struct.json(npz 等价文本版)与 data/struct_feats.json(247 板 44 特征)。
 CI 为谱系组聚类 bootstrap(种子 20261225, 2000 次)。
 """
 import itertools, json, os
@@ -144,7 +144,8 @@ def selection_audit(X, y, groups, names):
 
 
 def main():
-    d = np.load(os.path.join(HERE, "data/oof_struct.npz"), allow_pickle=True)
+    from oof_data import load_oof
+    d = load_oof()
     keys = list(d["keys"]); y = d["y"]
     feats = json.load(open(os.path.join(HERE, "data/struct_feats.json")))
     groups_d = json.load(open(os.path.join(HERE, "data/board_groups.json")))

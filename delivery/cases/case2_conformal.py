@@ -1,8 +1,10 @@
 """案例2 共形覆盖与弃权。固定种子 20261225。"""
-import numpy as np, os, json
+import numpy as np, os, sys, json
 np.random.seed(20261225)
 base=os.path.join(os.path.dirname(__file__),'..','data')
-d=np.load(base+'/oof_struct.npz'); y=d['y']; p=d['oof_gbm_struct']
+sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..'))
+from oof_data import load_oof
+d=load_oof(); y=d['y']; p=d['oof_gbm_struct']
 cases=json.load(open(base+'/demo_v2_cases.json'))
 q=cases['q']; print(f"共形分位数 q={q:.3f} 名义覆盖=0.90")
 # 预测集: p>1-q 含1, p<q 含0

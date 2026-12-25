@@ -6,7 +6,11 @@
 去规模消融、共形校准和弃权风险曲线，审计自己的旧结果。赛道：工具生态。
 入口：`python3 jlc_entry.py <工程.eprj3目录|board.dsn>`，输出 triage 判定、
 布线置信度 0–100 与拥塞图。两条输入均走结构 GBM；.eprj3 解析见 eprj3.py，
-等价性样本 examples/（同一布局两格式 p 均为 0.047），真实编辑器工程未验证。
+等价性样本 examples/（同一布局两格式 p 均为 0.047）。真实工程验证
+（2026-12-25）：6 块公开 .epcb2（官方格式示例 12 器件、LED 板 15、
+USB 转接板 3、显示器板 44、键盘 123、RoboLink 主板 147，均为 2 层）
+全部解析并走结构 GBM，焊盘局部坐标匹配率 20/22–528/528；
+工程文件不随仓库分发，来源与许可见文末。
 
 三个数字：去规模结构特征 AUC 0.812（n=247，相对密度基线 0.620 增益
 +0.192 [0.118, 0.264]；旧 full9 含规模 0.760，与 +0.192 不可直接相减）；
@@ -14,7 +18,7 @@
 triage 在全高努力 86% 成功率处省 22.1% 算力（合并 n=347，
 CI [8.0%, 34.1%]，基线全高努力 197/247 成功、246.3s/块）。
 
-![risk-coverage](figures/risk_coverage.png)
+![risk-coverage](figures/risk_coverage.svg)
 
 一键复现（CPU，纯 numpy，约 1 分钟）：`bash reproduce.sh`
 
@@ -30,11 +34,16 @@ CI [8.0%, 34.1%]，基线全高努力 197/247 成功、246.3s/块）。
 预实验新板 100 块（样本外 AUC 0.793 [0.690, 0.889]，与 0.812 噪声内一致）
 = 347。合格池剩余 99 块冻结为后续校准/测试，不进训练。原始板文件逐板
 许可未核完，不随仓库分发；仓库带 OOF 预测与结果 JSON，复现不依赖原始板。
+OOF 预测以文本版 data/oof_struct.json 分发（与本地 oof_struct.npz 数值逐位相等，
+代码优先读 JSON、回退 npz，见 oof_data.py）；图均为 SVG（figures/*.svg，
+数据图可由 make_figures_svg.py 从 data/ 重绘，板图为同数据矢量重绘）。
 
 ## 测量协议
-去规模消融见 figures/ablation.png：密度基线 0.620，旧 full9（含规模）
+去规模消融见下图（figures/ablation.svg）：密度基线 0.620，旧 full9（含规模）
 0.760，去规模结构 GBM 0.812，单特征引脚密度峰值 0.746（模型增量 0.066，
 价值在弃权与调度，单特征做不出 triage 节省）。
+
+![ablation](figures/ablation.svg)
 更强非学习基线（baselines.py，无拟合参数）：切割容量规则
 （cut19 穿越密度均值）AUC 0.718 [0.652, 0.779]；三特征等权秩平均手写规则
 （引脚密度峰值+切割均值+RUDY 超容量占比，组合事后选定、权重未拟合，
@@ -60,6 +69,8 @@ split conformal，名义 90% 实际 0.878 [0.803, 0.939]，密度中档 0.805
 246.3s/块；86% 成功率处省 22.1% 算力（合并口径，FreeRouting 实测耗时），
 冲全量不如直接全高努力。共形集大小与 margin 排序等价，价值在判据可解释。
 
+![pareto](figures/pareto_conformal.svg)
+
 ## 负结果
 U-Net 0.701，融合 +0.006 无可检测增益，只出拥塞图。扰动候选筛选
 argmax 0.29 低于只用真实布局 0.472（3 候选随机水平 0.333），明确不做。
@@ -67,7 +78,13 @@ H2 集成一致性增量 −0.003。gap 板条件口径不可预测（AUC 0.527�
 
 ## 演示与案例
 三块真实板布线置信度着色（器件级未校准，只标热点）+ 拥塞图 + triage
-建议：figures/case_low.png / case_mid.png / case_high.png。
+建议：figures/case_low.svg / case_mid.svg / case_high.svg。
+
+![case low](figures/case_low.svg)
+
+![case mid](figures/case_mid.svg)
+
+![case high](figures/case_high.svg)
 三个可运行案例（固定种子 20261225，期望输出写死）：
 - `python3 cases/case1_ablation.py` 期望 密度0.620 旧0.760 结构0.812 U-Net0.701 增益+0.192
 - `python3 cases/case2_conformal.py` 期望 q=0.718 OOF覆盖0.911 阈值0.8风险0.179
@@ -85,7 +102,8 @@ H2 集成一致性增量 −0.003。gap 板条件口径不可预测（AUC 0.527�
 | 选择性风险 10% | 未达，报全曲线 | 明确不承诺 |
 | H2/扰动筛选 | 未达 | 明确不做，负结果 |
 | 复现脚本/三案例/JLCEDA 入口 | 已交付 | 本仓库 |
-| 仓库公开/视频 | 待立项后 | 2 月 12 日前 |
+| 仓库公开 | 已公开 | 本仓库 |
+| 演示视频 | 已成片 4分48秒, 字幕讲解无配音 | delivery/demo.mp4 本地, mp4 不进仓库, 说明见 delivery/视频脚本大纲.md |
 
 ## 明确不做
 扰动候选筛选、追精度、装饰性 LLM 层、UI。LLM 只做翻译解释不做判定。
@@ -101,4 +119,14 @@ Mondrian 组条件共形(逐密度档 q): 测试覆盖 0.894, 集大小 1.407;
 全局 q=0.716 测试覆盖 0.911, 集大小 1.415。逐档 Mondrian 覆盖
 低 0.816(n=38)/中 0.854(n=41)/高 1.000(n=44), 中档未修到 0.90, 明说。
 入口 DSN 与 .eprj3 均走结构 GBM(44 特征, examples/ 等价样本 p 同为 0.047;
-真实编辑器导出工程未验证, 解析失败回退密度基线明标)。LICENSE: MIT。
+解析失败回退密度基线明标)。LICENSE: MIT。
+.eprj3 真实工程验证(2026-12-25, 文件只在本地核对, 未入仓库):
+easyeda/easyeda-eprj3-format 官方示例(12 器件, 仓库无 LICENSE 文件)、
+Aye10032/github-history-3d LED 板(15, MIT)、jiesou/RoboLink USB 板与
+主板(3/147, 硬件 CERN-OHL-P)、cmachsocket/monitor 显示器板(44, GPL-3.0)、
+foggystar/KeyBoard 键盘(123, 仓库无 LICENSE 文件)。焊盘匹配(有网络的
+PAD_NET 中找到 footprint 局部坐标)依次 24/24、30/30、20/22 与 423/468、
+169/169、528/528; 未匹配主因 footprint 未嵌入工程, 退化为器件原点近似。
+已布线板(LED/键盘/RoboLink)焊盘坐标与同网 LINE 端点中位距 0 mil。
+只验了 2 层板、editVersion 2.3.0–4.1.128; p 值未在真实板上做布通与否的
+对照验证, 上面只证明解析与特征链路通, 不证明预测准。

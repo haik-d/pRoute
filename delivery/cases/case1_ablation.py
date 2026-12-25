@@ -1,7 +1,9 @@
 """案例1 去规模消融。固定种子 20261225。期望输出见 README。"""
-import numpy as np, os
+import numpy as np, os, sys
 np.random.seed(20261225)
-d=np.load(os.path.join(os.path.dirname(__file__),'..','data','oof_struct.npz'))
+sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..'))
+from oof_data import load_oof
+d=load_oof()
 y=d['y']
 def auc(y,s):
     o=np.argsort(s,kind='stable'); r=np.empty(len(s),float); r[o]=np.arange(1,len(s)+1)
