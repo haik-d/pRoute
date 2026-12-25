@@ -7,9 +7,9 @@ const { predict } = require('../src/predict.js');
 const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
 
 (async () => {
-  // 1) 与 Python CLI 同板同结果: jlc_entry.py examples/sample.eprj3 -> p=0.047 {0}
+  // 1) 与 Python CLI 同板同结果: jlc_entry.py examples/sample.dsn -> p=0.183 {0} (千板版)
   const r = predict(board, model);
-  assert(Math.abs(r.p_fast_success - 0.0468) < 0.001, r.p_fast_success);
+  assert(Math.abs(r.p_fast_success - 0.1829) < 0.001, r.p_fast_success);
   assert.strictEqual(r.conformal_set, '{0}');
   assert.strictEqual(Object.keys(r.features).length, 44);
   console.log('predict ok p=', r.p_fast_success.toFixed(4), r.conformal_set);
@@ -50,7 +50,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(r2.p_fast_success > 0 && r2.p_fast_success < 1);
   assert(stored && JSON.parse(stored).rudy64.length === 4096);
   assert.strictEqual(iframeArgs[0], '/iframe/index.html');
-  console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.0468 差见 README)');
+  console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.1829 差见 README)');
 
   // 4) 空板报错明说
   await assert.rejects(collectBoard({ pcb_PrimitiveComponent: { getAll: async () => [] } }), /没有器件/);
@@ -71,7 +71,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   const { registerQcApi } = require('../src/index.js');
   const ann = qcAnnotate(board, predict(board, model));
   assert.strictEqual(ann.schema, 'proute-qc/1');
-  assert.strictEqual(ann.verdict, 'revise'); // p=0.047 {0}
+  assert.strictEqual(ann.verdict, 'revise'); // p=0.183 {0}
   assert(ann.findings.some(f => f.id === 'low_p'));
   assert(ann.findings.some(f => f.kind === 'congestion_hotspot_uncalibrated'));
   const re = qcRecheck(ann, board, predict(board, model));

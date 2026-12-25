@@ -2,13 +2,13 @@
 
 用法: python3 jlc_entry.py <工程.eprj3目录|board.dsn> [--png out.png]
 DSN 与 .eprj3 工程目录(pcb/*.epcb2)均走结构 GBM(44 拥塞特征,
-data/gbm_struct_model.json, 247 板全量训练, OOF AUC 0.812 [0.752,0.863]);
+data/gbm_struct_model.json, 千板版 train462 拟合, test231 AUC 0.839 [0.781,0.893], A档0.805);
 .eprj3 解析见 eprj3.py, 失败时回退密度基线并明标。
-共形集按 q=0.716(校准124, 测试123 覆盖 0.911, 名义 0.90; Mondrian 0.894)。
+共形集按 q=0.6734(cal228 split conformal, test231 覆盖 0.870, 名义 0.90; 20次重复中位 0.903)。
 OOD 板强制弃权 {0,1}(见 ood.py)。规则特征为辅助量, 不进 GBM。
 """
 import sys, os, re, json, math
-Q=0.716
+Q=0.6734
 def parse_dsn(path):
     t=open(path,errors='ignore').read()
     pins=len(re.findall(r'\(pin\s',t)); comps=len(re.findall(r'\(component\s',t)); nets=len(re.findall(r'\(net\s',t))
@@ -56,7 +56,7 @@ def main():
                 c=M['features'][st['j']]; v=feats.get(c,0.0)
                 if c in M['log_features']: v=math.log1p(max(v,0.0))
                 F+=M['lr']*(st['lv'] if v<=st['thr'] else st['rv'])
-            p=1/(1+math.exp(-F)); model_name='gbm_struct(44特征,247板训练)'+(' via .eprj3' if is_eprj3 else ' via DSN')
+            p=1/(1+math.exp(-F)); model_name='gbm_struct(44特征,千板版train462)'+(' via .eprj3' if is_eprj3 else ' via DSN')
             bx=[q[0] for q in board_obj['boundary']]; by=[q[1] for q in board_obj['boundary']]
             w_mm=(max(bx)-min(bx))/1000; h_mm=(max(by)-min(by))/1000
             geo={'aspect': max(w_mm,h_mm)/max(min(w_mm,h_mm),1e-9),
@@ -68,11 +68,11 @@ def main():
     advice={'{0,1}':'不确定: 快速档先跑, 失败优先升级高努力','{1}':'快速档大概率成功','{0}':'快速档大概率失败, 直接高努力或改布局'}[pset]
     if ood_info and ood_info['ood']:
         pset='{0,1}'
-        advice='OOD 弃权: 特征超出 247 板训练分布, p 仅供参考, 不做 triage 判定'
+        advice='OOD 弃权: 特征超出 OOD 参考分布(247板), p 仅供参考, 不做 triage 判定'
     print(json.dumps({'input':path,'components':comps,'pins':pins,'density':round(density,3),
       'p_fast_success':round(p,3),'confidence_0_100':round(p*100,1),'conformal_set':pset,
       'triage_advice':advice,'model':model_name,'q':Q,
-      'conformal_coverage_test':0.911,'conformal_coverage_mondrian':0.894,
+      'conformal_coverage_test':0.870,'conformal_coverage_median20':0.903,
       'ood':ood_info,'rule_features':rule_info},ensure_ascii=False,indent=1))
     if '--png' in sys.argv and pts:
         try:

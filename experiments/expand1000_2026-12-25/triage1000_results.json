@@ -1,0 +1,173 @@
+{
+ "q": 0.6734,
+ "test231_triage": {
+  "n": 212,
+  "n_excluded_censored": 19,
+  "fast_success": 125,
+  "high_success": 188,
+  "gap": 63,
+  "mean_cost_fast_s": 68.10325471698113,
+  "mean_cost_high_s": 121.59231132075472,
+  "strategies": {
+   "random_expected": {
+    "k": 50.65333333333334,
+    "mean_cost_s": 127.43268784067087,
+    "saving_pct": -4.803244922706917
+   },
+   "margin_band": {
+    "k": 51,
+    "success": 162.0,
+    "target": 161.68,
+    "all_high_success": 188,
+    "mean_cost_s": 121.52438679245283,
+    "all_high_mean_cost_s": 121.59231132075472,
+    "saving_pct": 0.055862519236682395,
+    "saving_ci95_group_boot": [
+     -16.034648010494855,
+     23.231518841414804
+    ]
+   },
+   "low_p": {
+    "k": 49,
+    "success": 162.0,
+    "target": 161.68,
+    "all_high_success": 188,
+    "mean_cost_s": 142.0147641509434,
+    "all_high_mean_cost_s": 121.59231132075472,
+    "saving_pct": -16.79584227683215,
+    "saving_ci95_group_boot": [
+     -28.946348755103166,
+     2.473101076268188
+    ]
+   }
+  }
+ },
+ "test231_triage_incl_censored_cost": {
+  "n": 231,
+  "n_excluded_censored": 0,
+  "fast_success": 125,
+  "high_success": 188,
+  "gap": 63,
+  "mean_cost_fast_s": 76.5395670995671,
+  "mean_cost_high_s": 181.7312554112554,
+  "strategies": {
+   "random_expected": {
+    "k": 61.71555555555557,
+    "mean_cost_s": 171.82618201058204,
+    "saving_pct": 5.450396178829175
+   },
+   "margin_band": {
+    "k": 54,
+    "success": 162.0,
+    "target": 161.68,
+    "all_high_success": 188,
+    "mean_cost_s": 133.364329004329,
+    "all_high_mean_cost_s": 181.7312554112554,
+    "saving_pct": 26.614533805686147,
+    "saving_ci95_group_boot": [
+     9.712446632041246,
+     44.63406418331914
+    ]
+   },
+   "low_p": {
+    "k": 66,
+    "success": 162.0,
+    "target": 161.68,
+    "all_high_success": 188,
+    "mean_cost_s": 210.61108225108222,
+    "all_high_mean_cost_s": 181.7312554112554,
+    "saving_pct": -15.89150241353483,
+    "saving_ci95_group_boot": [
+     -24.230601295314116,
+     -0.26146867803870727
+    ]
+   }
+  }
+ },
+ "oof921_auc": 0.8436278730873683,
+ "oof921_triage": {
+  "n": 853,
+  "n_excluded_censored": 68,
+  "fast_success": 487,
+  "high_success": 762,
+  "gap": 275,
+  "mean_cost_fast_s": 55.776166471277854,
+  "mean_cost_high_s": 106.77763188745602,
+  "strategies": {
+   "random_expected": {
+    "k": 224.01861818181808,
+    "mean_cost_s": 113.44047810209953,
+    "saving_pct": -6.239926936819651
+   },
+   "margin_band": {
+    "k": 221,
+    "success": 656.0,
+    "target": 655.3199999999999,
+    "all_high_success": 762,
+    "mean_cost_s": 104.41830011723331,
+    "all_high_mean_cost_s": 106.77763188745602,
+    "saving_pct": 2.209574916129864,
+    "saving_ci95_group_boot": [
+     -6.10351477610426,
+     11.065440952682065
+    ]
+   },
+   "low_p": {
+    "k": 219,
+    "success": 656.0,
+    "target": 655.3199999999999,
+    "all_high_success": 762,
+    "mean_cost_s": 126.25288393903872,
+    "all_high_mean_cost_s": 106.77763188745602,
+    "saving_pct": -18.23907470818391,
+    "saving_ci95_group_boot": [
+     -25.410968285421916,
+     -12.177189985048871
+    ]
+   }
+  }
+ },
+ "oof921_triage_incl_censored_cost": {
+  "n": 921,
+  "n_excluded_censored": 0,
+  "fast_success": 487,
+  "high_success": 763,
+  "gap": 276,
+  "mean_cost_fast_s": 64.52008686210641,
+  "mean_cost_high_s": 162.17021715526604,
+  "strategies": {
+   "random_expected": {
+    "k": 266.029420289855,
+    "mean_cost_s": 156.79178504067727,
+    "saving_pct": 3.3165350635495083
+   },
+   "margin_band": {
+    "k": 239,
+    "success": 657.0,
+    "target": 656.18,
+    "all_high_success": 763,
+    "mean_cost_s": 124.95879478827364,
+    "all_high_mean_cost_s": 162.17021715526604,
+    "saving_pct": 22.945904013537344,
+    "saving_ci95_group_boot": [
+     13.693566533736027,
+     32.12194839625318
+    ]
+   },
+   "low_p": {
+    "k": 279,
+    "success": 657.0,
+    "target": 656.18,
+    "all_high_success": 763,
+    "mean_cost_s": 187.108121606949,
+    "all_high_mean_cost_s": 162.17021715526604,
+    "saving_pct": -15.377610568164158,
+    "saving_ci95_group_boot": [
+     -21.33366930985005,
+     -10.46762031417669
+    ]
+   }
+  }
+ },
+ "note": "margin 主口径; 86% all-high 成功目标同旧; 成本 elapsed_s 实测含并行争抢, 跨批次主机不同(VM/Windows)明标"
+}

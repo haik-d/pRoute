@@ -1,0 +1,492 @@
+// 由 delivery/data/gbm_struct_model.json 生成, 勿手改. 千板版 train462, test231 AUC 0.839
+const MODEL={"features":["cut19_cross_per_mm_max","cut19_frac_over08","cut19_ratio_max","cut19_ratio_mean","cut19_ratio_p90","cut19_ratio_std","cut19_top2_mean","devdens_p95","devdens_p99","devdens_peak","devdens_smooth_peak","pin_edge_frac_lt05","pin_edge_frac_lt2","pin_in_overflow_frac","pin_nn_frac_lt0.3","pin_nn_frac_lt0.5","pin_nn_frac_lt0.8","pin_nn_frac_lt1.27","pin_nn_p25","pin_rudy_at_pin_p90","pindens_p95","pindens_p99","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"log_features":["cut19_cross_per_mm_max","devdens_peak","devdens_smooth_peak","pin_rudy_at_pin_p90","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"init":0.04329671913282874,"lr":0.1,"stumps":[{"j":23,"thr":0.2518271100438469,"lv":0.6199329546792166,"rv":-1.21256602364511},{"j":23,"thr":0.1582923456198289,"lv":0.9896603799122625,"rv":-0.665969080582854},{"j":0,"thr":0.29052002859680454,"lv":0.6690173094714021,"rv":-0.9340766630147804},{"j":23,"thr":0.2518271100438469,"lv":0.5157001462418893,"rv":-1.0089591429160163},{"j":0,"thr":0.2883425192330164,"lv":0.5987053135137311,"rv":-0.8232954389505762},{"j":23,"thr":0.1582923456198289,"lv":0.8177674499174302,"rv":-0.5471251669499769},{"j":42,"thr":1.5020774655179419,"lv":0.42541095790602335,"rv":-0.9260243602270047},{"j":22,"thr":0.4258761053682919,"lv":0.35204084877812136,"rv":-1.051210695742268},{"j":0,"thr":0.2883425192330164,"lv":0.5055215149191781,"rv":-0.7012165653738451},{"j":38,"thr":0.3960596937806994,"lv":0.3258904903276762,"rv":-0.9708181938161082},{"j":23,"thr":0.1582923456198289,"lv":0.684855592568029,"rv":-0.45636789258203675},{"j":22,"thr":0.4258761053682919,"lv":0.3026381287503963,"rv":-0.927651976746677},{"j":40,"thr":0.834338621784261,"lv":0.3261407383995883,"rv":-0.845947956485968},{"j":42,"thr":1.3925853298490205,"lv":0.4143692748910677,"rv":-0.5921904372282568},{"j":3,"thr":0.030746092567680565,"lv":0.3581431071416025,"rv":-0.6525149278966095},{"j":22,"thr":0.4258761053682919,"lv":0.2698422361504746,"rv":-0.8511575454514885},{"j":23,"thr":0.1582923456198289,"lv":0.5574092087537105,"rv":-0.37057073022891995},{"j":38,"thr":0.3960596937806994,"lv":0.25689268163894563,"rv":-0.7935336011902732},{"j":42,"thr":1.6530392618082017,"lv":0.2026567325218007,"rv":-0.9169954355673829},{"j":21,"thr":0.28125,"lv":0.1852916116533685,"rv":-0.9720446161963792},{"j":23,"thr":0.09982521861922661,"lv":0.8024318565678946,"rv":-0.2196848410607758},{"j":42,"thr":1.3507445415818475,"lv":0.35490731872855896,"rv":-0.46341288197044006},{"j":38,"thr":0.2949644125797351,"lv":0.31404022400201315,"rv":-0.4951097353400466},{"j":22,"thr":0.4258761053682919,"lv":0.21639872265961693,"rv":-0.7172790334797491},{"j":31,"thr":0.019462680310481276,"lv":0.1454416050003806,"rv":-0.9660666844382902},{"j":9,"thr":1.242453324894,"lv":0.5139471700828949,"rv":-0.2704810827889614},{"j":23,"thr":0.09982521861922661,"lv":0.7130447498594155,"rv":-0.18904237997890544},{"j":38,"thr":0.3960596937806994,"lv":0.19882177024144773,"rv":-0.6428640325509132},{"j":23,"thr":0.349569623878059,"lv":0.13788041193132802,"rv":-0.9215283376848129},{"j":42,"thr":1.6530392618082017,"lv":0.15370308254770204,"rv":-0.7612853536526494},{"j":21,"thr":0.28125,"lv":0.13868997015240234,"rv":-0.8130136005634122},{"j":42,"thr":1.2579266923847958,"lv":0.3702453160398396,"rv":-0.2979512818926869},{"j":3,"thr":0.030746092567680565,"lv":0.23419022496017874,"rv":-0.44696671174723035},{"j":23,"thr":0.09982521861922661,"lv":0.636179660351112,"rv":-0.1660013286361623},{"j":31,"thr":0.019462680310481276,"lv":0.11795092234700695,"rv":-0.8356649025871901},{"j":22,"thr":0.4258761053682919,"lv":0.16823076208209695,"rv":-0.5895531557710288},{"j":9,"thr":1.242453324894,"lv":0.43034878106876534,"rv":-0.22744083278489868},{"j":23,"thr":0.349569623878059,"lv":0.10865732398659023,"rv":-0.8004133275317062},{"j":31,"thr":0.019462680310481276,"lv":0.10876362914772258,"rv":-0.793766448471979},{"j":29,"thr":1.1391753330986039,"lv":0.1413710597789911,"rv":-0.5791026949917361},{"j":38,"thr":0.39082271392951995,"lv":0.1548754414689097,"rv":-0.5201200434560235},{"j":23,"thr":0.09982521861922661,"lv":0.5622135700791863,"rv":-0.14412524061217538},{"j":23,"thr":0.349569623878059,"lv":0.09927477683936453,"rv":-0.7569208834590031},{"j":9,"thr":1.242453324894,"lv":0.37667646640902563,"rv":-0.1996667267780863},{"j":31,"thr":0.019462680310481276,"lv":0.09475757766663914,"rv":-0.7234510757394493},{"j":21,"thr":0.28125,"lv":0.09979699007088337,"rv":-0.659559339691102},{"j":29,"thr":1.1391753330986039,"lv":0.1253864491430236,"rv":-0.5244943895592158},{"j":38,"thr":0.39082271392951995,"lv":0.1358055032239159,"rv":-0.46718054699149403},{"j":22,"thr":0.4258761053682919,"lv":0.12916807046464668,"rv":-0.4825962659941643},{"j":20,"thr":0.0390625,"lv":0.5392711717021506,"rv":-0.11566480853009847},{"j":42,"thr":1.2579266923847958,"lv":0.27009233339879984,"rv":-0.21924659253509518},{"j":3,"thr":0.00439608195300549,"lv":-0.8731536747180316,"rv":0.06192830232391193},{"j":39,"thr":0.7665577855219736,"lv":0.0972307979879821,"rv":-0.565355642357042},{"j":23,"thr":0.349569623878059,"lv":0.08097296529197552,"rv":-0.6688200636981185},{"j":26,"thr":0.3799400902262753,"lv":-0.059819914500482727,"rv":0.9808632753906158},{"j":37,"thr":0.07633601593808788,"lv":0.18958284946819987,"rv":-0.2821690351353969},{"j":29,"thr":1.1391753330986039,"lv":0.11297538224722016,"rv":-0.46842018984509426},{"j":9,"thr":1.242453324894,"lv":0.3183640019769786,"rv":-0.1684410981636763},{"j":27,"thr":0.0611239206775189,"lv":-0.41406133631168973,"rv":0.13058787737893354},{"j":31,"thr":0.0071763294806455324,"lv":0.13958916187857776,"rv":-0.37748856777580564},{"j":19,"thr":0.03315731125554162,"lv":-1.3678426974406082,"rv":0.035622727936414744},{"j":23,"thr":0.09982521861922661,"lv":0.4611668986019043,"rv":-0.11403988258546621},{"j":31,"thr":0.03301801200133856,"lv":0.058142517938085905,"rv":-0.8139115415541044},{"j":26,"thr":0.05494025682708788,"lv":-0.2786762963942104,"rv":0.178909703113892},{"j":38,"thr":0.39082271392951995,"lv":0.11532743539547885,"rv":-0.4048044577941755},{"j":26,"thr":0.3799400902262753,"lv":-0.05625232672855524,"rv":0.933580363106118},{"j":23,"thr":0.349569623878059,"lv":0.07436335074496848,"rv":-0.6209086735593483},{"j":27,"thr":0.039665732546606144,"lv":-0.5361490810444152,"rv":0.08332202351638533},{"j":31,"thr":0.0071763294806455324,"lv":0.1294364319734219,"rv":-0.35756685819388884},{"j":9,"thr":1.242453324894,"lv":0.2944181686590982,"rv":-0.15559910735058743},{"j":5,"thr":0.0038037658868905347,"lv":-0.9592121161988385,"rv":0.04353198827162127},{"j":38,"thr":0.28245499034162347,"lv":0.16171441523595625,"rv":-0.2698549087918519},{"j":26,"thr":0.05494025682708788,"lv":-0.2588277084402791,"rv":0.16941714604124125},{"j":42,"thr":1.2579266923847958,"lv":0.2323762227575454,"rv":-0.19005350600635065},{"j":23,"thr":0.4780428931540145,"lv":0.04966576136559804,"rv":-0.8364929101994469},{"j":26,"thr":0.3799400902262753,"lv":-0.05272639794444224,"rv":0.8615312022845241},{"j":31,"thr":0.019462680310481276,"lv":0.07063504695867304,"rv":-0.5896201801880275},{"j":30,"thr":0.16505954738157036,"lv":-0.49435160194380917,"rv":0.08275651799667148},{"j":29,"thr":1.1391753330986039,"lv":0.09914438721768061,"rv":-0.41464781108325205},{"j":23,"thr":0.2518271100438469,"lv":0.1316321769489683,"rv":-0.30811735040731947}],"meta":{"version":"1000board-train462","trained_on":"train split 462 of 957 labeled (921 usable), seed 20261226","conformal_q":0.6734,"cal_n":228,"nominal_coverage":0.9,"test_n":231,"test_auc":0.839,"test_auc_ci":[0.781,0.893],"test_coverage_main_split":0.87,"coverage_median_20repeats":0.903,"abstain_median_20repeats":0.342,"tierA_test_auc":0.805,"tierB_test_auc":0.915}};
+if(typeof module!=="undefined")module.exports=MODEL;
+
+// 由 delivery/data/ood_reference.json 生成, 勿手改
+const OOD_REF={"n_train":247,"features":["cut19_cross_per_mm_max","cut19_frac_over08","cut19_ratio_max","cut19_ratio_mean","cut19_ratio_p90","cut19_ratio_std","cut19_top2_mean","devdens_p95","devdens_p99","devdens_peak","devdens_smooth_peak","pin_edge_frac_lt05","pin_edge_frac_lt2","pin_in_overflow_frac","pin_nn_frac_lt0.3","pin_nn_frac_lt0.5","pin_nn_frac_lt0.8","pin_nn_frac_lt1.27","pin_nn_p25","pin_rudy_at_pin_p90","pindens_p95","pindens_p99","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"stats":{"cut19_cross_per_mm_max":{"median":0.26021025178758256,"scale":0.14049644663532213,"lo":0,"hi":1.1878434223960523,"log":true},"cut19_frac_over08":{"median":0,"scale":1e-9,"lo":0,"hi":0,"log":false},"cut19_ratio_max":{"median":0.06687062937062938,"scale":0.041339883414968415,"lo":0,"hi":0.513,"log":false},"cut19_ratio_mean":{"median":0.02688959252377263,"scale":0.018396365121960558,"lo":0,"hi":0.12335526315789476,"log":false},"cut19_ratio_p90":{"median":0.05220000000000003,"scale":0.03532788486064508,"lo":0,"hi":0.38790000000000024,"log":false},"cut19_ratio_std":{"median":0.01843721150243902,"scale":0.012746902868363335,"lo":0,"hi":0.14989750480239283,"log":false},"cut19_top2_mean":{"median":0.0642857142857143,"scale":0.040046903507605175,"lo":0,"hi":0.49275,"log":false},"devdens_p95":{"median":2,"scale":0.7412898443291327,"lo":1,"hi":4,"log":false},"devdens_p99":{"median":2,"scale":0.7412898443291327,"lo":1,"hi":5,"log":false},"devdens_peak":{"median":1.3862943611198906,"scale":0.37866984712082336,"lo":0.6931471805599453,"hi":2.0794415416798357,"log":true},"devdens_smooth_peak":{"median":1.1714173290414156,"scale":0.20158170161871156,"lo":0.6306898256261987,"hi":1.7865375252469033,"log":true},"pin_edge_frac_lt05":{"median":0,"scale":0.0390625,"lo":0,"hi":0.15625,"log":false},"pin_edge_frac_lt2":{"median":0.023715415019762844,"scale":0.07613405166861482,"lo":0,"hi":0.7272727272727273,"log":false},"pin_in_overflow_frac":{"median":0,"scale":0.06349206349206349,"lo":0,"hi":0.25396825396825395,"log":false},"pin_nn_frac_lt0.3":{"median":0,"scale":0.10948905109489052,"lo":0,"hi":0.43795620437956206,"log":false},"pin_nn_frac_lt0.5":{"median":0,"scale":0.10948905109489052,"lo":0,"hi":0.43795620437956206,"log":false},"pin_nn_frac_lt0.8":{"median":0,"scale":0.15384615384615385,"lo":0,"hi":0.6153846153846154,"log":false},"pin_nn_frac_lt1.27":{"median":0,"scale":0.028262684696644492,"lo":0,"hi":0.7692307692307693,"log":false},"pin_nn_p25":{"median":2.8,"scale":1.571355064029394,"lo":0.005,"hi":19.887936041731432,"log":false},"pin_rudy_at_pin_p90":{"median":0.9192789630097744,"scale":0.3277177782899814,"lo":0,"hi":2.0670844642708746,"log":true},"pindens_p95":{"median":0.125,"scale":0.046330615270570794,"lo":0,"hi":0.625,"log":false},"pindens_p99":{"median":0.25,"scale":0.09266123054114159,"lo":0.0625,"hi":1.0625,"log":false},"pindens_peak":{"median":0.4054651081081644,"scale":0.19448796476463381,"lo":0.22314355131420976,"hi":1.1192315758708453,"log":true},"pindens_smooth_peak":{"median":0.19058807602968936,"scale":0.12379140396686672,"lo":0.09317722485418328,"hi":0.8249375565410277,"log":true},"pinrudy_p50":{"median":0.0027575704721549263,"scale":0.009359911321083356,"lo":0,"hi":0.13702450813010983,"log":true},"pinrudy_p75":{"median":0.024749457983332914,"scale":0.027285996933054314,"lo":0,"hi":0.33985735615480983,"log":true},"pinrudy_p90":{"median":0.06728541313979673,"scale":0.0663087870906092,"lo":0,"hi":0.7141612182582597,"log":true},"pinrudy_p95":{"median":0.11435960965685209,"scale":0.11032805877675095,"lo":0,"hi":0.8791878357040986,"log":true},"pinrudy_p99":{"median":0.3030099907572333,"scale":0.3023564201217275,"lo":0,"hi":1.8769735277514767,"log":true},"pinrudy_peak":{"median":0.6195202515186856,"scale":0.5009425022709336,"lo":0,"hi":3.2455726964303135,"log":true},"pinrudy_top1pct_mean":{"median":0.4279455202800917,"scale":0.3844689733921147,"lo":0,"hi":2.0973121574962064,"log":true},"rudy_over_0.5cap_frac":{"median":0.0017075257228423724,"scale":0.008189137161752891,"lo":0,"hi":0.11037720786338273,"log":true},"rudy_over_0.8cap_frac":{"median":0,"scale":0.00045230387861200843,"lo":0,"hi":0.05486357350554107,"log":true},"rudy_over_1.0cap_frac":{"median":0,"scale":0.007752093267982627,"lo":0,"hi":0.03100837307193051,"log":true},"rudy_over_1.5cap_frac":{"median":0,"scale":0.0023086433805924646,"lo":0,"hi":0.009234573522369859,"log":true},"rudy_overflow_frac_pos":{"median":0,"scale":0.007752093267982627,"lo":0,"hi":0.03100837307193051,"log":true},"rudy_overflow_p95":{"median":0,"scale":1e-9,"lo":0,"hi":0,"log":true},"rudy_p50":{"median":0.052906585753127115,"scale":0.09630703421689202,"lo":0,"hi":0.6536658315433059,"log":true},"rudy_p75":{"median":0.2455002694175268,"scale":0.19328660570324552,"lo":0,"hi":0.8853958334156882,"log":true},"rudy_p90":{"median":0.44922314383492534,"scale":0.25473995112865866,"lo":0,"hi":1.2653762023355104,"log":true},"rudy_p95":{"median":0.6035709283642432,"scale":0.2827837966526129,"lo":0,"hi":1.5484425649003402,"log":true},"rudy_p99":{"median":0.9317913824682866,"scale":0.374028685625824,"lo":0,"hi":2.0033934820444106,"log":true},"rudy_peak":{"median":1.2917838117587943,"scale":0.4492457893457364,"lo":0,"hi":2.53842434040425,"log":true},"rudy_top1pct_mean":{"median":1.0704384517757546,"scale":0.3632642051053611,"lo":0,"hi":2.202658564462138,"log":true}},"score_p50":0.893,"score_p95":2.1634999999999995,"exceed_p95":0,"threshold_score":2.1634999999999995,"threshold_exceed":1,"train_flag_rate":0.05263157894736842};
+if(typeof module!=="undefined")module.exports=OOD_REF;
+
+// pRoute 预测核心: 44 结构特征 + GBM, 与 delivery/struct_features.py 同口径移植.
+// 输入 board: {layers, boundary:[[x,y]...](um), components:[{id,x,y,rot,side}],
+//              pins:[{comp,num,x,y,net}]}
+// 器件密度 bbox 由该器件焊盘包围盒近似 (Python .eprj3 路径同此; DSN 路径用
+// footprint outline, 两者 devdens 略有差, 见 plugin/README.md).
+'use strict';
+const G = 128, PITCH = 0.45;
+const POWER_RE = /(GND|VCC|VDD|VSS|VBAT|VBUS|VIN|VOUT|PWR|EARTH|3V3|5V|12V|1V8|2V5|V33|V18|V3V3|\+\d+V)/i;
+
+function percentile(sorted, q) { // numpy linear
+  if (!sorted.length) return 0;
+  const pos = (sorted.length - 1) * q / 100, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+function pctOf(arr, q) { return percentile([...arr].sort((a, b) => a - b), q); }
+function mean(a) { return a.reduce((s, v) => s + v, 0) / Math.max(a.length, 1); }
+
+class Grid {
+  constructor(pts) {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    this.x0 = Math.min(...xs); this.x1 = Math.max(...xs);
+    this.y0 = Math.min(...ys); this.y1 = Math.max(...ys);
+    const w = Math.max(this.x1 - this.x0, 1), h = Math.max(this.y1 - this.y0, 1);
+    this.scale = (G - 4) / Math.max(w, h); this.cell = 1 / this.scale;
+    this.ox = (G - w * this.scale) / 2; this.oy = (G - h * this.scale) / 2;
+  }
+  xy(x, y) { return [this.ox + (x - this.x0) * this.scale, G - 1 - (this.oy + (y - this.y0) * this.scale)]; }
+  rectAdd(img, xa, ya, xb, yb, val) {
+    const [ca, ra] = this.xy(xa, ya), [cb, rb] = this.xy(xb, yb);
+    const c0 = Math.max(Math.floor(Math.min(ca, cb)), 0), c1 = Math.min(Math.ceil(Math.max(ca, cb)), G);
+    const r0 = Math.max(Math.floor(Math.min(ra, rb)), 0), r1 = Math.min(Math.ceil(Math.max(ra, rb)), G);
+    for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) img[r * G + c] += val;
+  }
+  pointAdd(img, x, y, val = 1) {
+    const [c, r] = this.xy(x, y), ci = Math.round(c), ri = Math.round(r);
+    if (ci >= 0 && ci < G && ri >= 0 && ri < G) img[ri * G + ci] += val;
+  }
+}
+function blur3(img) {
+  const k = [0.25, 0.5, 0.25], tmp = new Float64Array(G * G), out = new Float64Array(G * G);
+  const at = (a, r, c) => a[Math.min(Math.max(r, 0), G - 1) * G + Math.min(Math.max(c, 0), G - 1)];
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++)
+    tmp[r * G + c] = k[0] * at(img, r, c - 1) + k[1] * at(img, r, c) + k[2] * at(img, r, c + 1);
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++)
+    out[r * G + c] = k[0] * at(tmp, r - 1, c) + k[1] * at(tmp, r, c) + k[2] * at(tmp, r + 1, c);
+  return out;
+}
+function boardMask(grid, boundary) {
+  const mask = new Uint8Array(G * G);
+  if (boundary.length < 3) { const t = new Float64Array(G * G); grid.rectAdd(t, grid.x0, grid.y0, grid.x1, grid.y1, 1); t.forEach((v, i) => mask[i] = v > 0 ? 1 : 0); return mask; }
+  const poly = boundary.map(p => grid.xy(p[0], p[1]));
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
+    const cc = c + 0.5, rr = r + 0.5; let inside = false;
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
+      if (y1 === y2) continue;
+      if (((y1 > rr) !== (y2 > rr)) && cc < (x2 - x1) * (rr - y1) / (y2 - y1) + x1) inside = !inside;
+    }
+    mask[r * G + c] = inside ? 1 : 0;
+  }
+  return mask;
+}
+
+function structFeatures(board) {
+  const boundary = board.boundary && board.boundary.length >= 2 ? board.boundary
+    : (() => { const xs = board.pins.map(p => p.x), ys = board.pins.map(p => p.y);
+        return [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]]; })();
+  const grid = new Grid(boundary), mask = boardMask(grid, boundary);
+  const dev = new Float64Array(G * G), pin = new Float64Array(G * G);
+  const pinsByComp = {};
+  for (const p of board.pins) (pinsByComp[p.comp] = pinsByComp[p.comp] || []).push(p);
+  for (const c of board.components) {
+    const ps = pinsByComp[c.id] || [];
+    if (!ps.length) { grid.pointAdd(dev, c.x, c.y); continue; }
+    const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+    grid.rectAdd(dev, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), 1);
+  }
+  for (const p of board.pins) grid.pointAdd(pin, p.x, p.y);
+  const pinBlur = blur3(pin);
+  const layers = Math.max(board.layers || 2, 1), cap = layers / PITCH;
+  const nets = {};
+  if (board.nets) for (const [n, ps] of Object.entries(board.nets)) nets[n] = ps.map(q => ({ x: q[0], y: q[1] }));
+  else for (const p of board.pins) if (p.net) (nets[p.net] = nets[p.net] || []).push(p);
+  const sig = Object.entries(nets).filter(([n, ps]) => ps.length >= 2 && !POWER_RE.test(n)).map(([, ps]) => ps);
+  const bx = boundary.map(p => p[0]), by = boundary.map(p => p[1]);
+  const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+  const wMm = (x1 - x0) / 1000, hMm = (y1 - y0) / 1000, GG = 64;
+  const rudy = new Float64Array(GG * GG), pinrudy = new Float64Array(GG * GG);
+  const cw = (x1 - x0) / GG, chh = (y1 - y0) / GG;
+  const clip = (v, hi) => Math.min(Math.max(v, 0), hi);
+  for (const ps of sig) {
+    const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+    const bw = Math.max(Math.max(...xs) - Math.min(...xs), cw), bh = Math.max(Math.max(...ys) - Math.min(...ys), chh);
+    const demand = ((bw + bh) / 1000) / ((bw / 1000) * (bh / 1000));
+    const c0 = clip(Math.floor((Math.min(...xs) - x0) / cw), GG - 1), c1 = clip(Math.floor((Math.max(...xs) - x0) / cw), GG - 1);
+    const r0 = clip(Math.floor((Math.min(...ys) - y0) / chh), GG - 1), r1 = clip(Math.floor((Math.max(...ys) - y0) / chh), GG - 1);
+    const pr = demand * ps.length / Math.max((bw + bh) / 1000, 1e-9);
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { rudy[r * GG + c] += demand; pinrudy[r * GG + c] += pr; }
+  }
+  const f = {};
+  for (const [nm, m] of [['rudy', rudy], ['pinrudy', pinrudy]]) {
+    const flat = [...m], sorted = [...flat].sort((a, b) => a - b);
+    for (const q of [50, 75, 90, 95, 99]) f[`${nm}_p${q}`] = percentile(sorted, q);
+    f[`${nm}_peak`] = sorted[sorted.length - 1];
+    const k = Math.max(Math.floor(0.01 * flat.length), 1);
+    f[`${nm}_top1pct_mean`] = mean(sorted.slice(-k));
+  }
+  for (const t of [0.5, 0.8, 1.0, 1.5]) f[`rudy_over_${t}cap_frac`] = mean([...rudy].map(v => v > t * cap ? 1 : 0));
+  const ov = [...rudy].map(v => Math.max(v - cap, 0));
+  f.rudy_overflow_p95 = pctOf(ov, 95);
+  f.rudy_overflow_frac_pos = mean(ov.map(v => v > 0 ? 1 : 0));
+  for (const [nm, img] of [['devdens', dev], ['pindens', pinBlur]]) {
+    const m = []; for (let i = 0; i < G * G; i++) if (mask[i]) m.push(img[i]);
+    const vals = m.length ? m : [...img];
+    f[`${nm}_p95`] = pctOf(vals, 95); f[`${nm}_p99`] = pctOf(vals, 99);
+    f[`${nm}_peak`] = Math.max(...vals);
+    const sm = blur3(blur3(img)); let peak = -Infinity;
+    for (let i = 0; i < G * G; i++) if (!m.length || mask[i]) peak = Math.max(peak, sm[i]);
+    f[`${nm}_smooth_peak`] = peak;
+  }
+  const ratios = [], crossd = [];
+  for (const [axis, lo, hi, lenMm] of [[0, x0, x1, hMm], [1, y0, y1, wMm]]) {
+    for (let i = 0; i < 19; i++) {
+      const q = 0.05 + i * (0.9 / 18), c = lo + q * (hi - lo); let cc = 0;
+      for (const ps of sig) {
+        const k = ps.filter(p => (axis === 0 ? p.x : p.y) < c).length;
+        if (k > 0 && k < ps.length) cc += Math.min(k, ps.length - k);
+      }
+      ratios.push(lenMm > 0 ? cc / (lenMm / PITCH * layers) : 0);
+      crossd.push(lenMm > 0 ? cc / lenMm : 0);
+    }
+  }
+  f.cut19_ratio_max = Math.max(...ratios); f.cut19_ratio_p90 = pctOf(ratios, 90);
+  f.cut19_ratio_mean = mean(ratios);
+  f.cut19_ratio_std = Math.sqrt(mean(ratios.map(v => (v - f.cut19_ratio_mean) ** 2)));
+  f.cut19_top2_mean = mean([...ratios].sort((a, b) => a - b).slice(-2));
+  f.cut19_cross_per_mm_max = Math.max(...crossd);
+  f.cut19_frac_over08 = mean(ratios.map(v => v > 0.8 ? 1 : 0));
+  // 引脚可达性
+  const pins = board.pins, nnOther = [];
+  for (let i = 0; i < pins.length; i++) {
+    let best = Infinity;
+    for (let j = 0; j < pins.length; j++) {
+      if (i === j || pins[j].comp === pins[i].comp) continue;
+      const d = Math.hypot(pins[i].x - pins[j].x, pins[i].y - pins[j].y);
+      if (d < best) best = d;
+    }
+    nnOther.push(best / 1000);
+  }
+  const finite = nnOther.filter(Number.isFinite);
+  for (const t of [0.3, 0.5, 0.8, 1.27]) f[`pin_nn_frac_lt${t}`] = mean(nnOther.map(v => v < t ? 1 : 0));
+  f.pin_nn_p25 = pctOf(finite, 25);
+  const edge = pins.map(p => {
+    let best = Infinity;
+    for (let i = 0; i < boundary.length; i++) {
+      const a = boundary[i], b = boundary[(i + 1) % boundary.length];
+      const abx = b[0] - a[0], aby = b[1] - a[1], L2 = abx * abx + aby * aby;
+      const t = L2 === 0 ? 0 : Math.min(Math.max(((p.x - a[0]) * abx + (p.y - a[1]) * aby) / L2, 0), 1);
+      best = Math.min(best, Math.hypot(p.x - (a[0] + t * abx), p.y - (a[1] + t * aby)));
+    }
+    return best / 1000;
+  });
+  f.pin_edge_frac_lt05 = mean(edge.map(v => v < 0.5 ? 1 : 0));
+  f.pin_edge_frac_lt2 = mean(edge.map(v => v < 2 ? 1 : 0));
+  const atPin = pins.map(p => {
+    const c = clip(Math.floor((p.x - x0) / cw), GG - 1), r = clip(Math.floor((p.y - y0) / chh), GG - 1);
+    return rudy[r * GG + c];
+  });
+  f.pin_in_overflow_frac = mean(atPin.map(v => v > cap ? 1 : 0));
+  f.pin_rudy_at_pin_p90 = pctOf(atPin, 90);
+  // 拥塞热点: rudy 64x64 峰值格中心 (um)
+  let peakIdx = 0; rudy.forEach((v, i) => { if (v > rudy[peakIdx]) peakIdx = i; });
+  const hotspot = { x: x0 + ((peakIdx % GG) + 0.5) * cw, y: y0 + (Math.floor(peakIdx / GG) + 0.5) * chh, rudy: rudy[peakIdx], cap };
+  return { features: f, hotspot, rudy64: [...rudy], cap };
+}
+
+const Q = 0.6734; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.870(名义0.90), 20次重复中位0.903
+const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
+  : (typeof require !== 'undefined' ? require('./ood.js') : null);
+function oodAssess(features, board) {
+  if (!_OOD) return { ood: false, score: null, exceed: null, worst_features: [], geometry_reason: null };
+  let sum = 0, exceed = 0; const worst = [];
+  for (const n of _OOD.features) {
+    const st = _OOD.stats[n];
+    let v = features[n] ?? 0; if (st.log) v = Math.log1p(Math.max(v, 0));
+    const z = (v - st.median) / st.scale;
+    sum += Math.min(z * z, 25);
+    if (v < st.lo || v > st.hi) { exceed++; worst.push([Math.abs(z), n]); }
+  }
+  const score = Math.sqrt(sum / _OOD.features.length);
+  let ood = score > _OOD.threshold_score || exceed > _OOD.threshold_exceed;
+  let geo = null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const wMm = (Math.max(...bx) - Math.min(...bx)) / 1000, hMm = (Math.max(...by) - Math.min(...by)) / 1000;
+  const aspect = Math.max(wMm, hMm) / Math.max(Math.min(wMm, hMm), 1e-9);
+  const cellUm = Math.max(wMm, hMm) * 1000 / 124;
+  if (aspect >= 4) { ood = true; geo = `长宽比 ${aspect.toFixed(1)}>=4 长条板`; }
+  else if (cellUm > 1000) { ood = true; geo = `网格格边长 ${cellUm.toFixed(0)}um>1000um`; }
+  worst.sort((a, b) => b[0] - a[0]);
+  return { ood, score: +score.toFixed(3), exceed, threshold_score: +_OOD.threshold_score.toFixed(3),
+           threshold_exceed: _OOD.threshold_exceed, worst_features: worst.slice(0, 5).map(w => w[1]),
+           geometry_reason: geo };
+}
+function ruleFeatures(board) {
+  // 规则辅助量, 不进GBM: board.rules 由入口尽力读取, 缺失明标 unknown
+  const r = board.rules || {};
+  const pitchMm = (r.width_um && r.clearance_um) ? (r.width_um + r.clearance_um) / 1000 : null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const area = Math.max((Math.max(...bx) - Math.min(...bx)) * (Math.max(...by) - Math.min(...by)), 1);
+  let koArea = 0; const kos = board.keepouts || [];
+  for (const k of kos) koArea += Math.abs(k[2] - k[0]) * Math.abs(k[3] - k[1]);
+  return { rule_width_um: r.width_um ?? null, rule_clearance_um: r.clearance_um ?? null,
+    rule_via_diam_um: r.via_diam_um ?? null,
+    rule_pitch_mm: pitchMm ? +pitchMm.toFixed(3) : null,
+    rule_pitch_ratio_vs_model: pitchMm ? +(pitchMm / PITCH).toFixed(3) : null,
+    keepout_count: kos.length, keepout_area_frac: +Math.min(koArea / area, 1).toFixed(4),
+    rule_known: !!pitchMm,
+    rule_caution: pitchMm ? (pitchMm / PITCH >= 0.7 && pitchMm / PITCH <= 1.5 ? null
+      : '规则 pitch 与模型容量假设差 >1.5 倍, 概率仅供参考')
+      : '未读到设计规则, 模型对规则失明, 概率仅供参考' };
+}
+function predict(board, model) {
+  const { features, hotspot, rudy64, cap } = structFeatures(board);
+  let F = model.init;
+  for (const st of model.stumps) {
+    const c = model.features[st.j]; let v = features[c] ?? 0;
+    if (model.log_features.includes(c)) v = Math.log1p(Math.max(v, 0));
+    F += model.lr * (v <= st.thr ? st.lv : st.rv);
+  }
+  const p = 1 / (1 + Math.exp(-F));
+  const ood = oodAssess(features, board);
+  let set = (1 - Q < p && p < Q) ? '{0,1}' : (p >= Q ? '{1}' : '{0}');
+  let advice = { '{0,1}': '不确定: 快速档先跑, 失败优先升级高努力', '{1}': '快速档大概率成功', '{0}': '快速档大概率失败, 直接高努力或改布局' }[set];
+  if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 OOD 参考分布(247板), p 仅供参考, 不做 triage 判定'; }
+  return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
+           components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
+           hotspot, rudy64, cap, features, ood, rule_features: ruleFeatures(board),
+           conformal_coverage_test: 0.870, conformal_coverage_median20: 0.903 };
+}
+if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };
+
+// pRoute 质检层标注 (插件侧): 与 delivery/qc_agent.py 同 schema proute-qc/1.
+// AI 画板 -> annotate 标注最可能出问题处 -> AI 按 action 改 -> recheck 复检.
+// 判定确定性, 热点未校准只标位置. 经 eda.sys_ExternalApi.register 暴露给
+// 其他扩展/独立脚本/runApi: external.proute.annotate() / .recheck(prev)
+'use strict';
+
+function qcHotspots(board, topk = 5, grid = 16) {
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+  const cw = (x1 - x0) / grid, ch = (y1 - y0) / grid, cells = {};
+  for (const pin of board.pins) {
+    const i = cw ? Math.min(grid - 1, Math.max(0, Math.floor((pin.x - x0) / cw))) : 0;
+    const j = ch ? Math.min(grid - 1, Math.max(0, Math.floor((pin.y - y0) / ch))) : 0;
+    (cells[i + ',' + j] = cells[i + ',' + j] || []).push(pin);
+  }
+  return Object.entries(cells).sort((a, b) => b[1].length - a[1].length).slice(0, topk)
+    .map(([key, pins]) => {
+      const [i, j] = key.split(',').map(Number);
+      return {
+        cell_mm: [+((x0 + (i + .5) * cw) / 1000).toFixed(1), +((y0 + (j + .5) * ch) / 1000).toFixed(1)],
+        pins_in_cell: pins.length,
+        components: [...new Set(pins.map(p => String(p.comp)))].slice(0, 8),
+        nets: [...new Set(pins.map(p => p.net).filter(Boolean))].slice(0, 8),
+      };
+    });
+}
+
+function qcAnnotate(board, r) {
+  const p = r.p_fast_success;
+  let pset = r.conformal_set;
+  const findings = [];
+  if (r.ood && r.ood.ood) {
+    pset = '{0,1}';
+    findings.push({ id: 'ood', severity: 'high', kind: 'out_of_distribution',
+      detail: r.ood.geometry_reason || '特征超出 OOD 参考分布(247板)',
+      action: 'abstain: 不做判定, 交人工或直接高努力布线' });
+  }
+  if (pset === '{0}') findings.push({ id: 'low_p', severity: 'high', kind: 'routability',
+    detail: `快速档布通概率 p=${p.toFixed(3)}, 预测集 {0}`,
+    action: '改布局(疏散热点器件)或直接高努力档, 不要快速档硬跑' });
+  else if (pset === '{0,1}' && !(r.ood && r.ood.ood))
+    findings.push({ id: 'uncertain', severity: 'medium', kind: 'routability',
+      detail: `p=${p.toFixed(3)} 落在共形不确定带, 预测集 {0,1} 弃权`,
+      action: '快速档先跑, 失败优先升级高努力; 或先疏散热点再复检' });
+  const rules = r.rule_features || {};
+  if (!rules.rule_pitch_mm) findings.push({ id: 'rule_unknown', severity: 'medium', kind: 'rules',
+    detail: '未读到设计规则, 模型对规则失明',
+    action: '画板 AI 补报线宽/间距/过孔, 或确认规则不严于 0.45mm pitch 假设' });
+  else if (rules.rule_pitch_ratio_vs_model > 1.2)
+    findings.push({ id: 'rule_tight', severity: 'medium', kind: 'rules',
+      detail: `规则 pitch 比模型容量假设严 ${rules.rule_pitch_ratio_vs_model} 倍`,
+      action: '实际可布通性低于 p, 考虑放宽规则或预留通道' });
+  qcHotspots(board).forEach((h, k) => {
+    if (k === 0 || h.pins_in_cell >= 8) findings.push({
+      id: 'hotspot_' + k, severity: k ? 'medium' : 'high',
+      kind: 'congestion_hotspot_uncalibrated', ...h,
+      action: `疏散 ${h.components.slice(0, 4).join(',')} 周边器件或给穿越网络留通道` });
+  });
+  const verdict = (r.ood && r.ood.ood) ? 'abstain' : (pset === '{1}' ? 'pass' : 'revise');
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  return {
+    schema: 'proute-qc/1', format: 'eda-plugin',
+    board_mm: [+((Math.max(...bx) - Math.min(...bx)) / 1000).toFixed(1),
+               +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
+    components: r.components, pins: r.pins,
+    p_fast_success: +p.toFixed(3), conformal_set: pset, q: 0.6734,
+    coverage_test: 0.870, coverage_median20: 0.903,
+    ood: r.ood, rule_features: rules, triage_advice: r.triage_advice,
+    findings, verdict,
+    next: { pass: '放行快速档布线', revise: '画板 AI 按 findings 修改后调 recheck',
+            abstain: '交人工或直接高努力, p 仅供参考' }[verdict],
+    caliber: 'p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.839), 非嘉立创布通保证; 热点未校准只标位置',
+  };
+}
+
+function qcRecheck(prev, board, r) {
+  const cur = qcAnnotate(board, r);
+  const prevIds = new Set((prev.findings || []).map(f => f.id));
+  const curIds = new Set(cur.findings.map(f => f.id));
+  return { schema: 'proute-qc/1', mode: 'recheck',
+    p_before: prev.p_fast_success, p_after: cur.p_fast_success,
+    p_delta: +(cur.p_fast_success - (prev.p_fast_success || 0)).toFixed(3),
+    verdict_before: prev.verdict, verdict_after: cur.verdict,
+    findings_resolved: [...prevIds].filter(id => !curIds.has(id)).sort(),
+    findings_new: [...curIds].filter(id => !prevIds.has(id)).sort(),
+    findings_remaining: [...curIds].filter(id => prevIds.has(id)).sort(),
+    current: cur };
+}
+
+if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots };
+
+// pRoute 嘉立创EDA专业版扩展入口. PCB 页菜单「pRoute 布线前预测」点开跑.
+// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 纯本地计算, 不联网不写板.
+// API 依据 prodocs.lceda.cn 扩展 API (BETA): pcb_PrimitiveComponent.getAll /
+// getAllPinsByPrimitiveId, pcb_PrimitivePolyline.getAll('',11),
+// getState_Polygon().getSource(), sys_Dialog.showInformationMessage,
+// sys_IFrame.openIFrame, sys_Storage.setExtensionUserConfig.
+'use strict';
+const MIL = 25.4; // mil -> um
+
+function state(obj, name) {
+  const fn = obj && obj['getState_' + name];
+  try { return typeof fn === 'function' ? fn.call(obj) : undefined; } catch (e) { return undefined; }
+}
+function polygonPoints(source) {
+  // source: [x,y,'L',x,y,...] / ['R',x,y,w,h,ang,corner] / ['CIRCLE',cx,cy,r] 命令式数组 (mil)
+  const pts = []; if (!Array.isArray(source)) return pts;
+  let i = 0;
+  const nums = k => { const o = []; while (i < source.length && o.length < k && typeof source[i] === 'number') o.push(source[i++]); return o; };
+  while (i < source.length) {
+    const tok = source[i];
+    if (typeof tok === 'number') { const v = nums(2); if (v.length === 2) pts.push(v); }
+    else if (tok === 'R') { i++; const v = nums(6); if (v.length >= 4) { const [x, y, w, h] = v; pts.push([x, y], [x + w, y], [x + w, y - h], [x, y - h]); } }
+    else if (tok === 'CIRCLE') { i++; const v = nums(3); if (v.length >= 2) pts.push([v[0], v[1]]); }
+    else if (tok === 'ARC') { i++; const v = nums(3); if (v.length === 3) pts.push([v[1], v[2]]); }
+    else { i++; const v = nums(2); if (v.length === 2) pts.push(v); }
+  }
+  return pts.map(([x, y]) => [x * MIL, y * MIL]);
+}
+
+async function collectBoard(eda) {
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) throw new Error('当前 PCB 没有器件: 先打开 PCB 页并导入/放置器件再跑预测');
+  const components = [], pins = [], nets = {};
+  for (const c of comps) {
+    const id = String(state(c, 'PrimitiveId'));
+    components.push({ id, x: (state(c, 'X') || 0) * MIL, y: (state(c, 'Y') || 0) * MIL,
+                      rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1 });
+    let pads = [];
+    try { pads = (typeof c.getAllPins === 'function' ? await c.getAllPins()
+                 : await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)) || []; } catch (e) { pads = []; }
+    pads.forEach((pad, idx) => {
+      const x = state(pad, 'X'), y = state(pad, 'Y');
+      if (typeof x !== 'number' || typeof y !== 'number') return;
+      const net = state(pad, 'Net') || '';
+      const num = String(state(pad, 'PadNumber') ?? state(pad, 'Number') ?? idx + 1);
+      pins.push({ comp: id, num, x: x * MIL, y: y * MIL, net });
+      if (net) (nets[net] = nets[net] || []).push([x * MIL, y * MIL]);
+    });
+  }
+  if (!pins.length) throw new Error('读不到焊盘坐标: 扩展 API 为 BETA, 请确认 EDA 版本并反馈');
+  let boundary = [];
+  try {
+    const outlines = await eda.pcb_PrimitivePolyline.getAll('', 11);
+    for (const o of outlines || []) {
+      const poly = state(o, 'Polygon');
+      const src = poly && typeof poly.getSource === 'function' ? poly.getSource() : poly;
+      boundary = boundary.concat(polygonPoints(src));
+    }
+  } catch (e) { /* 无板框时 predict 用焊盘包围盒 */ }
+  let layers = 2;
+  try {
+    const all = await eda.pcb_Layer.getAllLayers();
+    const copper = (all || []).filter(l => {
+      const t = String(state(l, 'LayerType') ?? l.layerType ?? l.type ?? '');
+      return /TOP|BOTTOM|INNER/i.test(t);
+    }).length;
+    if (copper >= 2) layers = copper;
+  } catch (e) { /* 默认 2 层, 与训练集主体一致 */ }
+  const rules = {};
+  try { // 规则 API 随版本变, 尽力而为, 读不到明标 unknown(不编造)
+    const drc = eda.pcb_Drc || eda.pcb_Rule || eda.pcb_DesignRule;
+    const cfg = drc && (drc.getConfig ? await drc.getConfig()
+      : drc.getAllRules ? await drc.getAllRules() : null);
+    const flat = JSON.stringify(cfg || {});
+    const grab = re => { const m = flat.match(re); return m ? parseFloat(m[1]) : undefined; };
+    const w = grab(/"(?:trackWidth|width|lineWidth)"\s*:\s*([\d.]+)/i);
+    const c = grab(/"(?:clearance|spacing)"\s*:\s*([\d.]+)/i);
+    if (w) rules.width_um = w * MIL; if (c) rules.clearance_um = c * MIL;
+  } catch (e) { /* 规则未知, predict 明标 */ }
+  return { layers, boundary, components, pins, nets, rules, keepouts: [] };
+}
+
+function formatResult(r) {
+  return [
+    `快速档布通概率 p = ${r.p_fast_success.toFixed(3)}  (置信度 ${r.confidence_0_100.toFixed(1)}/100)`,
+    `共形预测集 ${r.conformal_set} (q=0.6734, 名义 90%, 千板 test231 覆盖 0.870, 重复中位 0.903)`,
+    r.ood && r.ood.ood ? `OOD 弃权: score ${r.ood.score}, 越界特征 ${r.ood.exceed} 个${r.ood.geometry_reason ? ', ' + r.ood.geometry_reason : ''}` : `OOD 检查通过 (score ${r.ood ? r.ood.score : '?'})`,
+    r.rule_features && r.rule_features.rule_caution ? `规则: ${r.rule_features.rule_caution}` : `规则 pitch ${r.rule_features ? r.rule_features.rule_pitch_mm : '?'}mm`,
+    `triage: ${r.triage_advice}`,
+    `器件 ${r.components} / 焊盘 ${r.pins} / 铜层 ${r.layers}`,
+    `拥塞热点约 (${(r.hotspot.x / 1000).toFixed(1)}mm, ${(r.hotspot.y / 1000).toFixed(1)}mm), RUDY ${r.hotspot.rudy.toFixed(2)} / 容量 ${r.cap.toFixed(2)}`,
+    '',
+    '口径: 44 结构特征 GBM, 千板版 train462 拟合, test231 AUC 0.839 (A档0.805)。器件级着色未校准, 只标热点。',
+    '预测不准时系统弃权 ({0,1}), 不硬报。',
+  ].join('\n');
+}
+
+async function runPredict(eda, predictFn, model) {
+  const board = await collectBoard(eda);
+  const r = predictFn(board, model);
+  try {
+    await eda.sys_Storage.setExtensionUserConfig('proute_last_result', JSON.stringify({
+      p: r.p_fast_success, set: r.conformal_set, advice: r.triage_advice,
+      components: r.components, pins: r.pins, layers: r.layers,
+      hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
+      boundary: board.boundary,
+    }));
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
+    if (!opened) throw new Error('iframe 未打开');
+  } catch (e) {
+    eda.sys_Dialog.showInformationMessage(formatResult(r), 'pRoute 布线前预测');
+  }
+  return r;
+}
+
+async function proutePredict() {
+  try { await runPredict(eda, predict, MODEL); }
+  catch (e) { eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute 布线前预测'); }
+}
+function about() {
+  eda.sys_Dialog.showInformationMessage(
+    'pRoute: 布线前预测 PCB 可布通性, 给校准置信度, 不准时弃权。\n' +
+    '在 PCB 页点菜单「pRoute 布线前预测」运行, 纯本地计算, 不联网, 不改板。\n' +
+    '仓库: github.com/haik-d/pRoute (#嘉立创EDA AI生态热身赛)', 'pRoute');
+}
+// 质检层 ExternalApi: 画板 AI/其他扩展/runApi 调用
+//   await external.proute.annotate()      -> proute-qc/1 标注 JSON
+//   await external.proute.recheck(prev)   -> 改后差分
+// 依据 prodocs SYS_ExternalApi.register(namespace, apiName, callFn, help)
+function registerQcApi(edaObj, predictFn, model, qc) {
+  if (!edaObj || !edaObj.sys_ExternalApi || typeof edaObj.sys_ExternalApi.register !== 'function')
+    return false;
+  const annotate = async () => {
+    const board = await collectBoard(edaObj);
+    return qc.qcAnnotate(board, predictFn(board, model));
+  };
+  edaObj.sys_ExternalApi.register('proute', 'annotate', annotate, {
+    title: 'pRoute 质检标注', description: '标注当前 PCB 最可能布不通处: p/共形集/findings/verdict(pass|revise|abstain)',
+    params: [], returns: { type: 'Promise<object>', description: 'proute-qc/1 标注 JSON' } });
+  edaObj.sys_ExternalApi.register('proute', 'recheck', async (prev) => {
+    const board = await collectBoard(edaObj);
+    return qc.qcRecheck(prev || {}, board, predictFn(board, model));
+  }, { title: 'pRoute 质检复检', description: '改布局后复检: p 差分与 findings 增减',
+    params: [{ name: 'prev', type: 'object', description: '上次 annotate 返回的标注', required: true }],
+    returns: { type: 'Promise<object>', description: 'proute-qc/1 recheck 差分 JSON' } });
+  return true;
+}
+try { // 扩展主线程加载即注册; Node 测试环境无 eda/qc 全局则跳过
+  if (typeof eda !== 'undefined' && typeof qcAnnotate !== 'undefined')
+    registerQcApi(eda, predict, MODEL, { qcAnnotate, qcRecheck });
+} catch (e) { /* 注册失败不挡菜单预测 */ }
+if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi };

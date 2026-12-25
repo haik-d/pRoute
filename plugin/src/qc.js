@@ -32,7 +32,7 @@ function qcAnnotate(board, r) {
   if (r.ood && r.ood.ood) {
     pset = '{0,1}';
     findings.push({ id: 'ood', severity: 'high', kind: 'out_of_distribution',
-      detail: r.ood.geometry_reason || '特征超出 247 板训练分布',
+      detail: r.ood.geometry_reason || '特征超出 OOD 参考分布(247板)',
       action: 'abstain: 不做判定, 交人工或直接高努力布线' });
   }
   if (pset === '{0}') findings.push({ id: 'low_p', severity: 'high', kind: 'routability',
@@ -63,13 +63,13 @@ function qcAnnotate(board, r) {
     board_mm: [+((Math.max(...bx) - Math.min(...bx)) / 1000).toFixed(1),
                +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
     components: r.components, pins: r.pins,
-    p_fast_success: +p.toFixed(3), conformal_set: pset, q: 0.716,
-    coverage_test: 0.911, coverage_mondrian: 0.894,
+    p_fast_success: +p.toFixed(3), conformal_set: pset, q: 0.6734,
+    coverage_test: 0.870, coverage_median20: 0.903,
     ood: r.ood, rule_features: rules, triage_advice: r.triage_advice,
     findings, verdict,
     next: { pass: '放行快速档布线', revise: '画板 AI 按 findings 修改后调 recheck',
             abstain: '交人工或直接高努力, p 仅供参考' }[verdict],
-    caliber: 'p=FreeRouting 快速档布通概率(247 板训练 AUC 0.812), 非嘉立创布通保证; 热点未校准只标位置',
+    caliber: 'p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.839), 非嘉立创布通保证; 热点未校准只标位置',
   };
 }
 

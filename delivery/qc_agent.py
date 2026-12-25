@@ -17,7 +17,7 @@ findings 来源全部确定性: 共形预测集、OOD、规则失明/规则 pitc
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-Q = 0.716
+Q = 0.6734
 SCHEMA = "proute-qc/1"
 
 def load_board(path):
@@ -81,7 +81,7 @@ def annotate_board(board, fmt="board", path="<board>"):
     if ood["ood"]:
         pset = "{0,1}"
         findings.append({"id": "ood", "severity": "high", "kind": "out_of_distribution",
-            "detail": ood.get("geometry_reason") or "特征超出 247 板训练分布",
+            "detail": ood.get("geometry_reason") or "特征超出 OOD 参考分布(247板)",
             "action": "abstain: 不做判定, 交人工或直接高努力布线"})
     if pset == "{0}":
         findings.append({"id": "low_p", "severity": "high", "kind": "routability",
@@ -109,12 +109,12 @@ def annotate_board(board, fmt="board", path="<board>"):
             "board_mm": [round(w_mm, 1), round(h_mm, 1)],
             "components": len(board["places"]), "pins": len(board["pin_xy"]),
             "p_fast_success": round(p, 3), "conformal_set": pset, "q": Q,
-            "coverage_test": 0.911, "coverage_mondrian": 0.894,
+            "coverage_test": 0.870, "coverage_median20": 0.903,
             "ood": ood, "rule_features": rules, "findings": findings,
             "verdict": verdict,
             "next": {"pass": "放行快速档布线", "revise": "画板 AI 按 findings 修改后调 recheck",
                      "abstain": "交人工或直接高努力, p 仅供参考"}[verdict],
-            "caliber": "p=FreeRouting 快速档布通概率(247 板训练 AUC 0.812), "
+            "caliber": "p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.839), "
                        "非嘉立创布通保证; 热点未校准只标位置"}
 
 def recheck(prev, path):

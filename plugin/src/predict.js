@@ -174,7 +174,7 @@ function structFeatures(board) {
   return { features: f, hotspot, rudy64: [...rudy], cap };
 }
 
-const Q = 0.716; // 校准124, 测试123覆盖0.911(名义0.90), Mondrian 0.894; 旧full9的0.878已弃用
+const Q = 0.6734; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.870(名义0.90), 20次重复中位0.903
 const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
   : (typeof require !== 'undefined' ? require('./ood.js') : null);
 function oodAssess(features, board) {
@@ -231,10 +231,10 @@ function predict(board, model) {
   const ood = oodAssess(features, board);
   let set = (1 - Q < p && p < Q) ? '{0,1}' : (p >= Q ? '{1}' : '{0}');
   let advice = { '{0,1}': '不确定: 快速档先跑, 失败优先升级高努力', '{1}': '快速档大概率成功', '{0}': '快速档大概率失败, 直接高努力或改布局' }[set];
-  if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 247 板训练分布, p 仅供参考, 不做 triage 判定'; }
+  if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 OOD 参考分布(247板), p 仅供参考, 不做 triage 判定'; }
   return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
            components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
            hotspot, rudy64, cap, features, ood, rule_features: ruleFeatures(board),
-           conformal_coverage_test: 0.911, conformal_coverage_mondrian: 0.894 };
+           conformal_coverage_test: 0.870, conformal_coverage_median20: 0.903 };
 }
 if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };

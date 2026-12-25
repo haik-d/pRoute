@@ -83,14 +83,14 @@ async function collectBoard(eda) {
 function formatResult(r) {
   return [
     `快速档布通概率 p = ${r.p_fast_success.toFixed(3)}  (置信度 ${r.confidence_0_100.toFixed(1)}/100)`,
-    `共形预测集 ${r.conformal_set} (q=0.716, 名义 90%, 测试覆盖 0.911, Mondrian 0.894)`,
+    `共形预测集 ${r.conformal_set} (q=0.6734, 名义 90%, 千板 test231 覆盖 0.870, 重复中位 0.903)`,
     r.ood && r.ood.ood ? `OOD 弃权: score ${r.ood.score}, 越界特征 ${r.ood.exceed} 个${r.ood.geometry_reason ? ', ' + r.ood.geometry_reason : ''}` : `OOD 检查通过 (score ${r.ood ? r.ood.score : '?'})`,
     r.rule_features && r.rule_features.rule_caution ? `规则: ${r.rule_features.rule_caution}` : `规则 pitch ${r.rule_features ? r.rule_features.rule_pitch_mm : '?'}mm`,
     `triage: ${r.triage_advice}`,
     `器件 ${r.components} / 焊盘 ${r.pins} / 铜层 ${r.layers}`,
     `拥塞热点约 (${(r.hotspot.x / 1000).toFixed(1)}mm, ${(r.hotspot.y / 1000).toFixed(1)}mm), RUDY ${r.hotspot.rudy.toFixed(2)} / 容量 ${r.cap.toFixed(2)}`,
     '',
-    '口径: 44 结构特征 GBM, 247 块真实板训练 OOF AUC 0.812。器件级着色未校准, 只标热点。',
+    '口径: 44 结构特征 GBM, 千板版 train462 拟合, test231 AUC 0.839 (A档0.805)。器件级着色未校准, 只标热点。',
     '预测不准时系统弃权 ({0,1}), 不硬报。',
   ].join('\n');
 }

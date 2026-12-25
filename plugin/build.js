@@ -11,7 +11,7 @@ fs.mkdirSync(path.join(root, 'images'), { recursive: true });
 // 模型从 delivery 同步, 防漂移
 const model = JSON.parse(fs.readFileSync(path.join(root, '../delivery/data/gbm_struct_model.json'), 'utf8'));
 fs.writeFileSync(path.join(root, 'src/model.js'),
-  '// 由 delivery/data/gbm_struct_model.json 生成, 勿手改. 247板训练, OOF AUC 0.812\nconst MODEL=' +
+  '// 由 delivery/data/gbm_struct_model.json 生成, 勿手改. 千板版 train462, test231 AUC 0.839\nconst MODEL=' +
   JSON.stringify(model) + ';\nif(typeof module!=="undefined")module.exports=MODEL;\n');
 const oodRef = JSON.parse(fs.readFileSync(path.join(root, '../delivery/data/ood_reference.json'), 'utf8'));
 fs.writeFileSync(path.join(root, 'src/ood.js'),
