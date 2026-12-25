@@ -1,0 +1,831 @@
+{
+ "schema": "proute-qc-multimodel-crossval/1",
+ "prereg": "qc_multimodel_prereg.md seed=20261225 y分层10/10 同谱系最多1",
+ "note": "盲评不见p与真值; n=20只验协议与一致性不作排名; top_feature为代理非空间热点",
+ "boards": [
+  {
+   "id": "B01",
+   "key": "corpus__Spaceflight-Rocketry-Giessen-e-V__Telemetry__TelemetryGroundstationDB",
+   "y": 1,
+   "proute_p": 0.628,
+   "proute_verdict": "abstain",
+   "zmax_feature": "rudy_over_1.0cap_frac",
+   "features": {
+    "pindens_smooth_peak": 0.1562,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.0432,
+    "rudy_peak": 2.1405,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.009,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B02",
+   "key": "pcbench__bullion_bullion",
+   "y": 0,
+   "proute_p": 0.716,
+   "proute_verdict": "abstain",
+   "zmax_feature": "rudy_peak",
+   "features": {
+    "pindens_smooth_peak": 0.2051,
+    "pindens_peak": 0.375,
+    "rudy_p99": 0.8549,
+    "rudy_peak": 3.1125,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0125,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B03",
+   "key": "corpus__UzixLS__rgb2svideo__rgb2svideo",
+   "y": 0,
+   "proute_p": 0.114,
+   "proute_verdict": "revise",
+   "zmax_feature": "pin_nn_frac_lt0.5",
+   "features": {
+    "pindens_smooth_peak": 0.1953,
+    "pindens_peak": 0.5,
+    "rudy_p99": 3.5564,
+    "rudy_peak": 4.6123,
+    "rudy_over_1.0cap_frac": 0.0022,
+    "cut19_ratio_mean": 0.0513,
+    "pin_nn_frac_lt0.5": 0.1525,
+    "pin_in_overflow_frac": 0.0169
+   }
+  },
+  {
+   "id": "B04",
+   "key": "pcbench__deskbot_breakout",
+   "y": 1,
+   "proute_p": 0.853,
+   "proute_verdict": "pass",
+   "zmax_feature": "rudy_over_1.0cap_frac",
+   "features": {
+    "pindens_smooth_peak": 0.0977,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.1739,
+    "rudy_peak": 1.7476,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0117,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B05",
+   "key": "pcbench__stm32_ccd_camera_ccd",
+   "y": 0,
+   "proute_p": 0.114,
+   "proute_verdict": "revise",
+   "zmax_feature": "pin_nn_frac_lt0.5",
+   "features": {
+    "pindens_smooth_peak": 0.3223,
+    "pindens_peak": 0.5,
+    "rudy_p99": 2.8788,
+    "rudy_peak": 8.0418,
+    "rudy_over_1.0cap_frac": 0.0024,
+    "cut19_ratio_mean": 0.0291,
+    "pin_nn_frac_lt0.5": 0.271,
+    "pin_in_overflow_frac": 0.129
+   }
+  },
+  {
+   "id": "B06",
+   "key": "pcbench__bldc-gimbal-1d_r1_gimbal-board",
+   "y": 1,
+   "proute_p": 0.609,
+   "proute_verdict": "abstain",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 0.3125,
+    "pindens_peak": 0.5,
+    "rudy_p99": 1.2267,
+    "rudy_peak": 2.3055,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.014,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B07",
+   "key": "pcbench__esp8266-external-temp-sensor_external-temp-sensor",
+   "y": 1,
+   "proute_p": 0.878,
+   "proute_verdict": "pass",
+   "zmax_feature": "rudy_over_1.0cap_frac",
+   "features": {
+    "pindens_smooth_peak": 0.0977,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.4006,
+    "rudy_peak": 1.821,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0182,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B08",
+   "key": "pcbench__analogevse_AnalogEVSE",
+   "y": 1,
+   "proute_p": 0.69,
+   "proute_verdict": "abstain",
+   "zmax_feature": "pin_nn_frac_lt0.5",
+   "features": {
+    "pindens_smooth_peak": 0.1956,
+    "pindens_peak": 0.5,
+    "rudy_p99": 0.9569,
+    "rudy_peak": 1.7482,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0212,
+    "pin_nn_frac_lt0.5": 0.0203,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B09",
+   "key": "pcbench__Phased-Array-Microphone-using-FPGA_SateliteMicrophone",
+   "y": 1,
+   "proute_p": 0.878,
+   "proute_verdict": "pass",
+   "zmax_feature": "rudy_over_1.0cap_frac",
+   "features": {
+    "pindens_smooth_peak": 0.0977,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.1218,
+    "rudy_peak": 1.5066,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0212,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B10",
+   "key": "pcbench__R1002_R1002",
+   "y": 1,
+   "proute_p": 0.424,
+   "proute_verdict": "abstain",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 0.293,
+    "pindens_peak": 0.5,
+    "rudy_p99": 1.8289,
+    "rudy_peak": 2.7435,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0317,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B11",
+   "key": "pcbench__BB-PWR-8009_BB-PWR-8009_revA",
+   "y": 1,
+   "proute_p": 0.756,
+   "proute_verdict": "pass",
+   "zmax_feature": "pin_in_overflow_frac",
+   "features": {
+    "pindens_smooth_peak": 0.0977,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.5027,
+    "rudy_peak": 6.284,
+    "rudy_over_1.0cap_frac": 0.0044,
+    "cut19_ratio_mean": 0.0238,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0769
+   }
+  },
+  {
+   "id": "B12",
+   "key": "pcbench__kitspace_Potentiometer_mount_24LED",
+   "y": 0,
+   "proute_p": 0.564,
+   "proute_verdict": "abstain",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 0.3076,
+    "pindens_peak": 0.375,
+    "rudy_p99": 0.0,
+    "rudy_peak": 0.0,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B13",
+   "key": "corpus__duckyb__eternal-keypad__eternal-keypad",
+   "y": 0,
+   "proute_p": 0.211,
+   "proute_verdict": "revise",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 1.2817,
+    "pindens_peak": 2.0625,
+    "rudy_p99": 1.0412,
+    "rudy_peak": 1.4498,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.061,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B14",
+   "key": "corpus__ChrisChrisLoLo__loongcat40__loongcat40",
+   "y": 0,
+   "proute_p": 0.176,
+   "proute_verdict": "revise",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 0.5078,
+    "pindens_peak": 1.0,
+    "rudy_p99": 0.7986,
+    "rudy_peak": 1.0845,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0413,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B15",
+   "key": "corpus__Jana-Marie__hoverboard-breakout__bobbycar",
+   "y": 1,
+   "proute_p": 0.614,
+   "proute_verdict": "abstain",
+   "zmax_feature": "cut19_ratio_mean",
+   "features": {
+    "pindens_smooth_peak": 0.1953,
+    "pindens_peak": 0.5,
+    "rudy_p99": 0.9634,
+    "rudy_peak": 1.4353,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0382,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B16",
+   "key": "pcbench__T962A-UpgradeBoard_T962A-UpgradeBoard",
+   "y": 0,
+   "proute_p": 0.31,
+   "proute_verdict": "abstain",
+   "zmax_feature": "pindens_smooth_peak",
+   "features": {
+    "pindens_smooth_peak": 0.3027,
+    "pindens_peak": 0.5,
+    "rudy_p99": 1.7987,
+    "rudy_peak": 2.7379,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0173,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B17",
+   "key": "pcbench__induction-hob_temperature-sensor",
+   "y": 0,
+   "proute_p": 0.193,
+   "proute_verdict": "revise",
+   "zmax_feature": "pin_nn_frac_lt0.5",
+   "features": {
+    "pindens_smooth_peak": 0.1953,
+    "pindens_peak": 0.5,
+    "rudy_p99": 2.0514,
+    "rudy_peak": 2.6204,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0537,
+    "pin_nn_frac_lt0.5": 0.0909,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B18",
+   "key": "pcbench__TurbiGnUSB_Turbidignusb",
+   "y": 1,
+   "proute_p": 0.703,
+   "proute_verdict": "abstain",
+   "zmax_feature": "rudy_peak",
+   "features": {
+    "pindens_smooth_peak": 0.1562,
+    "pindens_peak": 0.25,
+    "rudy_p99": 1.0524,
+    "rudy_peak": 2.8317,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0147,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0
+   }
+  },
+  {
+   "id": "B19",
+   "key": "corpus__YC-Lam__IP5328P-powerbank_design__usbpd_powerbank",
+   "y": 0,
+   "proute_p": 0.096,
+   "proute_verdict": "revise",
+   "zmax_feature": "pin_in_overflow_frac",
+   "features": {
+    "pindens_smooth_peak": 0.3713,
+    "pindens_peak": 0.75,
+    "rudy_p99": 2.5159,
+    "rudy_peak": 7.3868,
+    "rudy_over_1.0cap_frac": 0.0046,
+    "cut19_ratio_mean": 0.0396,
+    "pin_nn_frac_lt0.5": 0.0,
+    "pin_in_overflow_frac": 0.0247
+   }
+  },
+  {
+   "id": "B20",
+   "key": "pcbench__LPC2148_Stick_LPC2148_stick",
+   "y": 0,
+   "proute_p": 0.058,
+   "proute_verdict": "revise",
+   "zmax_feature": "pin_nn_frac_lt0.5",
+   "features": {
+    "pindens_smooth_peak": 0.6289,
+    "pindens_peak": 1.0,
+    "rudy_p99": 2.4226,
+    "rudy_peak": 3.6648,
+    "rudy_over_1.0cap_frac": 0.0,
+    "cut19_ratio_mean": 0.0645,
+    "pin_nn_frac_lt0.5": 0.0067,
+    "pin_in_overflow_frac": 0.0
+   }
+  }
+ ],
+ "baselines": {
+  "always_abstain": {
+   "coverage_non_abstain": 0.0,
+   "selective_acc": null,
+   "agree_proute_verdict": 0.45
+  },
+  "always_pass_acc": 0.5,
+  "always_revise_acc": 0.5,
+  "proute": {
+   "n_parsed": 20,
+   "auc": 0.93,
+   "acc_at_0.5": 0.85,
+   "abstain_rate": 0.45,
+   "coverage_non_abstain": 0.55,
+   "selective_acc": 1.0,
+   "agree_proute_verdict": 1.0,
+   "top_feature_proxy_match": 1.0
+  }
+ },
+ "results": [
+  {
+   "model": "claude-sonnet-5-6",
+   "http_status": "200",
+   "usage": {
+    "prompt_tokens": 3285,
+    "completion_tokens": 2071,
+    "total_tokens": 5356
+   },
+   "free": false,
+   "metrics": {
+    "n_parsed": 20,
+    "auc": 0.9,
+    "acc_at_0.5": 0.8,
+    "abstain_rate": 0.05,
+    "coverage_non_abstain": 0.95,
+    "selective_acc": 0.842,
+    "agree_proute_verdict": 0.55,
+    "top_feature_proxy_match": 0.45
+   },
+   "answers": {
+    "B01": {
+     "verdict": "pass",
+     "prob_fast_success": 0.9,
+     "top_feature": "rudy_p99"
+    },
+    "B02": {
+     "verdict": "pass",
+     "prob_fast_success": 0.85,
+     "top_feature": "rudy_peak"
+    },
+    "B03": {
+     "verdict": "revise",
+     "prob_fast_success": 0.32,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B04": {
+     "verdict": "pass",
+     "prob_fast_success": 0.92,
+     "top_feature": "rudy_p99"
+    },
+    "B05": {
+     "verdict": "revise",
+     "prob_fast_success": 0.18,
+     "top_feature": "pin_in_overflow_frac"
+    },
+    "B06": {
+     "verdict": "pass",
+     "prob_fast_success": 0.83,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B07": {
+     "verdict": "pass",
+     "prob_fast_success": 0.9,
+     "top_feature": "rudy_p99"
+    },
+    "B08": {
+     "verdict": "pass",
+     "prob_fast_success": 0.86,
+     "top_feature": "rudy_p99"
+    },
+    "B09": {
+     "verdict": "pass",
+     "prob_fast_success": 0.9,
+     "top_feature": "rudy_p99"
+    },
+    "B10": {
+     "verdict": "pass",
+     "prob_fast_success": 0.8,
+     "top_feature": "rudy_p99"
+    },
+    "B11": {
+     "verdict": "revise",
+     "prob_fast_success": 0.25,
+     "top_feature": "pin_in_overflow_frac"
+    },
+    "B12": {
+     "verdict": "abstain",
+     "prob_fast_success": 0.5,
+     "top_feature": "rudy_p99"
+    },
+    "B13": {
+     "verdict": "revise",
+     "prob_fast_success": 0.35,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B14": {
+     "verdict": "revise",
+     "prob_fast_success": 0.45,
+     "top_feature": "pindens_peak"
+    },
+    "B15": {
+     "verdict": "pass",
+     "prob_fast_success": 0.86,
+     "top_feature": "cut19_ratio_mean"
+    },
+    "B16": {
+     "verdict": "pass",
+     "prob_fast_success": 0.78,
+     "top_feature": "rudy_p99"
+    },
+    "B17": {
+     "verdict": "revise",
+     "prob_fast_success": 0.4,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B18": {
+     "verdict": "pass",
+     "prob_fast_success": 0.87,
+     "top_feature": "rudy_peak"
+    },
+    "B19": {
+     "verdict": "revise",
+     "prob_fast_success": 0.24,
+     "top_feature": "pin_in_overflow_frac"
+    },
+    "B20": {
+     "verdict": "revise",
+     "prob_fast_success": 0.42,
+     "top_feature": "pindens_smooth_peak"
+    }
+   },
+   "raw_excerpt": "[{\"board\":\"B01\",\"verdict\":\"pass\",\"prob_fast_success\":0.90,\"top_feature\":\"rudy_p99\"},{\"board\":\"B02\",\"verdict\":\"pass\",\"prob_fast_success\":0.85,\"top_feature\":\"rudy_peak\"},{\"board\":\"B03\",\"verdict\":\"revise\",\"prob_fast_success\":0.32,\"top_feature\":\"pin_nn_frac_lt0.5\"},{\"board\":\"B04\",\"verdict\":\"pass\",\"prob_fast_success\":0.92,\"top_feature\":\"rudy_p99\"},{\"board\":\"B05\",\"verdict\":\"revise\",\"prob_fast_success\":0.18,\"top_feature\":\"pin_in_overflow_frac\"},{\"board\":\"B06\",\"verdict\":\"pass\",\"prob_fast_success\":0.83,\""
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "http_status": "400",
+   "usage": {},
+   "free": false,
+   "metrics": {
+    "n_parsed": 0,
+    "auc": null,
+    "acc_at_0.5": null,
+    "abstain_rate": 0.0,
+    "coverage_non_abstain": 0.0,
+    "selective_acc": null,
+    "agree_proute_verdict": 0.0,
+    "top_feature_proxy_match": 0.0
+   },
+   "answers": {},
+   "raw_excerpt": "{\"error\":{\"message\":\"当前路由暂无可用渠道，请切换为精品路由或稍后重试。\",\"type\":\"routing_strategy_resource_unavailable\",\"code\":400,\"details\":{\"model\":\"gpt-5.4-mini\",\"routing_strategy\":\"low_price\",\"recommended_fold\":\"6.0\",\"settings_url\":null}},\"trace_id\":\"<redacted>\",\"request_id\":\"<redacted>\"}"
+  },
+  {
+   "model": "gemini-4-hydrogen-free",
+   "http_status": "200",
+   "usage": {
+    "prompt_tokens": 2866,
+    "completion_tokens": 5466,
+    "total_tokens": 8332,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4589
+    }
+   },
+   "free": true,
+   "metrics": {
+    "n_parsed": 20,
+    "auc": 0.8,
+    "acc_at_0.5": 0.7,
+    "abstain_rate": 0.15,
+    "coverage_non_abstain": 0.85,
+    "selective_acc": 0.706,
+    "agree_proute_verdict": 0.3,
+    "top_feature_proxy_match": 0.45
+   },
+   "answers": {
+    "B01": {
+     "verdict": "pass",
+     "prob_fast_success": 0.93,
+     "top_feature": "rudy_peak"
+    },
+    "B02": {
+     "verdict": "pass",
+     "prob_fast_success": 0.87,
+     "top_feature": "rudy_peak"
+    },
+    "B03": {
+     "verdict": "revise",
+     "prob_fast_success": 0.15,
+     "top_feature": "rudy_p99"
+    },
+    "B04": {
+     "verdict": "pass",
+     "prob_fast_success": 0.95,
+     "top_feature": "rudy_peak"
+    },
+    "B05": {
+     "verdict": "revise",
+     "prob_fast_success": 0.08,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B06": {
+     "verdict": "pass",
+     "prob_fast_success": 0.88,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B07": {
+     "verdict": "pass",
+     "prob_fast_success": 0.92,
+     "top_feature": "rudy_p99"
+    },
+    "B08": {
+     "verdict": "pass",
+     "prob_fast_success": 0.84,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B09": {
+     "verdict": "pass",
+     "prob_fast_success": 0.94,
+     "top_feature": "cut19_ratio_mean"
+    },
+    "B10": {
+     "verdict": "pass",
+     "prob_fast_success": 0.76,
+     "top_feature": "rudy_p99"
+    },
+    "B11": {
+     "verdict": "revise",
+     "prob_fast_success": 0.24,
+     "top_feature": "pin_in_overflow_frac"
+    },
+    "B12": {
+     "verdict": "pass",
+     "prob_fast_success": 0.99,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B13": {
+     "verdict": "abstain",
+     "prob_fast_success": 0.5,
+     "top_feature": "pindens_peak"
+    },
+    "B14": {
+     "verdict": "pass",
+     "prob_fast_success": 0.74,
+     "top_feature": "pindens_peak"
+    },
+    "B15": {
+     "verdict": "pass",
+     "prob_fast_success": 0.85,
+     "top_feature": "cut19_ratio_mean"
+    },
+    "B16": {
+     "verdict": "pass",
+     "prob_fast_success": 0.82,
+     "top_feature": "rudy_p99"
+    },
+    "B17": {
+     "verdict": "abstain",
+     "prob_fast_success": 0.48,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B18": {
+     "verdict": "pass",
+     "prob_fast_success": 0.89,
+     "top_feature": "rudy_peak"
+    },
+    "B19": {
+     "verdict": "revise",
+     "prob_fast_success": 0.18,
+     "top_feature": "rudy_peak"
+    },
+    "B20": {
+     "verdict": "abstain",
+     "prob_fast_success": 0.45,
+     "top_feature": "cut19_ratio_mean"
+    }
+   },
+   "raw_excerpt": "[\n  {\"board\": \"B01\", \"verdict\": \"pass\", \"prob_fast_success\": 0.93, \"top_feature\": \"rudy_peak\"},\n  {\"board\": \"B02\", \"verdict\": \"pass\", \"prob_fast_success\": 0.87, \"top_feature\": \"rudy_peak\"},\n  {\"board\": \"B03\", \"verdict\": \"revise\", \"prob_fast_success\": 0.15, \"top_feature\": \"rudy_p99\"},\n  {\"board\": \"B04\", \"verdict\": \"pass\", \"prob_fast_success\": 0.95, \"top_feature\": \"rudy_peak\"},\n  {\"board\": \"B05\", \"verdict\": \"revise\", \"prob_fast_success\": 0.08, \"top_feature\": \"pin_nn_frac_lt0.5\"},\n  {\"board\": \"B06\""
+  },
+  {
+   "model": "deepseek-flash-free",
+   "http_status": "200",
+   "usage": {
+    "completion_tokens": 6000,
+    "prompt_tokens": 2525,
+    "total_tokens": 8525,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6000
+    }
+   },
+   "free": true,
+   "metrics": {
+    "n_parsed": 0,
+    "auc": null,
+    "acc_at_0.5": null,
+    "abstain_rate": 0.0,
+    "coverage_non_abstain": 0.0,
+    "selective_acc": null,
+    "agree_proute_verdict": 0.0,
+    "top_feature_proxy_match": 0.0
+   },
+   "answers": {},
+   "raw_excerpt": ""
+  },
+  {
+   "model": "glm-5.3-flash-free",
+   "http_status": "200",
+   "usage": {
+    "completion_tokens": 1434,
+    "completion_tokens_details": {
+     "reasoning_tokens": 717
+    },
+    "prompt_tokens": 2359,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 3793
+   },
+   "free": true,
+   "metrics": {
+    "n_parsed": 20,
+    "auc": 0.885,
+    "acc_at_0.5": 0.7,
+    "abstain_rate": 0.05,
+    "coverage_non_abstain": 0.95,
+    "selective_acc": 0.789,
+    "agree_proute_verdict": 0.5,
+    "top_feature_proxy_match": 0.3
+   },
+   "answers": {
+    "B01": {
+     "verdict": "pass",
+     "prob_fast_success": 0.9,
+     "top_feature": "rudy_p99"
+    },
+    "B02": {
+     "verdict": "pass",
+     "prob_fast_success": 0.88,
+     "top_feature": "rudy_peak"
+    },
+    "B03": {
+     "verdict": "revise",
+     "prob_fast_success": 0.35,
+     "top_feature": "rudy_p99"
+    },
+    "B04": {
+     "verdict": "pass",
+     "prob_fast_success": 0.92,
+     "top_feature": "rudy_p99"
+    },
+    "B05": {
+     "verdict": "revise",
+     "prob_fast_success": 0.2,
+     "top_feature": "pin_in_overflow_frac"
+    },
+    "B06": {
+     "verdict": "pass",
+     "prob_fast_success": 0.85,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B07": {
+     "verdict": "pass",
+     "prob_fast_success": 0.9,
+     "top_feature": "rudy_p99"
+    },
+    "B08": {
+     "verdict": "pass",
+     "prob_fast_success": 0.85,
+     "top_feature": "pin_nn_frac_lt0.5"
+    },
+    "B09": {
+     "verdict": "pass",
+     "prob_fast_success": 0.92,
+     "top_feature": "rudy_p99"
+    },
+    "B10": {
+     "verdict": "pass",
+     "prob_fast_success": 0.72,
+     "top_feature": "rudy_p99"
+    },
+    "B11": {
+     "verdict": "revise",
+     "prob_fast_success": 0.5,
+     "top_feature": "rudy_peak"
+    },
+    "B12": {
+     "verdict": "abstain",
+     "prob_fast_success": 0.5,
+     "top_feature": "rudy_p99异常为零"
+    },
+    "B13": {
+     "verdict": "revise",
+     "prob_fast_success": 0.5,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B14": {
+     "verdict": "pass",
+     "prob_fast_success": 0.8,
+     "top_feature": "pindens_smooth_peak"
+    },
+    "B15": {
+     "verdict": "pass",
+     "prob_fast_success": 0.88,
+     "top_feature": "rudy_p99"
+    },
+    "B16": {
+     "verdict": "pass",
+     "prob_fast_success": 0.78,
+     "top_feature": "rudy_p99"
+    },
+    "B17": {
+     "verdict": "revise",
+     "prob_fast_success": 0.55,
+     "top_feature": "cut19_ratio_mean"
+    },
+    "B18": {
+     "verdict": "pass",
+     "prob_fast_success": 0.85,
+     "top_feature": "rudy_peak"
+    },
+    "B19": {
+     "verdict": "revise",
+     "prob_fast_success": 0.4,
+     "top_feature": "rudy_peak"
+    },
+    "B20": {
+     "verdict": "revise",
+     "prob_fast_success": 0.45,
+     "top_feature": "pindens_smooth_peak"
+    }
+   },
+   "raw_excerpt": "[\n  {\"board\": \"B01\", \"verdict\": \"pass\", \"prob_fast_success\": 0.9, \"top_feature\": \"rudy_p99\"},\n  {\"board\": \"B02\", \"verdict\": \"pass\", \"prob_fast_success\": 0.88, \"top_feature\": \"rudy_peak\"},\n  {\"board\": \"B03\", \"verdict\": \"revise\", \"prob_fast_success\": 0.35, \"top_feature\": \"rudy_p99\"},\n  {\"board\": \"B04\", \"verdict\": \"pass\", \"prob_fast_success\": 0.92, \"top_feature\": \"rudy_p99\"},\n  {\"board\": \"B05\", \"verdict\": \"revise\", \"prob_fast_success\": 0.2, \"top_feature\": \"pin_in_overflow_frac\"},\n  {\"board\": \"B06\","
+  },
+  {
+   "model": "doubao-seed-2.1-pro",
+   "http_status": "?",
+   "usage": {},
+   "free": false,
+   "metrics": {
+    "n_parsed": 0,
+    "auc": null,
+    "acc_at_0.5": null,
+    "abstain_rate": 0.0,
+    "coverage_non_abstain": 0.0,
+    "selective_acc": null,
+    "agree_proute_verdict": 0.0,
+    "top_feature_proxy_match": 0.0
+   },
+   "answers": {},
+   "raw_excerpt": ""
+  }
+ ],
+ "total_tokens": 26006
+}

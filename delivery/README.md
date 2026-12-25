@@ -177,3 +177,9 @@ Claude-Sonnet-5.6 按 findings 移位 6-8 器件，复检 p 均升至 0.083
 （GBM 树桩粗粒度，三家同值），verdict 仍 revise；DeepSeek-flash-free
 推理耗尽 token 未输出移位。结果 data/qc_multimodel_demo.json。
 目标域真实嘉立创板对照协议见 质检层与多模型交叉验.md（实机对照待跑）。
+多模型交叉验正式版已跑（qc_multimodel_crossval.py，预注册
+qc_multimodel_prereg.md，6 家x20 板盲评）：成功 3 家 AUC 0.80-0.90
+但弃权率仅 0.05-0.15、选择性准确率 0.71-0.84，pRoute 同 20 板
+AUC 0.93、弃权 0.45、非弃权全对；失败 3 家（GPT 路由 400、
+DeepSeek 推理耗尽、豆包空响应）记失败不删。n=20 只验协议不排名。
+结果 data/qc_multimodel_crossval.json，总 26006 tokens。
