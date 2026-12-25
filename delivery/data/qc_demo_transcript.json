@@ -1,0 +1,26 @@
+{
+ "sample_p": 0.047,
+ "verdict": "revise",
+ "steps": [
+  [
+   "0:00 AI先画",
+   "画板 AI 给出布局, 不问它自己觉得行不行。"
+  ],
+  [
+   "0:30 pRoute标注",
+   "样本板 p=0.047, 预测集 {0}, verdict=revise, findings 3 条: routability; rules; congestion_hotspot_uncalibrated"
+  ],
+  [
+   "1:30 AI带标记改",
+   "画板 AI 只读 findings[].action 改热点附近器件, 判定权不在 LLM。"
+  ],
+  [
+   "2:15 复检",
+   "已实跑三家按标注移位后 p 0.047->0.083, verdict 仍 revise, findings 未消就继续改, 不硬放行。"
+  ],
+  [
+   "2:45 弃权",
+   "OOD/预测集{0,1} 时 abstain 交人工或高努力, 这是质检员和画板 AI 的分工。"
+  ]
+ ]
+}

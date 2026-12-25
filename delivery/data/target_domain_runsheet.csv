@@ -1,0 +1,2 @@
+board,source_url,license,components,p,prediction_set,ood,verdict,findings,jlc_autoroute,jlc_drc,jlc_seconds,freerouting_fast,freerouting_drc,notes
+sample.eprj3,,,24,0.047,{0},False,revise,3,,,,,,真值待实机填

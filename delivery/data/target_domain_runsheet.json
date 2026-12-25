@@ -1,0 +1,19 @@
+[
+ {
+  "board": "sample.eprj3",
+  "source_url": "",
+  "license": "",
+  "components": 24,
+  "p": 0.047,
+  "prediction_set": "{0}",
+  "ood": false,
+  "verdict": "revise",
+  "findings": 3,
+  "jlc_autoroute": "",
+  "jlc_drc": "",
+  "jlc_seconds": "",
+  "freerouting_fast": "",
+  "freerouting_drc": "",
+  "notes": "真值待实机填"
+ }
+]

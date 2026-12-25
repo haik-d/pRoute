@@ -183,3 +183,10 @@ qc_multimodel_prereg.md，6 家x20 板盲评）：成功 3 家 AUC 0.80-0.90
 AUC 0.93、弃权 0.45、非弃权全对；失败 3 家（GPT 路由 400、
 DeepSeek 推理耗尽、豆包空响应）记失败不删。n=20 只验协议不排名。
 结果 data/qc_multimodel_crossval.json，总 26006 tokens。
+
+## 2026-12-25 准备项
+目标域对照准备（delivery/目标域对照准备.md + target_domain_prep.py 跑表，
+真值待 Bot Linux/HK Windows 实机填，不编造）；质检演示 qc_demo.py
+（样本板 p=0.047 revise，复检引用已实跑 0.047->0.083）；
+视频配音与真片头准备（delivery/视频配音与真片头准备.md + voiceover.txt，
+真片头用 EDA 屏录不用 AI 生成，终版项目快结束录）。
