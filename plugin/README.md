@@ -47,3 +47,10 @@ node test/test_plugin.js
 样本说明: `test/sample_board.json` 为合成样本板, 同一焊盘挂多网,
 故带 nets 成员表; 真实板焊盘单网, mock 测试 p=0.2797 与多网口径
 0.0468 的差来自样本构造, 不是移植误差。
+
+## 质检层 ExternalApi
+`src/qc.js` 与 delivery/qc_agent.py 同 schema `proute-qc/1`:
+加载即 `eda.sys_ExternalApi.register('proute','annotate'/'recheck',...)`,
+画板 AI/其他扩展/runApi 调 `external.proute.annotate()` 拿
+findings+verdict, 改完 `external.proute.recheck(prev)` 复检。
+mock 注册测试通; 真实 EDA 导入未验。

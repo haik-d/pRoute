@@ -167,5 +167,13 @@ AI 带标记检查修改，改完复检。`qc_agent.py annotate <板>` 输出
 findings 清单（判定/热点/规则/OOD，每条带 action）与 verdict
 （pass/revise/abstain）；`qc_agent.py recheck <旧标注.json> <新板>`
 输出 p 差分与 findings 增减。判定确定性，LLM 只解释。
-多模型交叉验与目标域真实嘉立创板对照协议见 质检层与多模型交叉验.md
-（设计已定，付费多模型与实机对照待跑，明说未跑）。
+插件侧同 schema：plugin/src/qc.js，经
+`eda.sys_ExternalApi.register('proute','annotate'/'recheck',...)` 暴露，
+画板 AI/其他扩展/runApi 以 `external.proute.annotate()` 调用
+（官方 API 口径已核，真实 EDA 导入未验，明说）。
+多模型交叉验演示已跑（qc_multimodel_demo.py，单板非统计结论）：
+样本板 p=0.047 revise，Gemini-4-hydrogen-free/GLM-5.3-flash-free/
+Claude-Sonnet-5.6 按 findings 移位 6-8 器件，复检 p 均升至 0.083
+（GBM 树桩粗粒度，三家同值），verdict 仍 revise；DeepSeek-flash-free
+推理耗尽 token 未输出移位。结果 data/qc_multimodel_demo.json。
+目标域真实嘉立创板对照协议见 质检层与多模型交叉验.md（实机对照待跑）。

@@ -123,4 +123,30 @@ function about() {
     '在 PCB 页点菜单「pRoute 布线前预测」运行, 纯本地计算, 不联网, 不改板。\n' +
     '仓库: github.com/haik-d/pRoute (#嘉立创EDA AI生态热身赛)', 'pRoute');
 }
-if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints };
+// 质检层 ExternalApi: 画板 AI/其他扩展/runApi 调用
+//   await external.proute.annotate()      -> proute-qc/1 标注 JSON
+//   await external.proute.recheck(prev)   -> 改后差分
+// 依据 prodocs SYS_ExternalApi.register(namespace, apiName, callFn, help)
+function registerQcApi(edaObj, predictFn, model, qc) {
+  if (!edaObj || !edaObj.sys_ExternalApi || typeof edaObj.sys_ExternalApi.register !== 'function')
+    return false;
+  const annotate = async () => {
+    const board = await collectBoard(edaObj);
+    return qc.qcAnnotate(board, predictFn(board, model));
+  };
+  edaObj.sys_ExternalApi.register('proute', 'annotate', annotate, {
+    title: 'pRoute 质检标注', description: '标注当前 PCB 最可能布不通处: p/共形集/findings/verdict(pass|revise|abstain)',
+    params: [], returns: { type: 'Promise<object>', description: 'proute-qc/1 标注 JSON' } });
+  edaObj.sys_ExternalApi.register('proute', 'recheck', async (prev) => {
+    const board = await collectBoard(edaObj);
+    return qc.qcRecheck(prev || {}, board, predictFn(board, model));
+  }, { title: 'pRoute 质检复检', description: '改布局后复检: p 差分与 findings 增减',
+    params: [{ name: 'prev', type: 'object', description: '上次 annotate 返回的标注', required: true }],
+    returns: { type: 'Promise<object>', description: 'proute-qc/1 recheck 差分 JSON' } });
+  return true;
+}
+try { // 扩展主线程加载即注册; Node 测试环境无 eda/qc 全局则跳过
+  if (typeof eda !== 'undefined' && typeof qcAnnotate !== 'undefined')
+    registerQcApi(eda, predict, MODEL, { qcAnnotate, qcRecheck });
+} catch (e) { /* 注册失败不挡菜单预测 */ }
+if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi };

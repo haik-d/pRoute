@@ -65,3 +65,22 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   console.log('ood strip ok', r3.ood.geometry_reason, 'set', r3.conformal_set);
   console.log('ALL PASS');
 })().catch(e => { console.error(e); process.exit(1); });
+// 6) 质检层: annotate 同 schema + ExternalApi 注册(mock)
+(async () => {
+  const { qcAnnotate, qcRecheck } = require('../src/qc.js');
+  const { registerQcApi } = require('../src/index.js');
+  const ann = qcAnnotate(board, predict(board, model));
+  assert.strictEqual(ann.schema, 'proute-qc/1');
+  assert.strictEqual(ann.verdict, 'revise'); // p=0.047 {0}
+  assert(ann.findings.some(f => f.id === 'low_p'));
+  assert(ann.findings.some(f => f.kind === 'congestion_hotspot_uncalibrated'));
+  const re = qcRecheck(ann, board, predict(board, model));
+  assert.strictEqual(re.p_delta, 0);
+  const registered = {};
+  const mockEda = { sys_ExternalApi: { register: (ns, name, fn, help) => { registered[ns + '.' + name] = { fn, help }; } },
+    pcb_PrimitiveComponent: { getAll: async () => [] } };
+  assert.strictEqual(registerQcApi(mockEda, predict, model, { qcAnnotate, qcRecheck }), true);
+  assert(registered['proute.annotate'] && registered['proute.recheck']);
+  assert.strictEqual(registerQcApi({}, predict, model, { qcAnnotate, qcRecheck }), false);
+  console.log('qc annotate/recheck/ExternalApi ok verdict=', ann.verdict, 'findings=', ann.findings.map(f=>f.id).join(','));
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,245 @@
+{
+ "schema": "proute-qc-multimodel-demo/1",
+ "board": "examples/sample.dsn (24 comp, 60x40mm)",
+ "note": "模型只提移位, 判定与 p 由确定性 qc_agent 算; 单板演示非统计结论",
+ "before": {
+  "p_fast_success": 0.047,
+  "conformal_set": "{0}",
+  "verdict": "revise",
+  "findings": [
+   {
+    "id": "low_p",
+    "severity": "high",
+    "kind": "routability",
+    "detail": "快速档布通概率 p=0.047, 预测集 {0}",
+    "action": "改布局(疏散热点器件)或直接高努力档, 不要快速档硬跑"
+   },
+   {
+    "id": "rule_unknown",
+    "severity": "medium",
+    "kind": "rules",
+    "detail": "未读到设计规则, 模型对规则失明",
+    "action": "画板 AI 补报线宽/间距/过孔, 或确认规则不严于 0.45mm pitch 假设"
+   },
+   {
+    "id": "hotspot_0",
+    "severity": "high",
+    "kind": "congestion_hotspot_uncalibrated",
+    "cell_mm": [
+     16.9,
+     13.8
+    ],
+    "pins_in_cell": 4,
+    "components": [
+     "U8"
+    ],
+    "nets": [
+     "GND",
+     "NET7"
+    ],
+    "action": "疏散 U8 周边器件或给穿越网络留通道"
+   }
+  ]
+ },
+ "results": [
+  {
+   "model": "deepseek-flash-free",
+   "http_status": "200",
+   "usage": {
+    "completion_tokens": 4000,
+    "prompt_tokens": 739,
+    "total_tokens": 4739,
+    "prompt_tokens_details": {
+     "cached_tokens": 640
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4000
+    }
+   },
+   "moves_proposed": 0,
+   "moves_applied": [],
+   "moves_rejected": [],
+   "p_before": 0.047,
+   "p_after": 0.047,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "findings_resolved": [],
+   "findings_new": []
+  },
+  {
+   "model": "gemini-4-hydrogen-free",
+   "http_status": "200",
+   "usage": {
+    "prompt_tokens": 801,
+    "completion_tokens": 2760,
+    "total_tokens": 3561,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2551
+    }
+   },
+   "moves_proposed": 7,
+   "moves_applied": [
+    {
+     "comp": "U8",
+     "dx_mm": -1.5,
+     "dy_mm": 2.5
+    },
+    {
+     "comp": "U7",
+     "dx_mm": -2.0,
+     "dy_mm": -1.0
+    },
+    {
+     "comp": "U2",
+     "dx_mm": -1.5,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U3",
+     "dx_mm": 2.0,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U9",
+     "dx_mm": 2.0,
+     "dy_mm": 0.5
+    },
+    {
+     "comp": "U14",
+     "dx_mm": -0.5,
+     "dy_mm": 2.5
+    },
+    {
+     "comp": "U20",
+     "dx_mm": 0.0,
+     "dy_mm": 2.5
+    }
+   ],
+   "moves_rejected": [],
+   "p_before": 0.047,
+   "p_after": 0.083,
+   "p_delta": 0.036,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "findings_resolved": [],
+   "findings_new": []
+  },
+  {
+   "model": "glm-5.3-flash-free",
+   "http_status": "200",
+   "usage": {
+    "completion_tokens": 567,
+    "completion_tokens_details": {
+     "reasoning_tokens": 438
+    },
+    "prompt_tokens": 720,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 1287
+   },
+   "moves_proposed": 6,
+   "moves_applied": [
+    {
+     "comp": "U8",
+     "dx_mm": 1.5,
+     "dy_mm": -4.0
+    },
+    {
+     "comp": "U2",
+     "dx_mm": -1.0,
+     "dy_mm": -1.0
+    },
+    {
+     "comp": "U7",
+     "dx_mm": -1.0,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U9",
+     "dx_mm": 2.5,
+     "dy_mm": 0.5
+    },
+    {
+     "comp": "U14",
+     "dx_mm": -1.5,
+     "dy_mm": 1.0
+    },
+    {
+     "comp": "U20",
+     "dx_mm": -1.5,
+     "dy_mm": 0.5
+    }
+   ],
+   "moves_rejected": [],
+   "p_before": 0.047,
+   "p_after": 0.083,
+   "p_delta": 0.036,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "findings_resolved": [],
+   "findings_new": []
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "http_status": "200",
+   "usage": {
+    "prompt_tokens": 913,
+    "completion_tokens": 1377,
+    "total_tokens": 2290
+   },
+   "moves_proposed": 8,
+   "moves_applied": [
+    {
+     "comp": "U8",
+     "dx_mm": 2.5,
+     "dy_mm": 1.5
+    },
+    {
+     "comp": "U7",
+     "dx_mm": -1.5,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U2",
+     "dx_mm": -1.5,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U14",
+     "dx_mm": -1.5,
+     "dy_mm": 1.5
+    },
+    {
+     "comp": "U9",
+     "dx_mm": 1.5,
+     "dy_mm": 1.0
+    },
+    {
+     "comp": "U1",
+     "dx_mm": -1.5,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U13",
+     "dx_mm": 1.5,
+     "dy_mm": -1.5
+    },
+    {
+     "comp": "U20",
+     "dx_mm": 0.0,
+     "dy_mm": 1.5
+    }
+   ],
+   "moves_rejected": [],
+   "p_before": 0.047,
+   "p_after": 0.083,
+   "p_delta": 0.036,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "findings_resolved": [],
+   "findings_new": []
+  }
+ ]
+}

@@ -17,7 +17,7 @@ const oodRef = JSON.parse(fs.readFileSync(path.join(root, '../delivery/data/ood_
 fs.writeFileSync(path.join(root, 'src/ood.js'),
   '// 由 delivery/data/ood_reference.json 生成, 勿手改\nconst OOD_REF=' +
   JSON.stringify(oodRef) + ';\nif(typeof module!=="undefined")module.exports=OOD_REF;\n');
-const bundle = ['src/model.js', 'src/ood.js', 'src/predict.js', 'src/index.js']
+const bundle = ['src/model.js', 'src/ood.js', 'src/predict.js', 'src/qc.js', 'src/index.js']
   .map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
 fs.writeFileSync(path.join(root, 'dist/index.js'), bundle);
 if (!fs.existsSync(path.join(root, 'images/logo.png'))) {

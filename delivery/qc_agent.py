@@ -72,6 +72,9 @@ def hotspots(board, topk=5, grid=16):
 
 def annotate(path):
     board, fmt = load_board(path)
+    return annotate_board(board, fmt, path)
+
+def annotate_board(board, fmt="board", path="<board>"):
     p, feats, ood, rules, (w_mm, h_mm) = predict(board)
     pset = "{0,1}" if 1 - Q < p < Q else ("{1}" if p >= Q else "{0}")
     findings = []
