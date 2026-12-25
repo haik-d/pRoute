@@ -165,8 +165,23 @@ def parse_board(path):
         allxy = list(pin_xy.values()) or [(p[1], p[2]) for p in places.values()]
         xs = [q[0] for q in allxy]; ys = [q[1] for q in allxy]
         pts = [(min(xs), min(ys)), (max(xs), max(ys))]
+    # 设计规则: structure/rule 的 width/clearance(um), via padstack 圆直径
+    rules = {"source": "dsn-structure-rule"}
+    if struct:
+        for r in children(struct, "rule"):
+            w = child(r, "width"); c = child(r, "clearance")
+            if w and nums(w, 1): rules.setdefault("width_um", nums(w, 1)[0])
+            if c and nums(c, 1): rules.setdefault("clearance_um", nums(c, 1)[0])
+    if lib:
+        for ps in children(lib, "padstack"):
+            if "via" in str(ps[1]).lower():
+                for sh in children(ps, "shape"):
+                    circ = child(sh, "circle")
+                    if circ and len(nums(circ, 2)) >= 1:
+                        rules.setdefault("via_diam_um", nums(circ, 2)[-1])
     return dict(layers=layers, boundary=pts, keepouts=keepouts, images=images,
-                places=places, pin_xy=pin_xy, nets=nets, wires=wires, vias=vias)
+                places=places, pin_xy=pin_xy, nets=nets, wires=wires, vias=vias,
+                rules=rules)
 
 # ---------- 栅格化 ----------
 class Grid:
@@ -449,3 +464,43 @@ def struct_from_board(b):
         pass
     return f
 
+
+
+def rule_features(board):
+    """规则辅助特征(不进 44 特征 GBM, 不改变已报 AUC; 用作风险标记与
+    下一轮重训输入): 线宽/间距/过孔直径/keepout 面积占比/规则 pitch
+    相对模型容量假设 PITCH=0.45mm 的比值。规则缺失明标 unknown,
+    不填 0 冒充。keepout 面积用 bbox 近似(与栅格化同口径)。"""
+    r = dict(board.get("rules") or {})
+    w, c = r.get("width_um"), r.get("clearance_um")
+    pitch_mm = (w + c) / 1000 if w and c else None
+    bx = [q[0] for q in board["boundary"]]; by = [q[1] for q in board["boundary"]]
+    area = max((max(bx) - min(bx)) * (max(by) - min(by)), 1.0)
+    ko_area = 0.0
+    for kind, v in board.get("keepouts", []):
+        if kind in ("polygon", "path") and len(v) >= 5:
+            xs, ys = v[1::2], v[2::2]
+            ko_area += (max(xs) - min(xs)) * (max(ys) - min(ys))
+        elif kind == "rect" and len(v) >= 4:
+            ko_area += abs(v[2] - v[0]) * abs(v[3] - v[1])
+        elif kind == "circle" and len(v) >= 3:
+            ko_area += math.pi * (abs(v[2]) / 2) ** 2
+    img_kos = [ko for _, (_, _, kos) in board.get("images", {}).items() for ko in kos]
+    for kx0, ky0, kx1, ky1 in img_kos:  # footprint 内 keepout(局部坐标, 面积近似)
+        ko_area += abs(kx1 - kx0) * abs(ky1 - ky0)
+    known = pitch_mm is not None
+    return dict(
+        rule_width_um=w, rule_clearance_um=c,
+        rule_via_diam_um=r.get("via_diam_um"),
+        rule_pitch_mm=round(pitch_mm, 3) if known else None,
+        rule_pitch_ratio_vs_model=round(pitch_mm / PITCH, 3) if known else None,
+        capacity_scale_if_rule_applied=round(PITCH / pitch_mm, 3) if known else None,
+        keepout_count=len(board.get("keepouts", [])) + len(img_kos),
+        keepout_area_frac=round(min(ko_area / area, 1.0), 4),
+        keepout_source=r.get("keepout_source", "parsed" if board.get("keepouts") else "none-found"),
+        rule_source=r.get("source", "unknown"),
+        rule_known=known,
+        rule_caution=(None if known and 0.7 <= pitch_mm / PITCH <= 1.5 else
+                      ("规则 pitch 与模型容量假设差 >1.5 倍, 概率仅供参考"
+                       if known else "未读到设计规则, 模型对规则失明, 概率仅供参考")),
+    )

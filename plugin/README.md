@@ -23,7 +23,7 @@ node test/test_plugin.js
   同口径移植。样本板 44 特征与 Python 逐项一致 (差 <1e-6 相对),
   p=0.0468 对齐 CLI `jlc_entry.py examples/sample.eprj3` 的 0.047。
 - `src/model.js`: 由 `delivery/data/gbm_struct_model.json` 生成 (build.js 同步),
-  247 板训练 OOF AUC 0.812, 共形 q=0.716。
+  247 板训练 OOF AUC 0.812, 共形 q=0.716，测试覆盖 0.911，Mondrian 0.894；OOD 强制弃权，规则特征辅助标记。
 - `src/index.js`: 扩展入口。`pcb_PrimitiveComponent.getAll()` 读器件,
   `getAllPins()` 读焊盘坐标与网络, `pcb_PrimitivePolyline.getAll('', 11)`
   读板框 (layer 11 = BOARD_OUTLINE), `pcb_Layer.getAllLayers()` 数铜层。

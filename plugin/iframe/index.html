@@ -4,38 +4,72 @@
 <meta charset="utf-8">
 <title>pRoute 布线前预测</title>
 <style>
-  body { font-family: sans-serif; margin: 16px; color: #222; }
-  .p { font-size: 40px; font-weight: 700; }
-  .sub { color: #666; font-size: 13px; line-height: 1.6; }
-  canvas { border: 1px solid #ccc; margin-top: 10px; width: 100%; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; margin: 20px 22px; color: #1a1a1a; background: #fff; }
+  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+  .p { font-size: 44px; font-weight: 600; line-height: 1.1; margin: 4px 0 2px; }
+  .p small { font-size: 15px; font-weight: 400; color: #666; }
+  #advice { font-size: 14px; padding-bottom: 10px; border-bottom: 0.8px solid #1a1a1a; }
+  #ood { font-size: 13px; color: #b04a3a; margin-top: 8px; display: none; }
+  figure { margin: 14px 0 0; }
+  canvas { width: 100%; display: block; }
+  figcaption, .sub { color: #666; font-size: 12px; line-height: 1.65; }
+  figcaption { margin-top: 6px; }
+  .bar { display: flex; height: 8px; margin-top: 8px; border: 0.5px solid #ddd; }
+  .bar div { flex: 1; }
+  .barlab { display: flex; justify-content: space-between; font-size: 11px; color: #8a8a8a; margin-top: 3px; }
+  .foot { margin-top: 12px; padding-top: 10px; border-top: 0.5px solid #ddd; }
 </style>
 </head>
 <body>
+<div class="kicker">pRoute · Pre-route routability</div>
 <div class="p" id="p">…</div>
 <div id="advice"></div>
-<canvas id="heat" width="448" height="448"></canvas>
-<p class="sub" id="meta"></p>
-<p class="sub">拥塞图: RUDY 需求 64×64 (红=高)。口径: 44 结构特征 GBM, 247 块真实板训练 OOF AUC 0.812,
-共形 q=0.716 名义 90% 覆盖实测 0.878。预测集 {0,1} 表示弃权, 不硬报。器件级着色未校准, 只标热点。</p>
+<div id="ood"></div>
+<figure>
+  <canvas id="heat" width="448" height="448"></canvas>
+  <div class="bar">
+    <div style="background:#eef3f8"></div><div style="background:#7fa8c9"></div>
+    <div style="background:#c9a227"></div><div style="background:#b04a3a"></div>
+  </div>
+  <div class="barlab"><span>0</span><span>0.5×cap</span><span>1×cap</span><span>1.5×cap</span><span>RUDY demand</span></div>
+  <figcaption id="meta"></figcaption>
+</figure>
+<p class="sub foot">44 结构特征 GBM，247 块真实板训练，OOF AUC 0.812。
+共形 q=0.716，名义 90%，测试覆盖 0.911（n=123），Mondrian 0.894。
+预测集 {0,1} 表示弃权，不硬报；OOD 板强制弃权。
+器件级着色未校准，只标热点。规则特征为辅助量，不进模型。</p>
 <script>
 (async () => {
   try {
     const raw = await eda.sys_Storage.getExtensionUserConfig('proute_last_result');
     const r = JSON.parse(raw);
-    document.getElementById('p').textContent = 'p = ' + r.p.toFixed(3);
+    document.getElementById('p').innerHTML = 'p = ' + r.p.toFixed(3) + ' <small>快速档布通概率</small>';
     document.getElementById('advice').textContent = '预测集 ' + r.set + ' · ' + r.advice;
+    if (r.ood && r.ood.ood) {
+      const el = document.getElementById('ood');
+      el.style.display = 'block';
+      el.textContent = '分布外（OOD）弃权：score ' + r.ood.score + '，越界特征 ' + r.ood.exceed + ' 个' +
+        (r.ood.geometry_reason ? '，' + r.ood.geometry_reason : '') + '。p 仅供参考。';
+    }
+    const rf = r.rule_features || {};
     document.getElementById('meta').textContent =
       '器件 ' + r.components + ' / 焊盘 ' + r.pins + ' / 铜层 ' + r.layers +
-      ' · 热点约 (' + (r.hotspot.x / 1000).toFixed(1) + 'mm, ' + (r.hotspot.y / 1000).toFixed(1) + 'mm)';
+      ' · 热点约 (' + (r.hotspot.x / 1000).toFixed(1) + ' mm, ' + (r.hotspot.y / 1000).toFixed(1) + ' mm)' +
+      (rf.rule_known ? ' · 规则 pitch ' + rf.rule_pitch_mm + ' mm' : ' · 未读到设计规则') +
+      '。拥塞图为 RUDY 需求 64×64，色阶按容量 cap 分档。';
+    const band = v => v < 0.5 ? '#eef3f8' : v < 1 ? '#7fa8c9' : v < 1.5 ? '#c9a227' : '#b04a3a';
     const ctx = document.getElementById('heat').getContext('2d');
-    const max = Math.max(...r.rudy64, 1e-9), cell = 448 / 64;
+    const cell = 448 / 64;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 448, 448);
     for (let row = 0; row < 64; row++) for (let col = 0; col < 64; col++) {
-      const v = r.rudy64[row * 64 + col] / max;
-      ctx.fillStyle = 'rgb(' + Math.round(255 * v) + ',' + Math.round(80 * (1 - v)) + ',' + Math.round(255 * (1 - v)) + ')';
-      ctx.fillRect(col * cell, (63 - row) * cell, cell + 1, cell + 1);
+      ctx.fillStyle = band(r.rudy64[row * 64 + col] / Math.max(r.cap, 1e-9));
+      ctx.fillRect(col * cell, (63 - row) * cell, cell + 0.5, cell + 0.5);
     }
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.8;
+    ctx.strokeRect(0.4, 0.4, 447.2, 447.2);
   } catch (e) {
-    document.getElementById('p').textContent = '无结果: 先在 PCB 页点菜单运行预测';
+    document.getElementById('p').textContent = '无结果';
+    document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';
   }
 })();
 </script>

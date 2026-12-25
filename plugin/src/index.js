@@ -66,13 +66,26 @@ async function collectBoard(eda) {
     }).length;
     if (copper >= 2) layers = copper;
   } catch (e) { /* 默认 2 层, 与训练集主体一致 */ }
-  return { layers, boundary, components, pins, nets };
+  const rules = {};
+  try { // 规则 API 随版本变, 尽力而为, 读不到明标 unknown(不编造)
+    const drc = eda.pcb_Drc || eda.pcb_Rule || eda.pcb_DesignRule;
+    const cfg = drc && (drc.getConfig ? await drc.getConfig()
+      : drc.getAllRules ? await drc.getAllRules() : null);
+    const flat = JSON.stringify(cfg || {});
+    const grab = re => { const m = flat.match(re); return m ? parseFloat(m[1]) : undefined; };
+    const w = grab(/"(?:trackWidth|width|lineWidth)"\s*:\s*([\d.]+)/i);
+    const c = grab(/"(?:clearance|spacing)"\s*:\s*([\d.]+)/i);
+    if (w) rules.width_um = w * MIL; if (c) rules.clearance_um = c * MIL;
+  } catch (e) { /* 规则未知, predict 明标 */ }
+  return { layers, boundary, components, pins, nets, rules, keepouts: [] };
 }
 
 function formatResult(r) {
   return [
     `快速档布通概率 p = ${r.p_fast_success.toFixed(3)}  (置信度 ${r.confidence_0_100.toFixed(1)}/100)`,
-    `共形预测集 ${r.conformal_set} (q=0.716, 名义 90% 覆盖, 实测 0.878)`,
+    `共形预测集 ${r.conformal_set} (q=0.716, 名义 90%, 测试覆盖 0.911, Mondrian 0.894)`,
+    r.ood && r.ood.ood ? `OOD 弃权: score ${r.ood.score}, 越界特征 ${r.ood.exceed} 个${r.ood.geometry_reason ? ', ' + r.ood.geometry_reason : ''}` : `OOD 检查通过 (score ${r.ood ? r.ood.score : '?'})`,
+    r.rule_features && r.rule_features.rule_caution ? `规则: ${r.rule_features.rule_caution}` : `规则 pitch ${r.rule_features ? r.rule_features.rule_pitch_mm : '?'}mm`,
     `triage: ${r.triage_advice}`,
     `器件 ${r.components} / 焊盘 ${r.pins} / 铜层 ${r.layers}`,
     `拥塞热点约 (${(r.hotspot.x / 1000).toFixed(1)}mm, ${(r.hotspot.y / 1000).toFixed(1)}mm), RUDY ${r.hotspot.rudy.toFixed(2)} / 容量 ${r.cap.toFixed(2)}`,
@@ -89,7 +102,7 @@ async function runPredict(eda, predictFn, model) {
     await eda.sys_Storage.setExtensionUserConfig('proute_last_result', JSON.stringify({
       p: r.p_fast_success, set: r.conformal_set, advice: r.triage_advice,
       components: r.components, pins: r.pins, layers: r.layers,
-      hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64,
+      hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
       boundary: board.boundary,
     }));
     const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });

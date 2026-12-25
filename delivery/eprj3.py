@@ -113,6 +113,7 @@ def _poly_points(p):
 
 def parse_epcb2(path):
     comps, pad_nets, outline = {}, [], []
+    rules = {"source": "eprj3-scan"}; keepouts = []
     seg = -1; seg_doc = {}          # seg -> (docType, uuid)
     seg_pads = {}                   # seg -> {pad_id: (lx_um, ly_um, num)}
     comp_fp_uuid = {}               # comp_id -> footprint 段 uuid
@@ -158,6 +159,23 @@ def parse_epcb2(path):
         elif t == "POLY" and int(_num(p, "layerId") or 0) == 11 \
                 and doc in (None, "PCB"):
             outline += [(x * MIL, y * MIL) for x, y in _poly_points(p)]
+        elif t and ("RULE" in str(t).upper() or "DRC" in str(t).upper()):
+            # 规则记录字段名随版本变, 通用抓取 width/clearance/via 数值(mil)
+            for k, v in p.items():
+                if not isinstance(v, (int, float)):
+                    continue
+                lk = str(k).lower()
+                if "width" in lk and "width_um" not in rules:
+                    rules["width_um"] = v * MIL
+                elif ("clearance" in lk or "spacing" in lk) and "clearance_um" not in rules:
+                    rules["clearance_um"] = v * MIL
+                elif "via" in lk and ("diam" in lk or "size" in lk) and "via_diam_um" not in rules:
+                    rules["via_diam_um"] = v * MIL
+        elif t and "KEEPOUT" in str(t).upper():
+            pts = _poly_points(p)
+            if len(pts) >= 2:
+                xs = [q[0] * MIL for q in pts]; ys = [q[1] * MIL for q in pts]
+                keepouts.append(("rect", [min(xs), min(ys), max(xs), max(ys)]))
         elif t == "LAYER" and doc == "PCB":
             lt = str(p.get("layerType", ""))
             if lt in ("TOP", "BOTTOM") or lt.startswith("INNER"):
@@ -225,9 +243,10 @@ def parse_epcb2(path):
         m = 2000.0
         outline = [(min(xs) - m, min(ys) - m), (max(xs) + m, min(ys) - m),
                    (max(xs) + m, max(ys) + m), (min(xs) - m, max(ys) + m)]
+    rules["keepout_source"] = "eprj3-scan"
     board = dict(layers=["top", "bottom"] + [f"inner{i}" for i in range(layers - 2)],
-                 boundary=outline, keepouts=[], images=images, places=places,
-                 pin_xy=pin_xy, nets=nets, wires=[], vias=[])
+                 boundary=outline, keepouts=keepouts, images=images, places=places,
+                 pin_xy=pin_xy, nets=nets, wires=[], vias=[], rules=rules)
     board["_pad_local_matched"] = used
     # 分母: 有网络且器件存在的 PAD_NET(空网络=未连接焊盘, 不算匹配失败)
     board["_pad_net_total"] = attempted

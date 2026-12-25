@@ -174,7 +174,51 @@ function structFeatures(board) {
   return { features: f, hotspot, rudy64: [...rudy], cap };
 }
 
-const Q = 0.716;
+const Q = 0.716; // 校准124, 测试123覆盖0.911(名义0.90), Mondrian 0.894; 旧full9的0.878已弃用
+const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
+  : (typeof require !== 'undefined' ? require('./ood.js') : null);
+function oodAssess(features, board) {
+  if (!_OOD) return { ood: false, score: null, exceed: null, worst_features: [], geometry_reason: null };
+  let sum = 0, exceed = 0; const worst = [];
+  for (const n of _OOD.features) {
+    const st = _OOD.stats[n];
+    let v = features[n] ?? 0; if (st.log) v = Math.log1p(Math.max(v, 0));
+    const z = (v - st.median) / st.scale;
+    sum += Math.min(z * z, 25);
+    if (v < st.lo || v > st.hi) { exceed++; worst.push([Math.abs(z), n]); }
+  }
+  const score = Math.sqrt(sum / _OOD.features.length);
+  let ood = score > _OOD.threshold_score || exceed > _OOD.threshold_exceed;
+  let geo = null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const wMm = (Math.max(...bx) - Math.min(...bx)) / 1000, hMm = (Math.max(...by) - Math.min(...by)) / 1000;
+  const aspect = Math.max(wMm, hMm) / Math.max(Math.min(wMm, hMm), 1e-9);
+  const cellUm = Math.max(wMm, hMm) * 1000 / 124;
+  if (aspect >= 4) { ood = true; geo = `长宽比 ${aspect.toFixed(1)}>=4 长条板`; }
+  else if (cellUm > 1000) { ood = true; geo = `网格格边长 ${cellUm.toFixed(0)}um>1000um`; }
+  worst.sort((a, b) => b[0] - a[0]);
+  return { ood, score: +score.toFixed(3), exceed, threshold_score: +_OOD.threshold_score.toFixed(3),
+           threshold_exceed: _OOD.threshold_exceed, worst_features: worst.slice(0, 5).map(w => w[1]),
+           geometry_reason: geo };
+}
+function ruleFeatures(board) {
+  // 规则辅助量, 不进GBM: board.rules 由入口尽力读取, 缺失明标 unknown
+  const r = board.rules || {};
+  const pitchMm = (r.width_um && r.clearance_um) ? (r.width_um + r.clearance_um) / 1000 : null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const area = Math.max((Math.max(...bx) - Math.min(...bx)) * (Math.max(...by) - Math.min(...by)), 1);
+  let koArea = 0; const kos = board.keepouts || [];
+  for (const k of kos) koArea += Math.abs(k[2] - k[0]) * Math.abs(k[3] - k[1]);
+  return { rule_width_um: r.width_um ?? null, rule_clearance_um: r.clearance_um ?? null,
+    rule_via_diam_um: r.via_diam_um ?? null,
+    rule_pitch_mm: pitchMm ? +pitchMm.toFixed(3) : null,
+    rule_pitch_ratio_vs_model: pitchMm ? +(pitchMm / PITCH).toFixed(3) : null,
+    keepout_count: kos.length, keepout_area_frac: +Math.min(koArea / area, 1).toFixed(4),
+    rule_known: !!pitchMm,
+    rule_caution: pitchMm ? (pitchMm / PITCH >= 0.7 && pitchMm / PITCH <= 1.5 ? null
+      : '规则 pitch 与模型容量假设差 >1.5 倍, 概率仅供参考')
+      : '未读到设计规则, 模型对规则失明, 概率仅供参考' };
+}
 function predict(board, model) {
   const { features, hotspot, rudy64, cap } = structFeatures(board);
   let F = model.init;
@@ -184,10 +228,13 @@ function predict(board, model) {
     F += model.lr * (v <= st.thr ? st.lv : st.rv);
   }
   const p = 1 / (1 + Math.exp(-F));
-  const set = (1 - Q < p && p < Q) ? '{0,1}' : (p >= Q ? '{1}' : '{0}');
-  const advice = { '{0,1}': '不确定: 快速档先跑, 失败优先升级高努力', '{1}': '快速档大概率成功', '{0}': '快速档大概率失败, 直接高努力或改布局' }[set];
+  const ood = oodAssess(features, board);
+  let set = (1 - Q < p && p < Q) ? '{0,1}' : (p >= Q ? '{1}' : '{0}');
+  let advice = { '{0,1}': '不确定: 快速档先跑, 失败优先升级高努力', '{1}': '快速档大概率成功', '{0}': '快速档大概率失败, 直接高努力或改布局' }[set];
+  if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 247 板训练分布, p 仅供参考, 不做 triage 判定'; }
   return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
            components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
-           hotspot, rudy64, cap, features };
+           hotspot, rudy64, cap, features, ood, rule_features: ruleFeatures(board),
+           conformal_coverage_test: 0.911, conformal_coverage_mondrian: 0.894 };
 }
-if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q };
+if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };

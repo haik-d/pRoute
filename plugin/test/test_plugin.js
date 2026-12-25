@@ -55,5 +55,13 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   // 4) 空板报错明说
   await assert.rejects(collectBoard({ pcb_PrimitiveComponent: { getAll: async () => [] } }), /没有器件/);
   console.log('empty board ok');
+  // 5) OOD 长条板强制弃权 (STM32Ruler 155x30mm 型)
+  const strip = JSON.parse(JSON.stringify(board));
+  strip.boundary = [[0,0],[155000,0],[155000,30000],[0,30000]];
+  const r3 = predict(strip, model);
+  assert.strictEqual(r3.ood.ood, true, JSON.stringify(r3.ood));
+  assert.strictEqual(r3.conformal_set, '{0,1}');
+  assert(r3.rule_features && r3.rule_features.rule_known === false);
+  console.log('ood strip ok', r3.ood.geometry_reason, 'set', r3.conformal_set);
   console.log('ALL PASS');
 })().catch(e => { console.error(e); process.exit(1); });
