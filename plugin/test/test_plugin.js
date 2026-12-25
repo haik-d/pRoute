@@ -1,0 +1,59 @@
+// node test/test_plugin.js
+'use strict';
+const assert = require('assert');
+const board = require('./sample_board.json');
+const model = require('../src/model.js');
+const { predict } = require('../src/predict.js');
+const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
+
+(async () => {
+  // 1) 与 Python CLI 同板同结果: jlc_entry.py examples/sample.eprj3 -> p=0.047 {0}
+  const r = predict(board, model);
+  assert(Math.abs(r.p_fast_success - 0.0468) < 0.001, r.p_fast_success);
+  assert.strictEqual(r.conformal_set, '{0}');
+  assert.strictEqual(Object.keys(r.features).length, 44);
+  console.log('predict ok p=', r.p_fast_success.toFixed(4), r.conformal_set);
+
+  // 2) 板框命令式数组解析
+  const pts = polygonPoints([0, 0, 'L', 1000, 0, 1000, 500, 0, 500, 0, 0]);
+  assert.strictEqual(pts.length, 5);
+  assert.strictEqual(pts[1][0], 1000 * 25.4);
+  console.log('polygon ok');
+
+  // 3) mock eda: 器件/焊盘/板框/层 -> collect -> predict -> iframe
+  const mkPad = (x, y, net, num) => ({
+    getState_X: () => x, getState_Y: () => y, getState_Net: () => net, getState_PadNumber: () => num,
+  });
+  const comps = board.components.map(c => ({
+    getState_PrimitiveId: () => c.id, getState_X: () => c.x / 25.4, getState_Y: () => c.y / 25.4,
+    getState_Rotation: () => c.rot, getState_Layer: () => 1,
+    getAllPins: async () => board.pins.filter(p => p.comp === c.id)
+      .map(p => mkPad(p.x / 25.4, p.y / 25.4, p.net, p.num)),
+  }));
+  let stored = null, iframeArgs = null;
+  const eda = {
+    pcb_PrimitiveComponent: { getAll: async () => comps },
+    pcb_PrimitivePolyline: { getAll: async () => [{
+      getState_Polygon: () => ({ getSource: () => [0, 0, 'L', 60000 / 25.4, 0, 60000 / 25.4, 40000 / 25.4, 0, 40000 / 25.4, 0, 0] }),
+    }] },
+    pcb_Layer: { getAllLayers: async () => [{ layerType: 'TOP' }, { layerType: 'BOTTOM' }] },
+    sys_Storage: { setExtensionUserConfig: async (k, v) => { stored = v; } },
+    sys_IFrame: { openIFrame: async (...a) => { iframeArgs = a; return true; } },
+    sys_Dialog: { showInformationMessage: () => { throw new Error('不应走对话框回退'); } },
+  };
+  const collected = await collectBoard(eda);
+  assert.strictEqual(collected.components.length, 24);
+  assert.strictEqual(collected.pins.length, 192);
+  assert.strictEqual(collected.boundary.length, 5);
+  const r2 = await runPredict(eda, predict, model);
+  // mock 焊盘单网 (样本多网成员丢失) p 偏高, 只验链路通与量级
+  assert(r2.p_fast_success > 0 && r2.p_fast_success < 1);
+  assert(stored && JSON.parse(stored).rudy64.length === 4096);
+  assert.strictEqual(iframeArgs[0], '/iframe/index.html');
+  console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.0468 差见 README)');
+
+  // 4) 空板报错明说
+  await assert.rejects(collectBoard({ pcb_PrimitiveComponent: { getAll: async () => [] } }), /没有器件/);
+  console.log('empty board ok');
+  console.log('ALL PASS');
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>pRoute 布线前预测</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; color: #222; }
+  .p { font-size: 40px; font-weight: 700; }
+  .sub { color: #666; font-size: 13px; line-height: 1.6; }
+  canvas { border: 1px solid #ccc; margin-top: 10px; width: 100%; }
+</style>
+</head>
+<body>
+<div class="p" id="p">…</div>
+<div id="advice"></div>
+<canvas id="heat" width="448" height="448"></canvas>
+<p class="sub" id="meta"></p>
+<p class="sub">拥塞图: RUDY 需求 64×64 (红=高)。口径: 44 结构特征 GBM, 247 块真实板训练 OOF AUC 0.812,
+共形 q=0.716 名义 90% 覆盖实测 0.878。预测集 {0,1} 表示弃权, 不硬报。器件级着色未校准, 只标热点。</p>
+<script>
+(async () => {
+  try {
+    const raw = await eda.sys_Storage.getExtensionUserConfig('proute_last_result');
+    const r = JSON.parse(raw);
+    document.getElementById('p').textContent = 'p = ' + r.p.toFixed(3);
+    document.getElementById('advice').textContent = '预测集 ' + r.set + ' · ' + r.advice;
+    document.getElementById('meta').textContent =
+      '器件 ' + r.components + ' / 焊盘 ' + r.pins + ' / 铜层 ' + r.layers +
+      ' · 热点约 (' + (r.hotspot.x / 1000).toFixed(1) + 'mm, ' + (r.hotspot.y / 1000).toFixed(1) + 'mm)';
+    const ctx = document.getElementById('heat').getContext('2d');
+    const max = Math.max(...r.rudy64, 1e-9), cell = 448 / 64;
+    for (let row = 0; row < 64; row++) for (let col = 0; col < 64; col++) {
+      const v = r.rudy64[row * 64 + col] / max;
+      ctx.fillStyle = 'rgb(' + Math.round(255 * v) + ',' + Math.round(80 * (1 - v)) + ',' + Math.round(255 * (1 - v)) + ')';
+      ctx.fillRect(col * cell, (63 - row) * cell, cell + 1, cell + 1);
+    }
+  } catch (e) {
+    document.getElementById('p').textContent = '无结果: 先在 PCB 页点菜单运行预测';
+  }
+})();
+</script>
+</body>
+</html>

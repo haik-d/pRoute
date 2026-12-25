@@ -1,0 +1,113 @@
+// pRoute 嘉立创EDA专业版扩展入口. PCB 页菜单「pRoute 布线前预测」点开跑.
+// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 纯本地计算, 不联网不写板.
+// API 依据 prodocs.lceda.cn 扩展 API (BETA): pcb_PrimitiveComponent.getAll /
+// getAllPinsByPrimitiveId, pcb_PrimitivePolyline.getAll('',11),
+// getState_Polygon().getSource(), sys_Dialog.showInformationMessage,
+// sys_IFrame.openIFrame, sys_Storage.setExtensionUserConfig.
+'use strict';
+const MIL = 25.4; // mil -> um
+
+function state(obj, name) {
+  const fn = obj && obj['getState_' + name];
+  try { return typeof fn === 'function' ? fn.call(obj) : undefined; } catch (e) { return undefined; }
+}
+function polygonPoints(source) {
+  // source: [x,y,'L',x,y,...] / ['R',x,y,w,h,ang,corner] / ['CIRCLE',cx,cy,r] 命令式数组 (mil)
+  const pts = []; if (!Array.isArray(source)) return pts;
+  let i = 0;
+  const nums = k => { const o = []; while (i < source.length && o.length < k && typeof source[i] === 'number') o.push(source[i++]); return o; };
+  while (i < source.length) {
+    const tok = source[i];
+    if (typeof tok === 'number') { const v = nums(2); if (v.length === 2) pts.push(v); }
+    else if (tok === 'R') { i++; const v = nums(6); if (v.length >= 4) { const [x, y, w, h] = v; pts.push([x, y], [x + w, y], [x + w, y - h], [x, y - h]); } }
+    else if (tok === 'CIRCLE') { i++; const v = nums(3); if (v.length >= 2) pts.push([v[0], v[1]]); }
+    else if (tok === 'ARC') { i++; const v = nums(3); if (v.length === 3) pts.push([v[1], v[2]]); }
+    else { i++; const v = nums(2); if (v.length === 2) pts.push(v); }
+  }
+  return pts.map(([x, y]) => [x * MIL, y * MIL]);
+}
+
+async function collectBoard(eda) {
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) throw new Error('当前 PCB 没有器件: 先打开 PCB 页并导入/放置器件再跑预测');
+  const components = [], pins = [], nets = {};
+  for (const c of comps) {
+    const id = String(state(c, 'PrimitiveId'));
+    components.push({ id, x: (state(c, 'X') || 0) * MIL, y: (state(c, 'Y') || 0) * MIL,
+                      rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1 });
+    let pads = [];
+    try { pads = (typeof c.getAllPins === 'function' ? await c.getAllPins()
+                 : await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)) || []; } catch (e) { pads = []; }
+    pads.forEach((pad, idx) => {
+      const x = state(pad, 'X'), y = state(pad, 'Y');
+      if (typeof x !== 'number' || typeof y !== 'number') return;
+      const net = state(pad, 'Net') || '';
+      const num = String(state(pad, 'PadNumber') ?? state(pad, 'Number') ?? idx + 1);
+      pins.push({ comp: id, num, x: x * MIL, y: y * MIL, net });
+      if (net) (nets[net] = nets[net] || []).push([x * MIL, y * MIL]);
+    });
+  }
+  if (!pins.length) throw new Error('读不到焊盘坐标: 扩展 API 为 BETA, 请确认 EDA 版本并反馈');
+  let boundary = [];
+  try {
+    const outlines = await eda.pcb_PrimitivePolyline.getAll('', 11);
+    for (const o of outlines || []) {
+      const poly = state(o, 'Polygon');
+      const src = poly && typeof poly.getSource === 'function' ? poly.getSource() : poly;
+      boundary = boundary.concat(polygonPoints(src));
+    }
+  } catch (e) { /* 无板框时 predict 用焊盘包围盒 */ }
+  let layers = 2;
+  try {
+    const all = await eda.pcb_Layer.getAllLayers();
+    const copper = (all || []).filter(l => {
+      const t = String(state(l, 'LayerType') ?? l.layerType ?? l.type ?? '');
+      return /TOP|BOTTOM|INNER/i.test(t);
+    }).length;
+    if (copper >= 2) layers = copper;
+  } catch (e) { /* 默认 2 层, 与训练集主体一致 */ }
+  return { layers, boundary, components, pins, nets };
+}
+
+function formatResult(r) {
+  return [
+    `快速档布通概率 p = ${r.p_fast_success.toFixed(3)}  (置信度 ${r.confidence_0_100.toFixed(1)}/100)`,
+    `共形预测集 ${r.conformal_set} (q=0.716, 名义 90% 覆盖, 实测 0.878)`,
+    `triage: ${r.triage_advice}`,
+    `器件 ${r.components} / 焊盘 ${r.pins} / 铜层 ${r.layers}`,
+    `拥塞热点约 (${(r.hotspot.x / 1000).toFixed(1)}mm, ${(r.hotspot.y / 1000).toFixed(1)}mm), RUDY ${r.hotspot.rudy.toFixed(2)} / 容量 ${r.cap.toFixed(2)}`,
+    '',
+    '口径: 44 结构特征 GBM, 247 块真实板训练 OOF AUC 0.812。器件级着色未校准, 只标热点。',
+    '预测不准时系统弃权 ({0,1}), 不硬报。',
+  ].join('\n');
+}
+
+async function runPredict(eda, predictFn, model) {
+  const board = await collectBoard(eda);
+  const r = predictFn(board, model);
+  try {
+    await eda.sys_Storage.setExtensionUserConfig('proute_last_result', JSON.stringify({
+      p: r.p_fast_success, set: r.conformal_set, advice: r.triage_advice,
+      components: r.components, pins: r.pins, layers: r.layers,
+      hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64,
+      boundary: board.boundary,
+    }));
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
+    if (!opened) throw new Error('iframe 未打开');
+  } catch (e) {
+    eda.sys_Dialog.showInformationMessage(formatResult(r), 'pRoute 布线前预测');
+  }
+  return r;
+}
+
+async function proutePredict() {
+  try { await runPredict(eda, predict, MODEL); }
+  catch (e) { eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute 布线前预测'); }
+}
+function about() {
+  eda.sys_Dialog.showInformationMessage(
+    'pRoute: 布线前预测 PCB 可布通性, 给校准置信度, 不准时弃权。\n' +
+    '在 PCB 页点菜单「pRoute 布线前预测」运行, 纯本地计算, 不联网, 不改板。\n' +
+    '仓库: github.com/haik-d/pRoute (#嘉立创EDA AI生态热身赛)', 'pRoute');
+}
+if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints };
