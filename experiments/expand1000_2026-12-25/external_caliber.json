@@ -1,0 +1,277 @@
+{
+ "export_failures": {
+  "total": 43,
+  "by_batch": {
+   "local294": {
+    "export_rows": 295,
+    "export_unique_boards": 293,
+    "retry_boards": [
+     "corpus__Chrismettal__ESP-Hiro__USB-CP2102-only",
+     "corpus__FyraLabs__suzyqboard__suzyqboard"
+    ],
+    "retry_recovered": [
+     "corpus__FyraLabs__suzyqboard__suzyqboard"
+    ],
+    "labelled": 288,
+    "labelled_without_export_record": [
+     "corpus__Jana-Marie__analog-toolkit__analog-toolkit"
+    ],
+    "final_failures": 6,
+    "failure_categories": {
+     "rc0_empty_output": 6
+    }
+   },
+   "missing359": {
+    "export_rows": 359,
+    "export_unique_boards": 359,
+    "retry_boards": [],
+    "retry_recovered": [],
+    "labelled": 322,
+    "labelled_without_export_record": [],
+    "final_failures": 37,
+    "failure_categories": {
+     "timeout_300s": 37
+    }
+   }
+  },
+  "categories": {
+   "rc0_empty_output": 6,
+   "timeout_300s": 37
+  },
+  "layers": {
+   "2": 40,
+   "4": 3
+  },
+  "tier": {
+   "A_same_caliber": 30,
+   "B_relaxed": 13
+  },
+  "parts": {
+   "min": 5,
+   "median": 30,
+   "max": 164
+  },
+  "note": "失败不替换为预注册口径(千板扩充方案 2026-12-25: 冻结板单后不按结果删板; 导出失败记名单不替换)"
+ },
+ "success_rate_sensitivity": {
+  "labelled_n": 957,
+  "fast_success": 487,
+  "high_success": 768,
+  "fast_rate_957": 0.5089,
+  "high_rate_957": 0.8025,
+  "fast_bounds_if_43_all_fail_or_all_succeed": [
+   0.487,
+   0.53
+  ],
+  "high_bounds_if_43_all_fail_or_all_succeed": [
+   0.768,
+   0.811
+  ],
+  "note": "957 口径成功率把删失(success=null)计入分母、不计成功; 上下界分母为冻结 1000"
+ },
+ "test231_baselines": {
+  "model": {
+   "n": 231,
+   "auc": 0.839,
+   "ci95_cluster": [
+    0.781,
+    0.893
+   ],
+   "tierA": {
+    "n": 171,
+    "auc": 0.805
+   },
+   "tierB": {
+    "n": 60,
+    "auc": 0.915
+   }
+  },
+  "hand": {
+   "n": 231,
+   "auc": 0.807,
+   "ci95_cluster": [
+    0.747,
+    0.863
+   ],
+   "tierA": {
+    "n": 171,
+    "auc": 0.798
+   },
+   "tierB": {
+    "n": 60,
+    "auc": 0.79
+   }
+  },
+  "cut19_single": {
+   "n": 231,
+   "auc": 0.703,
+   "ci95_cluster": [
+    0.629,
+    0.77
+   ],
+   "tierA": {
+    "n": 171,
+    "auc": 0.723
+   },
+   "tierB": {
+    "n": 60,
+    "auc": 0.629
+   }
+  },
+  "model_minus_hand": {
+   "diff": 0.032,
+   "ci95_cluster_paired": [
+    -0.002,
+    0.066
+   ]
+  },
+  "hand_definition": "三特征等权秩平均 [pindens_smooth_peak, cut19_ratio_mean, rudy_overflow_frac_pos], 方向固定取负, 组合事后选定于旧247(选择偏差已审计: 折内重选 OOF 0.767); test 复算用 train462 CDF 映射",
+  "tier_definition": "A档=2层且10-100器件 (旧347全部在此口径内, 实测 parts 10-98 全2层; 新批按 inventory.py tier() 同规则); B档=放宽档其余 (2/4/6层、5-200器件中不满足A者; 957中B档279全为新批, 含4层107)"
+ },
+ "denominators": {
+  "frozen_1000": "旧347(247+100) + 本地294 + PCBench补359",
+  "labelled_957": "1000 - 43 导出失败 (本地6 + 359批37)",
+  "usable_921": "957 - 36 fast 右删失 (新批 fast 180s 超时 success=null; 旧347有13块fast success=None按旧二值口径计失败、留在921)",
+  "splits": "train462 / cal228 / test231, 谱系(owner+source)整群不跨区, seed 20261226, 贪心均衡 n/正例/B档占比",
+  "censored_36": {
+   "by_batch": {
+    "local294": 27,
+    "missing359": 9
+   },
+   "tier": {
+    "B": 32,
+    "A": 4
+   },
+   "p_median_main_model": 0.059,
+   "definition": "fast 180s 超时且无 completion 判定 -> success=null, censored=true; 主分析剔除, 不按失败计"
+  },
+  "any_none_among_921": 68,
+  "old347_fast_none_counted_as_failure": 13,
+  "triage_denominators": "主口径含删失成本: test231 / OOF921 (删失计未成功、成本照付); 敏感性剔任一档 success=None: test212 (剔19) / OOF853 (剔68)"
+ },
+ "coverage_bundle": {
+  "nominal": 0.9,
+  "q": 0.6734,
+  "main_split": {
+   "coverage": 0.87,
+   "wilson_ci95": [
+    0.821,
+    0.907
+   ],
+   "abstain": 0.303,
+   "set_size_mean": 1.303,
+   "empty": 0.0,
+   "singleton_acc": 0.814,
+   "singleton_n": 161
+  },
+  "repeat20": {
+   "coverage_median": 0.903,
+   "coverage_p10_p90": [
+    0.859,
+    0.925
+   ],
+   "abstain_median": 0.342,
+   "abstain_p10_p90": [
+    0.254,
+    0.395
+   ],
+   "auc_median": 0.843,
+   "auc_p10_p90": [
+    0.825,
+    0.861
+   ]
+  },
+  "mondrian_tier": {
+   "A": {
+    "n_cal": 168,
+    "q": 0.6637,
+    "n_test": 171,
+    "coverage": 0.848,
+    "abstain": 0.316
+   },
+   "B": {
+    "n_cal": 60,
+    "q": 0.7624,
+    "n_test": 60,
+    "coverage": 0.967,
+    "abstain": 0.417
+   }
+  },
+  "tierA_main_coverage_abstain": [
+   0.86,
+   0.339
+  ],
+  "note": "Mondrian A档覆盖0.848仍低于名义0.90、B档0.967过覆盖, 分层校准未修平; 不许只报0.903"
+ },
+ "triage_bundle": {
+  "target": "fast全跑 + fast失败按 margin(-|p-0.5|) 升级 high, 达 all-high 成功数 86%",
+  "test231_main_incl_censored_cost": {
+   "n": 231,
+   "excluded": 0,
+   "margin_saving_pct": 26.6,
+   "margin_ci95": [
+    9.7,
+    44.6
+   ],
+   "k": 54,
+   "random_saving_pct": 5.5,
+   "low_p_saving_pct": -15.9,
+   "low_p_ci95": [
+    -24.2,
+    -0.3
+   ]
+  },
+  "oof921_main_incl_censored_cost": {
+   "n": 921,
+   "excluded": 0,
+   "margin_saving_pct": 22.9,
+   "margin_ci95": [
+    13.7,
+    32.1
+   ],
+   "k": 239,
+   "random_saving_pct": 3.3,
+   "low_p_saving_pct": -15.4,
+   "low_p_ci95": [
+    -21.3,
+    -10.5
+   ]
+  },
+  "oof921_auc": 0.844,
+  "sensitivity_excl_censored": {
+   "test212": {
+    "n": 212,
+    "excluded": 19,
+    "margin_saving_pct": 0.1,
+    "margin_ci95": [
+     -16.0,
+     23.2
+    ],
+    "k": 51,
+    "random_saving_pct": -4.8,
+    "low_p_saving_pct": -16.8,
+    "low_p_ci95": [
+     -28.9,
+     2.5
+    ]
+   },
+   "oof853": {
+    "n": 853,
+    "excluded": 68,
+    "margin_saving_pct": 2.2,
+    "margin_ci95": [
+     -6.1,
+     11.1
+    ],
+    "k": 221,
+    "random_saving_pct": -6.2,
+    "low_p_saving_pct": -18.2,
+    "low_p_ci95": [
+     -25.4,
+     -12.2
+    ]
+   }
+  },
+  "note": "删失剔除后节省约0: 剔掉 high 900s 超时贵板, all-high 成本被低估, 该口径不作主报; 成本为 elapsed_s 实测墙钟, 跨批次主机不同(VM 4 worker / Windows 8 worker)含并行争抢"
+ }
+}
