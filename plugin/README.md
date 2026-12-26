@@ -9,7 +9,7 @@ RUDY 拥塞热图。不联网, 不改板。
 ## 构建与导入
 
 ```bash
-node build.js        # 生成 build/dist/proute-predict_v0.1.0.eext
+node build.js        # 生成 build/dist/proute-predict_v0.2.0.eext
 node test/test_plugin.js
 ```
 
@@ -20,10 +20,13 @@ node test/test_plugin.js
 ## 实现
 
 - `src/predict.js`: 44 结构特征 + GBM 推理, 与 `delivery/struct_features.py`
-  同口径移植。样本板 44 特征与 Python 逐项一致 (差 <1e-6 相对),
-  p=0.0468 对齐 CLI `jlc_entry.py examples/sample.eprj3` 的 0.047。
+  同口径移植。样本板 p=0.1829 {0} 对齐 Python CLI 的 0.183 (千板版)。
 - `src/model.js`: 由 `delivery/data/gbm_struct_model.json` 生成 (build.js 同步),
-  247 板训练 OOF AUC 0.812, 共形 q=0.716，测试覆盖 0.911，Mondrian 0.894；OOD 强制弃权，规则特征辅助标记。
+  千板版: 冻结 1000 板, 957 板有双档标签, 921 板可用, train462/cal228/test231
+  谱系分组三拆分; test231 AUC 0.839 (A 档 0.805), 严格 split conformal
+  q=0.6734, test 覆盖 0.870 (20 次重复中位 0.903), 弃权约三成;
+  OOD 参考分布仍为 247 板 (明标), OOD 强制弃权, 规则特征辅助标记。
+  同集手写三特征规则 AUC 0.807, 模型差 +0.032 CI 含 0, 不显著。
 - `src/index.js`: 扩展入口。`pcb_PrimitiveComponent.getAll()` 读器件,
   `getAllPins()` 读焊盘坐标与网络, `pcb_PrimitivePolyline.getAll('', 11)`
   读板框 (layer 11 = BOARD_OUTLINE), `pcb_Layer.getAllLayers()` 数铜层。
@@ -45,12 +48,29 @@ node test/test_plugin.js
 真实板 p 与 CLI .eprj3 路径对照。logo 为 1x1 占位图, 发布前换正式图。
 
 样本说明: `test/sample_board.json` 为合成样本板, 同一焊盘挂多网,
-故带 nets 成员表; 真实板焊盘单网, mock 测试 p=0.2797 与多网口径
-0.0468 的差来自样本构造, 不是移植误差。
+故带 nets 成员表; 真实板焊盘单网, mock 测试 p=0.3779 与多网口径
+0.1829 的差来自样本构造, 不是移植误差。
 
-## 质检层 ExternalApi
+## 质检层 ExternalApi 与输出契约
 `src/qc.js` 与 delivery/qc_agent.py 同 schema `proute-qc/1`:
 加载即 `eda.sys_ExternalApi.register('proute','annotate'/'recheck',...)`,
-画板 AI/其他扩展/runApi 调 `external.proute.annotate()` 拿
-findings+verdict, 改完 `external.proute.recheck(prev)` 复检。
+画板 AI/其他扩展/runApi 调 `external.proute.annotate(opts)` 拿
+findings+verdict, 改完 `external.proute.recheck(prev, opts)` 复检。
 mock 注册测试通; 真实 EDA 导入未验。
+
+输出契约: 每份标注带 `contract` 字段 (contract_version=1): p 定义
+(FreeRouting 快速档布通概率, 非嘉立创保证)、verdict 枚举
+pass/revise/abstain、findings 必备字段 id/severity/kind/detail/action、
+已校准字段 (p_fast_success/conformal_set) 与未校准字段 (热点/rule_score)、
+abstain 语义 (弃权时 p 仅供参考, 不得据此放行/否决)。顶层另有
+`mode`/`abstain` 布尔, 调用方按契约解析。
+
+规则模式开关 `opts.mode`:
+- `model` (默认): GBM + 共形, p 已校准。
+- `rule`: 三特征手写规则 (pindens_smooth_peak/cut19_ratio_mean/
+  rudy_overflow_frac_pos 等权, test231 AUC 0.807), 输出 `rule_score`
+  未校准分数 (非概率), p/conformal_set 为 null, 分数 >=0.66 pass /
+  <=0.33 revise / 中间 abstain。组合事后选定有选择偏差, 只作轻量兜底。
+- `both`: 模型判定为准, 附 rule_score 与 rule_agreement,
+  两者反向时出 rule_disagree finding。
+CLI 同开关: `qc_agent.py annotate <板> --mode rule|both`。

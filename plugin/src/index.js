@@ -130,16 +130,17 @@ function about() {
 function registerQcApi(edaObj, predictFn, model, qc) {
   if (!edaObj || !edaObj.sys_ExternalApi || typeof edaObj.sys_ExternalApi.register !== 'function')
     return false;
-  const annotate = async () => {
+  const annotate = async (opts) => {
     const board = await collectBoard(edaObj);
-    return qc.qcAnnotate(board, predictFn(board, model));
+    return qc.qcAnnotate(board, predictFn(board, model), opts);
   };
   edaObj.sys_ExternalApi.register('proute', 'annotate', annotate, {
     title: 'pRoute 质检标注', description: '标注当前 PCB 最可能布不通处: p/共形集/findings/verdict(pass|revise|abstain)',
-    params: [], returns: { type: 'Promise<object>', description: 'proute-qc/1 标注 JSON' } });
-  edaObj.sys_ExternalApi.register('proute', 'recheck', async (prev) => {
+    params: [{ name: 'opts', type: 'object', description: '{mode: model|rule|both} 缺省 model', required: false }],
+    returns: { type: 'Promise<object>', description: 'proute-qc/1 标注 JSON, 含 contract 输出契约' } });
+  edaObj.sys_ExternalApi.register('proute', 'recheck', async (prev, opts) => {
     const board = await collectBoard(edaObj);
-    return qc.qcRecheck(prev || {}, board, predictFn(board, model));
+    return qc.qcRecheck(prev || {}, board, predictFn(board, model), opts);
   }, { title: 'pRoute 质检复检', description: '改布局后复检: p 差分与 findings 增减',
     params: [{ name: 'prev', type: 'object', description: '上次 annotate 返回的标注', required: true }],
     returns: { type: 'Promise<object>', description: 'proute-qc/1 recheck 差分 JSON' } });

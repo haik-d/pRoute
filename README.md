@@ -216,6 +216,11 @@ findings 清单（判定/热点/规则/OOD，每条带 action）与 verdict
 `eda.sys_ExternalApi.register('proute','annotate'/'recheck',...)` 暴露，
 画板 AI/其他扩展/runApi 以 `external.proute.annotate()` 调用
 （官方 API 口径已核，真实 EDA 导入未验，明说）。
+输出契约：标注带 `contract` 字段（contract_version=1，p 定义/verdict 枚举/
+findings 必备字段/已校准与未校准字段/abstain 语义），顶层 `mode`/`abstain`。
+规则模式开关 `--mode model|rule|both`（插件侧 `opts.mode`）：rule 为三特征
+手写规则未校准分数（test231 AUC 0.807，p/conformal_set 为 null，非概率），
+both 为模型判定加规则对照与 rule_agreement。
 多模型交叉验演示已跑（qc_multimodel_demo.py，单板非统计结论）：
 样本板 p=0.047 revise，Gemini-4-hydrogen-free/GLM-5.3-flash-free/
 Claude-Sonnet-5.6 按 findings 移位 6-8 器件，复检 p 均升至 0.083

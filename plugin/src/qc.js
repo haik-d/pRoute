@@ -3,6 +3,39 @@
 // 判定确定性, 热点未校准只标位置. 经 eda.sys_ExternalApi.register 暴露给
 // 其他扩展/独立脚本/runApi: external.proute.annotate() / .recheck(prev)
 'use strict';
+// 输出契约与规则模式开关与 delivery/qc_agent.py 同口径:
+// mode model(默认,GBM+共形,p已校准)|rule(三特征手写分数,未校准非概率)|both(模型判定+规则对照)
+const QC_MODES = ['model', 'rule', 'both'];
+const HAND_FEATURES = ['pindens_smooth_peak', 'cut19_ratio_mean', 'rudy_overflow_frac_pos'];
+function qcContract(mode) {
+  return { schema: 'proute-qc/1', contract_version: 1, producer: 'pRoute plugin v0.2.0', mode,
+    p_definition: 'p_fast_success = P(FreeRouting 快速档 max_passes=3/180s 完整布通 | 布局/网表/规则/路由器/努力/种子); 非嘉立创布通保证',
+    verdict_enum: ['pass', 'revise', 'abstain'],
+    finding_required_fields: ['id', 'severity', 'kind', 'detail', 'action'],
+    severity_enum: ['high', 'medium', 'low'],
+    calibrated_fields: mode !== 'rule' ? ['p_fast_success', 'conformal_set'] : [],
+    uncalibrated_fields: ['findings[kind=congestion_hotspot_uncalibrated]', 'rule_score'],
+    abstain_semantics: 'verdict=abstain 时 p/rule_score 仅供参考, 调用方不得据此放行或否决',
+    null_semantics: 'mode=rule 时 p_fast_success/conformal_set 为 null(规则分数不是概率)',
+    model: { kind: 'gbm_struct44', train_n: 462, cal_n: 228, test_n: 231, test_auc: 0.839,
+             a_tier_auc: 0.805, q: 0.6734, coverage_test: 0.870, coverage_median20: 0.903, ood_reference_n: 247 },
+    rule: { kind: 'hand3_rankavg', features: HAND_FEATURES, test231_auc: 0.807, calibrated: false,
+            bands: { 'pass>=': 0.66, 'revise<=': 0.33, else: 'abstain' },
+            note: '组合事后选定有选择偏差; 分数经 247 板参考分布近似 CDF 映射, 非概率' } };
+}
+function qcRuleScore(features) {
+  let ref = (typeof OOD_REF !== 'undefined') ? OOD_REF.stats : null;
+  if (!ref && typeof require !== 'undefined') { try { ref = require('./ood.js').stats; } catch (e) {} }
+  if (!ref || !features) return null;
+  const cdfs = HAND_FEATURES.map(n => {
+    const st = ref[n];
+    const v = st.log ? Math.log1p(Math.max(features[n] || 0, 0)) : (features[n] || 0);
+    const z = (v - st.median) / st.scale;
+    return 1 / (1 + Math.exp(-1.702 * z));
+  });
+  return +(1 - cdfs.reduce((a, b) => a + b, 0) / cdfs.length).toFixed(3);
+}
+function qcRuleBand(score) { return score >= 0.66 ? 'pass' : (score <= 0.33 ? 'revise' : 'abstain'); }
 
 function qcHotspots(board, topk = 5, grid = 16) {
   const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
@@ -25,7 +58,10 @@ function qcHotspots(board, topk = 5, grid = 16) {
     });
 }
 
-function qcAnnotate(board, r) {
+function qcAnnotate(board, r, opts) {
+  const mode = (opts && opts.mode) || 'model';
+  if (!QC_MODES.includes(mode)) throw new Error('mode 必须是 model|rule|both, 收到 ' + mode);
+  const score = mode === 'model' ? null : qcRuleScore(r.features);
   const p = r.p_fast_success;
   let pset = r.conformal_set;
   const findings = [];
@@ -35,13 +71,32 @@ function qcAnnotate(board, r) {
       detail: r.ood.geometry_reason || '特征超出 OOD 参考分布(247板)',
       action: 'abstain: 不做判定, 交人工或直接高努力布线' });
   }
-  if (pset === '{0}') findings.push({ id: 'low_p', severity: 'high', kind: 'routability',
+  let agreement = null;
+  if (mode === 'rule') {
+    const band = qcRuleBand(score);
+    if (band === 'revise') findings.push({ id: 'low_rule_score', severity: 'high', kind: 'routability_rule',
+      detail: `手写规则分数 ${score.toFixed(3)} <= 0.33(未校准, 非概率)`,
+      action: '改布局(疏散热点器件)或直接高努力档, 不要快速档硬跑' });
+    else if (band === 'abstain' && !(r.ood && r.ood.ood))
+      findings.push({ id: 'rule_uncertain', severity: 'medium', kind: 'routability_rule',
+        detail: `手写规则分数 ${score.toFixed(3)} 落在中间带, 规则模式弃权`,
+        action: '快速档先跑, 失败优先升级高努力; 或切 model 模式复检' });
+  } else if (pset === '{0}') findings.push({ id: 'low_p', severity: 'high', kind: 'routability',
     detail: `快速档布通概率 p=${p.toFixed(3)}, 预测集 {0}`,
     action: '改布局(疏散热点器件)或直接高努力档, 不要快速档硬跑' });
   else if (pset === '{0,1}' && !(r.ood && r.ood.ood))
     findings.push({ id: 'uncertain', severity: 'medium', kind: 'routability',
       detail: `p=${p.toFixed(3)} 落在共形不确定带, 预测集 {0,1} 弃权`,
       action: '快速档先跑, 失败优先升级高努力; 或先疏散热点再复检' });
+  if (mode === 'both') {
+    const band = qcRuleBand(score);
+    const modelBand = pset === '{1}' ? 'pass' : (pset === '{0}' ? 'revise' : 'abstain');
+    agreement = band === modelBand ? 'agree' : 'disagree';
+    if (agreement === 'disagree' && band !== 'abstain' && modelBand !== 'abstain')
+      findings.push({ id: 'rule_disagree', severity: 'medium', kind: 'rule_vs_model',
+        detail: `手写规则分数 ${score.toFixed(3)}(${band}) 与模型判定 ${modelBand} 相反`,
+        action: '以模型共形判定为准; 规则分歧提示特征分布或规则失明, 人工看一眼热点' });
+  }
   const rules = r.rule_features || {};
   if (!rules.rule_pitch_mm) findings.push({ id: 'rule_unknown', severity: 'medium', kind: 'rules',
     detail: '未读到设计规则, 模型对规则失明',
@@ -53,17 +108,22 @@ function qcAnnotate(board, r) {
   qcHotspots(board).forEach((h, k) => {
     if (k === 0 || h.pins_in_cell >= 8) findings.push({
       id: 'hotspot_' + k, severity: k ? 'medium' : 'high',
-      kind: 'congestion_hotspot_uncalibrated', ...h,
+      kind: 'congestion_hotspot_uncalibrated',
+      detail: `引脚密度热点格 ${h.cell_mm}mm, 格内 ${h.pins_in_cell} 引脚(未校准, 只标位置)`, ...h,
       action: `疏散 ${h.components.slice(0, 4).join(',')} 周边器件或给穿越网络留通道` });
   });
-  const verdict = (r.ood && r.ood.ood) ? 'abstain' : (pset === '{1}' ? 'pass' : 'revise');
+  const verdict = (r.ood && r.ood.ood) ? 'abstain'
+    : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : 'revise'));
   const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
   return {
-    schema: 'proute-qc/1', format: 'eda-plugin',
+    schema: 'proute-qc/1', contract: qcContract(mode), mode, abstain: verdict === 'abstain',
+    format: 'eda-plugin',
     board_mm: [+((Math.max(...bx) - Math.min(...bx)) / 1000).toFixed(1),
                +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
     components: r.components, pins: r.pins,
-    p_fast_success: +p.toFixed(3), conformal_set: pset, q: 0.6734,
+    p_fast_success: mode === 'rule' ? null : +p.toFixed(3),
+    conformal_set: mode === 'rule' ? null : pset, q: 0.6734,
+    rule_score: score, rule_agreement: agreement,
     coverage_test: 0.870, coverage_median20: 0.903,
     ood: r.ood, rule_features: rules, triage_advice: r.triage_advice,
     findings, verdict,
@@ -73,13 +133,18 @@ function qcAnnotate(board, r) {
   };
 }
 
-function qcRecheck(prev, board, r) {
-  const cur = qcAnnotate(board, r);
+function qcRecheck(prev, board, r, opts) {
+  const cur = qcAnnotate(board, r, opts || { mode: prev.mode || 'model' });
   const prevIds = new Set((prev.findings || []).map(f => f.id));
   const curIds = new Set(cur.findings.map(f => f.id));
-  return { schema: 'proute-qc/1', mode: 'recheck',
-    p_before: prev.p_fast_success, p_after: cur.p_fast_success,
-    p_delta: +(cur.p_fast_success - (prev.p_fast_success || 0)).toFixed(3),
+  return { schema: 'proute-qc/1', contract: cur.contract, mode: cur.mode,
+    recheck: true, abstain: cur.abstain,
+    p_before: prev.p_fast_success ?? null, p_after: cur.p_fast_success,
+    p_delta: (cur.p_fast_success != null && prev.p_fast_success != null)
+      ? +(cur.p_fast_success - prev.p_fast_success).toFixed(3) : null,
+    rule_score_before: prev.rule_score ?? null, rule_score_after: cur.rule_score,
+    rule_score_delta: (cur.rule_score != null && prev.rule_score != null)
+      ? +(cur.rule_score - prev.rule_score).toFixed(3) : null,
     verdict_before: prev.verdict, verdict_after: cur.verdict,
     findings_resolved: [...prevIds].filter(id => !curIds.has(id)).sort(),
     findings_new: [...curIds].filter(id => !prevIds.has(id)).sort(),
@@ -87,4 +152,4 @@ function qcRecheck(prev, board, r) {
     current: cur };
 }
 
-if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots };
+if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots, qcContract, qcRuleScore, qcRuleBand };

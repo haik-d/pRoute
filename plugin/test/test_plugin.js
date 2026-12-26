@@ -84,3 +84,24 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert.strictEqual(registerQcApi({}, predict, model, { qcAnnotate, qcRecheck }), false);
   console.log('qc annotate/recheck/ExternalApi ok verdict=', ann.verdict, 'findings=', ann.findings.map(f=>f.id).join(','));
 })().catch(e => { console.error(e); process.exit(1); });
+// 7) 输出契约 + 规则模式开关 (与 qc_agent.py 同口径, 样本 rule_score=0.277)
+(async () => {
+  const { qcAnnotate, qcRecheck } = require('../src/qc.js');
+  const r = predict(board, model);
+  const ann = qcAnnotate(board, r);
+  assert.strictEqual(ann.mode, 'model'); assert.strictEqual(ann.abstain, false);
+  assert.strictEqual(ann.contract.contract_version, 1);
+  assert.deepStrictEqual(ann.contract.verdict_enum, ['pass', 'revise', 'abstain']);
+  assert(ann.contract.calibrated_fields.includes('p_fast_success'));
+  assert(ann.findings.every(f => ann.contract.finding_required_fields.every(k => k in f)));
+  const rule = qcAnnotate(board, r, { mode: 'rule' });
+  assert.strictEqual(rule.p_fast_success, null); assert.strictEqual(rule.conformal_set, null);
+  assert(Math.abs(rule.rule_score - 0.277) < 0.001, rule.rule_score);
+  assert.strictEqual(rule.verdict, 'revise');
+  assert.deepStrictEqual(rule.contract.calibrated_fields, []);
+  const both = qcAnnotate(board, r, { mode: 'both' });
+  assert.strictEqual(both.rule_agreement, 'agree'); assert.strictEqual(both.p_fast_success, 0.183);
+  assert.strictEqual(qcRecheck(rule, board, r).rule_score_delta, 0);
+  assert.throws(() => qcAnnotate(board, r, { mode: 'x' }), /mode/);
+  console.log('qc contract/rule-mode ok rule_score=', rule.rule_score);
+})().catch(e => { console.error(e); process.exit(1); });
