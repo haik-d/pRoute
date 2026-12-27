@@ -103,10 +103,10 @@ async function runPredict(eda, predictFn, model) {
       p: r.p_fast_success, set: r.conformal_set, advice: r.triage_advice,
       components: r.components, pins: r.pins, layers: r.layers,
       hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
-      boundary: board.boundary,
+      extent: r.extent, boundary: (board.boundary && board.boundary.length >= 3) ? board.boundary : r.boundary_effective,
       pins_xy: board.pins.filter((_, i) => i % Math.ceil(board.pins.length / 2000 || 1) === 0).map(q => [q.x, q.y]),
     }));
-    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 540, 640, 'proute-result', { title: 'pRoute 布线前预测' });
     if (!opened) throw new Error('iframe 未打开');
   } catch (e) {
     eda.sys_Dialog.showInformationMessage(formatResult(r), 'pRoute 布线前预测');

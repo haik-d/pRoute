@@ -8,7 +8,7 @@
      首屏一屏看完: 弹窗 540x640, 热图高度随板框长宽比收, 不再方画布硬撑。 */
   * { box-sizing: border-box; }
   body { font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-         margin: 18px 22px 14px; color: #1c1c1c; background: #fff;
+         margin: 12px 22px 10px; color: #1c1c1c; background: #fff;
          font-variant-numeric: tabular-nums; }
   .head { display: flex; justify-content: space-between; align-items: baseline; }
   .kicker { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8c8c8c; }
@@ -18,9 +18,9 @@
   .chip.revise { border-color: #b04a3a; color: #9c3d2f; }
   .chip.ood { border-color: #8c8c8c; color: #666; }
   /* A 区间轴版: 判定句先行, 弃权带画在 0-1 概率轴上, 与 A 版 logo 区间走线同语言 */
-  #headline { font-size: 25px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; letter-spacing: -.01em; }
+  #headline { font-size: 23px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; letter-spacing: -.01em; }
   #advice { font-size: 13px; color: #464646; }
-  .axis { position: relative; height: 62px; margin-top: 2px; }
+  .axis { position: relative; height: 58px; margin-top: 2px; }
   .axis .zones { position: absolute; left: 0; right: 0; top: 22px; display: flex; font-size: 10.5px; }
   .axis .zones span { text-align: center; }
   .axis .z-revise { width: 32.66%; color: #a94438; }
@@ -43,12 +43,12 @@
   .axis.ood .plab, .axis.ood .stem { color: #777; border-color: #999; }
   .axis.ood .dot { background: #fff; border-color: #fff; box-shadow: 0 0 0 1.2px #999 inset, 0 0 0 0.6px rgba(0,0,0,.25); }
   #ood { font-size: 12.5px; color: #9c3d2f; margin-top: 2px; display: none; }
-  .stats { display: flex; margin-top: 8px; padding-top: 8px; border-top: 0.9px solid #1c1c1c; }
+  .stats { display: flex; margin-top: 5px; padding-top: 6px; border-top: 0.9px solid #1c1c1c; }
   .stats div { flex: 1; padding-left: 10px; border-left: 0.6px solid #ddd; }
   .stats div:first-child { padding-left: 0; border-left: none; }
   .stats b { display: block; font-size: 16px; font-weight: 600; }
   .stats span { font-size: 11px; color: #8c8c8c; }
-  figure { margin: 13px 0 0; }
+  figure { margin: 9px 0 0; }
   .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
   .figtitle b { font-size: 12.5px; font-weight: 600; }
   .figtitle span { font-size: 11px; color: #8c8c8c; }
@@ -58,8 +58,8 @@
               border: 0.6px solid rgba(0,0,0,.18); vertical-align: -1px; }
   .legend .right { margin-left: auto; color: #8c8c8c; }
   figcaption { margin-top: 5px; color: #777; font-size: 11.5px; line-height: 1.6; }
-  .foot { margin-top: 10px; padding-top: 8px; border-top: 0.6px solid #ddd;
-          color: #8c8c8c; font-size: 11px; line-height: 1.65; }
+  .foot { margin-top: 7px; padding-top: 6px; border-top: 0.6px solid #ddd;
+          color: #8c8c8c; font-size: 11px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -147,13 +147,24 @@
       '64×64 RUDY 需求，显示经双线性平滑分档，数值未改。' +
       (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '未读到设计规则。');
 
-    const bd = (r.boundary && r.boundary.length >= 2) ? r.boundary : null;
-    let bx0 = 0, bx1 = 1, by0 = 0, by1 = 1;
-    if (bd) { const xs = bd.map(q => q[0]), ys = bd.map(q => q[1]);
-      bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
+    const bd = (r.boundary && r.boundary.length >= 3) ? r.boundary : null;
+    // 热图范围必须与 predict 计算 rudy64 时一致: 优先 extent。
+    // 实机曾读不到板框(boundary 空), predict 用焊盘包围盒算, 旧版 iframe
+    // 却退回 0..1, 焊盘/热点全被过滤(0 个)。无 extent 的旧结果用焊盘+热点并集兜底。
+    let bx0, bx1, by0, by1;
+    if (r.extent && r.extent.x1 > r.extent.x0 && r.extent.y1 > r.extent.y0) {
+      ({ x0: bx0, x1: bx1, y0: by0, y1: by1 } = r.extent);
+    } else {
+      const pts = [...(r.pins_xy || []), ...(bd || []),
+                   ...(r.hotspot ? [[r.hotspot.x, r.hotspot.y]] : [])];
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys);
+      const padX = Math.max((bx1 - bx0) * 0.02, 500), padY = Math.max((by1 - by0) * 0.02, 500);
+      bx0 -= padX; bx1 += padX; by0 -= padY; by1 += padY;
+    }
     const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
 
-    const W = 496, H = Math.max(170, Math.min(280, W * bh / bw)); // CSS 像素, 高度随板框收, 判定+轴占位后一屏看完
+    const W = 496, H = Math.max(150, Math.min(228, W * bh / bw)); // CSS 像素, 高度随板框收, 判定+轴占位后一屏看完
     const DPR = 2, cv = document.getElementById('heat'), ctx = cv.getContext('2d');
     cv.width = W * DPR; cv.height = H * DPR; cv.style.height = H + 'px';
     ctx.scale(DPR, DPR);
@@ -248,7 +259,7 @@
     ctx.fillText(barMm + ' mm', bx + barPx / 2, by - 5);
     document.getElementById('meta').textContent +=
       ' 黑点为焊盘（' + pinsDrawn.length + ' 个），' +
-      (hotspotIn ? '砖红圈为热点。' : '热点不在板框内未标。');
+      (hotspotIn ? '砖红圈为热点。' : '热点不在图幅内未标。');
   } catch (e) {
     document.getElementById('headline').textContent = '无结果';
     document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';

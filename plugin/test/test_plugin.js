@@ -127,7 +127,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(html.includes('arc(X(x), Y(y), 1.15'), 'pin marker size');
   assert(html.includes("rgba(255,255,255,.9)"), 'hotspot halo');
   assert(html.includes('pinsDrawn.length'), 'caption counts drawn pins');
-  assert(html.includes('热点不在板框内未标'), 'caption honest when hotspot outside');
+  assert(html.includes('热点不在图幅内未标'), 'caption honest when hotspot outside');
   console.log('heatmap markers ok');
 })().catch(e => { console.error(e); process.exit(1); });
 
@@ -144,4 +144,18 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
          html.includes('.axis.abstain .dot') && html.includes('.axis.ood .dot'), 'dot color per state');
   assert(!html.includes('id="p"'), 'old big-p layout gone');
   console.log('interval-axis UI ok');
+})().catch(e => { console.error(e); process.exit(1); });
+
+// 11) 回归: 实机读不到板框时热图范围须用 predict extent, 焊盘/热点不能被过滤成 0
+(async () => {
+  const fs = require('fs'), path = require('path');
+  const noBd = JSON.parse(JSON.stringify(board)); noBd.boundary = [];
+  const r = predict(noBd, model);
+  assert(r.extent && r.extent.x1 > r.extent.x0 && r.extent.y1 > r.extent.y0, 'extent present');
+  assert(noBd.pins.every(p => p.x >= r.extent.x0 && p.x <= r.extent.x1 && p.y >= r.extent.y0 && p.y <= r.extent.y1), 'all pins in extent');
+  assert(r.hotspot.x >= r.extent.x0 && r.hotspot.x <= r.extent.x1 && r.hotspot.y >= r.extent.y0 && r.hotspot.y <= r.extent.y1, 'hotspot in extent');
+  const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
+  assert(html.includes('r.extent'), 'iframe uses extent');
+  assert(html.includes('Math.min(228,'), 'heat height capped for footer');
+  console.log('extent/no-boundary ok pins=', noBd.pins.length);
 })().catch(e => { console.error(e); process.exit(1); });

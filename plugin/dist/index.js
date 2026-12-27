@@ -179,7 +179,7 @@ function structFeatures(board) {
   // 拥塞热点: rudy 64x64 峰值格中心 (um)
   let peakIdx = 0; rudy.forEach((v, i) => { if (v > rudy[peakIdx]) peakIdx = i; });
   const hotspot = { x: x0 + ((peakIdx % GG) + 0.5) * cw, y: y0 + (Math.floor(peakIdx / GG) + 0.5) * chh, rudy: rudy[peakIdx], cap };
-  return { features: f, hotspot, rudy64: [...rudy], cap };
+  return { features: f, hotspot, rudy64: [...rudy], cap, extent: { x0, x1, y0, y1 }, boundary_effective: boundary };
 }
 
 const Q = 0.6734; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.870(名义0.90), 20次重复中位0.903
@@ -228,7 +228,7 @@ function ruleFeatures(board) {
       : '未读到设计规则, 模型对规则失明, 概率仅供参考' };
 }
 function predict(board, model) {
-  const { features, hotspot, rudy64, cap } = structFeatures(board);
+  const { features, hotspot, rudy64, cap, extent, boundary_effective } = structFeatures(board);
   let F = model.init;
   for (const st of model.stumps) {
     const c = model.features[st.j]; let v = features[c] ?? 0;
@@ -242,7 +242,7 @@ function predict(board, model) {
   if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 OOD 参考分布(247板), p 仅供参考, 不做 triage 判定'; }
   return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
            components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
-           hotspot, rudy64, cap, features, ood, rule_features: ruleFeatures(board),
+           hotspot, rudy64, cap, extent, boundary_effective, features, ood, rule_features: ruleFeatures(board),
            conformal_coverage_test: 0.870, conformal_coverage_median20: 0.903 };
 }
 if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };
@@ -508,10 +508,10 @@ async function runPredict(eda, predictFn, model) {
       p: r.p_fast_success, set: r.conformal_set, advice: r.triage_advice,
       components: r.components, pins: r.pins, layers: r.layers,
       hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
-      boundary: board.boundary,
+      extent: r.extent, boundary: (board.boundary && board.boundary.length >= 3) ? board.boundary : r.boundary_effective,
       pins_xy: board.pins.filter((_, i) => i % Math.ceil(board.pins.length / 2000 || 1) === 0).map(q => [q.x, q.y]),
     }));
-    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 540, 640, 'proute-result', { title: 'pRoute 布线前预测' });
     if (!opened) throw new Error('iframe 未打开');
   } catch (e) {
     eda.sys_Dialog.showInformationMessage(formatResult(r), 'pRoute 布线前预测');
