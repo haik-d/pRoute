@@ -124,9 +124,24 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
 (async () => {
   const fs = require('fs'), path = require('path');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
-  assert(html.includes("fillRect(px - 1.4, py - 1.4, 2.8, 2.8)"), 'pin marker size');
-  assert(html.includes("'#ffffff', 4.6"), 'hotspot halo');
+  assert(html.includes('arc(X(x), Y(y), 1.15'), 'pin marker size');
+  assert(html.includes("rgba(255,255,255,.9)"), 'hotspot halo');
   assert(html.includes('pinsDrawn.length'), 'caption counts drawn pins');
   assert(html.includes('热点不在板框内未标'), 'caption honest when hotspot outside');
   console.log('heatmap markers ok');
+})().catch(e => { console.error(e); process.exit(1); });
+
+// 10) A 区间轴 UI 回归: 四态判定句 + 弃权带位置(q=0.6734) + p 点随判定变色
+(async () => {
+  const fs = require('fs'), path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
+  for (const s of ['快速档大概率布通', '快速档大概率失败', '拿不准，先跑快速档', '超出模型见过的范围'])
+    assert(html.includes(s), 'four-state headline ' + s);
+  for (const s of ['倾向布通', '倾向布不通', '不确定 · 弃权', 'OOD · 弃权'])
+    assert(html.includes(s), 'four-state chip ' + s);
+  assert(html.includes('left: 32.66%') && html.includes('width: 34.68%'), 'abstain band 0.33-0.67');
+  assert(html.includes('.axis.pass .dot') && html.includes('.axis.revise .dot') &&
+         html.includes('.axis.abstain .dot') && html.includes('.axis.ood .dot'), 'dot color per state');
+  assert(!html.includes('id="p"'), 'old big-p layout gone');
+  console.log('interval-axis UI ok');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -4,108 +4,258 @@
 <meta charset="utf-8">
 <title>pRoute 布线前预测</title>
 <style>
-  body { font-family: "Helvetica Neue", Arial, sans-serif; margin: 20px 22px; color: #1a1a1a; background: #fff; }
-  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
-  .p { font-size: 44px; font-weight: 600; line-height: 1.1; margin: 4px 0 2px; }
-  .p small { font-size: 15px; font-weight: 400; color: #666; }
-  #advice { font-size: 14px; padding-bottom: 10px; border-bottom: 0.8px solid #1a1a1a; }
-  #ood { font-size: 13px; color: #b04a3a; margin-top: 8px; display: none; }
-  figure { margin: 14px 0 0; }
+  /* 医学顶刊图风: 白底、细线、三档 muted 色(蓝灰/赭/砖红)、图例一行。
+     首屏一屏看完: 弹窗 540x640, 热图高度随板框长宽比收, 不再方画布硬撑。 */
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+         margin: 18px 22px 14px; color: #1c1c1c; background: #fff;
+         font-variant-numeric: tabular-nums; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .kicker { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8c8c8c; }
+  .chip { font-size: 11.5px; padding: 2px 9px; border: 0.8px solid #999; border-radius: 999px; color: #444; white-space: nowrap; }
+  .chip.abstain { border-color: #b08a2e; color: #8a6a1d; }
+  .chip.pass { border-color: #5b7f9e; color: #3f617e; }
+  .chip.revise { border-color: #b04a3a; color: #9c3d2f; }
+  .chip.ood { border-color: #8c8c8c; color: #666; }
+  /* A 区间轴版: 判定句先行, 弃权带画在 0-1 概率轴上, 与 A 版 logo 区间走线同语言 */
+  #headline { font-size: 25px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; letter-spacing: -.01em; }
+  #advice { font-size: 13px; color: #464646; }
+  .axis { position: relative; height: 62px; margin-top: 2px; }
+  .axis .zones { position: absolute; left: 0; right: 0; top: 22px; display: flex; font-size: 10.5px; }
+  .axis .zones span { text-align: center; }
+  .axis .z-revise { width: 32.66%; color: #a94438; }
+  .axis .z-abstain { width: 34.68%; color: #8a6a1d; }
+  .axis .z-pass { width: 32.66%; color: #3f617e; }
+  .axis .band { position: absolute; left: 32.66%; width: 34.68%; top: 39px; height: 14px; background: #f6eedb; }
+  .axis .line { position: absolute; left: 0; right: 0; top: 46px; border-top: 0.9px solid #5a5a5a; }
+  .axis .tick { position: absolute; top: 42px; width: 0; height: 8px; border-left: 0.8px solid #5a5a5a; }
+  .axis .ticklab { position: absolute; top: 52px; transform: translateX(-50%); font-size: 10px; color: #8c8c8c; }
+  .axis .plab { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .axis .stem { position: absolute; top: 17px; height: 24px; border-left: 0.7px solid; }
+  .axis .dot { position: absolute; top: 41px; width: 10px; height: 10px; border-radius: 50%;
+               border: 1.6px solid #fff; transform: translateX(-50%); box-shadow: 0 0 0 0.6px rgba(0,0,0,.25); }
+  .axis.pass .plab, .axis.pass .stem { color: #3f617e; border-color: #3f617e; }
+  .axis.pass .dot { background: #3f617e; }
+  .axis.revise .plab, .axis.revise .stem { color: #a94438; border-color: #a94438; }
+  .axis.revise .dot { background: #a94438; }
+  .axis.abstain .plab, .axis.abstain .stem { color: #8a6a1d; border-color: #b08a2e; }
+  .axis.abstain .dot { background: #b08a2e; }
+  .axis.ood .plab, .axis.ood .stem { color: #777; border-color: #999; }
+  .axis.ood .dot { background: #fff; border-color: #fff; box-shadow: 0 0 0 1.2px #999 inset, 0 0 0 0.6px rgba(0,0,0,.25); }
+  #ood { font-size: 12.5px; color: #9c3d2f; margin-top: 2px; display: none; }
+  .stats { display: flex; margin-top: 8px; padding-top: 8px; border-top: 0.9px solid #1c1c1c; }
+  .stats div { flex: 1; padding-left: 10px; border-left: 0.6px solid #ddd; }
+  .stats div:first-child { padding-left: 0; border-left: none; }
+  .stats b { display: block; font-size: 16px; font-weight: 600; }
+  .stats span { font-size: 11px; color: #8c8c8c; }
+  figure { margin: 13px 0 0; }
+  .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .figtitle b { font-size: 12.5px; font-weight: 600; }
+  .figtitle span { font-size: 11px; color: #8c8c8c; }
   canvas { width: 100%; display: block; }
-  figcaption, .sub { color: #666; font-size: 12px; line-height: 1.65; }
-  figcaption { margin-top: 6px; }
-  .bar { display: flex; height: 8px; margin-top: 8px; border: 0.5px solid #ddd; }
-  .bar div { flex: 1; }
-  .barlab { display: flex; justify-content: space-between; font-size: 11px; color: #8a8a8a; margin-top: 3px; }
-  .foot { margin-top: 12px; padding-top: 10px; border-top: 0.5px solid #ddd; }
+  .legend { display: flex; align-items: center; gap: 14px; margin-top: 7px; font-size: 11.5px; color: #555; }
+  .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px;
+              border: 0.6px solid rgba(0,0,0,.18); vertical-align: -1px; }
+  .legend .right { margin-left: auto; color: #8c8c8c; }
+  figcaption { margin-top: 5px; color: #777; font-size: 11.5px; line-height: 1.6; }
+  .foot { margin-top: 10px; padding-top: 8px; border-top: 0.6px solid #ddd;
+          color: #8c8c8c; font-size: 11px; line-height: 1.65; }
 </style>
 </head>
 <body>
-<div class="kicker">pRoute · Pre-route routability</div>
-<div class="p" id="p">…</div>
+<div class="head">
+  <div class="kicker">pRoute · 布线前预测</div>
+  <div class="chip" id="chip">…</div>
+</div>
+<div id="headline">…</div>
 <div id="advice"></div>
+<div class="axis" id="axis">
+  <div class="plab" id="plab"></div>
+  <div class="stem" id="stem"></div>
+  <div class="zones"><span class="z-revise">倾向布不通</span><span class="z-abstain">不确定 · 弃权</span><span class="z-pass">倾向布通</span></div>
+  <div class="band"></div>
+  <div class="line"></div>
+  <div class="tick" style="left:0"></div><div class="tick" style="left:32.66%"></div>
+  <div class="tick" style="left:67.34%"></div><div class="tick" style="left:100%"></div>
+  <div class="ticklab" style="left:0">0</div><div class="ticklab" style="left:32.66%">0.33</div>
+  <div class="ticklab" style="left:67.34%">0.67</div><div class="ticklab" style="left:100%">1</div>
+  <div class="dot" id="dot"></div>
+</div>
 <div id="ood"></div>
+<div class="stats" id="stats"></div>
 <figure>
-  <canvas id="heat" width="448" height="448"></canvas>
-  <div class="bar">
-    <div style="background:#eef3f8"></div><div style="background:#7fa8c9"></div>
-    <div style="background:#c9a227"></div><div style="background:#b04a3a"></div>
+  <div class="figtitle"><b>图 1 · 布线需求密度（RUDY）</b><span id="peaklab"></span></div>
+  <canvas id="heat"></canvas>
+  <div class="legend">
+    <span><i style="background:#d3e0ec"></i>低 &lt;50% 峰值</span>
+    <span><i style="background:#d3a94f"></i>中 50–75%</span>
+    <span><i style="background:#a94438"></i>高 &gt;75%</span>
+    <span class="right">· 焊盘　◎ 热点</span>
   </div>
-  <div class="barlab"><span>0</span><span>25% 峰值</span><span>50%</span><span>75%</span><span>RUDY 相对峰值</span></div>
   <figcaption id="meta"></figcaption>
 </figure>
-<p class="sub foot">44 结构特征 GBM，千板版 train462 拟合，test231 AUC 0.839（A 档 0.805）。
-共形 q=0.6734，名义 90%，test 覆盖 0.870（20 次重复中位 0.903），弃权约三成。OOD 参考分布仍为 247 板。
-预测集 {0,1} 表示弃权，不硬报；OOD 板强制弃权。
-器件级着色未校准，只标热点。规则特征为辅助量，不进模型。</p>
+<p class="foot">千板 train462 拟合 · test231 AUC 0.839（A 档 0.805）· 共形名义 90%，覆盖 0.870（中位 0.903），弃权约三成。
+器件级着色未校准，只标热点。OOD 参考仍为 247 板，强制弃权。</p>
 <script>
 (async () => {
   try {
     const raw = await eda.sys_Storage.getExtensionUserConfig('proute_last_result');
     const r = JSON.parse(raw);
-    document.getElementById('p').innerHTML = 'p = ' + r.p.toFixed(3) + ' <small>快速档布通概率</small>';
-    document.getElementById('advice').textContent = '预测集 ' + r.set + ' · ' + r.advice;
-    if (r.ood && r.ood.ood) {
+    const ood = r.ood && r.ood.ood;
+    /* 四态文案: 判定句先行, p 落在区间轴哪一区一眼看懂 (q=0.6734, 弃权带 0.33-0.67) */
+    const STATES = {
+      pass:    { chip: '倾向布通',    head: '快速档大概率布通',   sub: '直接快速档跑，失败再升级高努力。' },
+      revise:  { chip: '倾向布不通',  head: '快速档大概率失败',   sub: '直接高努力，或先改布局再跑。' },
+      abstain: { chip: '不确定 · 弃权', head: '拿不准，先跑快速档', sub: '快速档先跑，失败优先升级高努力。' },
+      ood:     { chip: 'OOD · 弃权',  head: '超出模型见过的范围', sub: '分布外弃权，p 仅供参考，不做 triage 判定。' },
+    };
+    const state = ood ? 'ood' : r.set === '{1}' ? 'pass' : r.set === '{0}' ? 'revise' : 'abstain';
+    const st = STATES[state];
+    document.getElementById('headline').textContent = st.head;
+    document.getElementById('advice').textContent = st.sub + '预测集 ' + r.set;
+    const chip = document.getElementById('chip');
+    chip.textContent = st.chip;
+    chip.className = 'chip ' + state;
+    const axis = document.getElementById('axis');
+    axis.className = 'axis ' + state;
+    const pct = Math.min(100, Math.max(0, r.p * 100));
+    document.getElementById('dot').style.left = pct + '%';
+    document.getElementById('stem').style.left = pct + '%';
+    const plab = document.getElementById('plab');
+    plab.textContent = 'p = ' + r.p.toFixed(3) + (ood ? '（仅供参考）' : '');
+    plab.style.left = Math.min(92, Math.max(8, pct)) + '%'; // 标签不出轴, 点和杆按真值
+    if (ood) {
       const el = document.getElementById('ood');
       el.style.display = 'block';
       el.textContent = '分布外（OOD）弃权：score ' + r.ood.score + '，越界特征 ' + r.ood.exceed + ' 个' +
         (r.ood.geometry_reason ? '，' + r.ood.geometry_reason : '') + '。p 仅供参考。';
     }
     const rf = r.rule_features || {};
-    document.getElementById('meta').textContent =
-      '器件 ' + r.components + ' / 焊盘 ' + r.pins + ' / 铜层 ' + r.layers +
-      ' · 热点约 (' + (r.hotspot.x / 1000).toFixed(1) + ' mm, ' + (r.hotspot.y / 1000).toFixed(1) + ' mm)' +
-      (rf.rule_known ? ' · 规则 pitch ' + rf.rule_pitch_mm + ' mm' : ' · 未读到设计规则') +
-      '。拥塞图为 RUDY 需求 64×64。';
-    // 色阶按本板峰值相对分档: RUDY 典型值远低于 cap(2层 cap=4.44),
-    // 按 cap 分档会整图同色(2026-12-27 实机热图空白)。0 值留白与低需求分开。
+    document.getElementById('stats').innerHTML =
+      [['器件', r.components], ['焊盘', r.pins], ['铜层', r.layers],
+       ['热点 mm', (r.hotspot.x / 1000).toFixed(1) + ', ' + (r.hotspot.y / 1000).toFixed(1)]]
+      .map(([k, v]) => '<div><b>' + v + '</b><span>' + k + '</span></div>').join('');
+
+    /* ---- 热图: 三档 muted 色 + 双线性平滑等值线 ----
+       色阶按本板峰值相对分档: RUDY 典型值远低于 cap(2层 cap=4.44),
+       按 cap 分档整图同色(2026-12-27 实机空白)。64x64 原值不改,
+       只在显示层平滑分档边界, 去掉硬方块; 0 值留白。 */
     const peak = Math.max(...r.rudy64, 1e-9);
-    const band = v => v <= 0 ? '#ffffff' : v < 0.25 * peak ? '#dbe7f2' : v < 0.5 * peak ? '#7fa8c9' : v < 0.75 * peak ? '#c9a227' : '#b04a3a';
-    const cv = document.getElementById('heat'), ctx = cv.getContext('2d');
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 448, 448);
-    // 保板框长宽比居中绘制, 不再把任意板拉成正方形
+    document.getElementById('peaklab').textContent =
+      '峰值 ' + peak.toFixed(2) + ' · 峰值/cap ' + (peak / Math.max(r.cap, 1e-9)).toFixed(2);
+    document.getElementById('meta').textContent =
+      '64×64 RUDY 需求，显示经双线性平滑分档，数值未改。' +
+      (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '未读到设计规则。');
+
     const bd = (r.boundary && r.boundary.length >= 2) ? r.boundary : null;
     let bx0 = 0, bx1 = 1, by0 = 0, by1 = 1;
     if (bd) { const xs = bd.map(q => q[0]), ys = bd.map(q => q[1]);
       bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
-    else if (r.pins_xy && r.pins_xy.length) { // 无板框: 用焊盘包围盒, 否则标记全落图外
-      const xs = r.pins_xy.map(q => q[0]), ys = r.pins_xy.map(q => q[1]);
-      bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
     const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
-    const sc = Math.min(448 / bw, 448 / bh), dw = bw * sc, dh = bh * sc;
-    const ox = (448 - dw) / 2, oy = (448 - dh) / 2, cw = dw / 64, ch = dh / 64;
-    for (let row = 0; row < 64; row++) for (let col = 0; col < 64; col++) {
-      ctx.fillStyle = band(r.rudy64[row * 64 + col]);
-      ctx.fillRect(ox + col * cw, oy + (63 - row) * ch, cw + 0.5, ch + 0.5);
+
+    const W = 496, H = Math.max(170, Math.min(280, W * bh / bw)); // CSS 像素, 高度随板框收, 判定+轴占位后一屏看完
+    const DPR = 2, cv = document.getElementById('heat'), ctx = cv.getContext('2d');
+    cv.width = W * DPR; cv.height = H * DPR; cv.style.height = H + 'px';
+    ctx.scale(DPR, DPR);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+
+    // 双线性采样场: col/row 坐标, row0 在板底(与旧版 (63-row) 一致)
+    const val = (fx, fy) => {
+      const x = Math.min(63, Math.max(0, fx)), y = Math.min(63, Math.max(0, fy));
+      const x0 = Math.floor(x), y0 = Math.floor(y);
+      const x1 = Math.min(63, x0 + 1), y1 = Math.min(63, y0 + 1);
+      const tx = x - x0, ty = y - y0, g = r.rudy64;
+      return g[y0 * 64 + x0] * (1 - tx) * (1 - ty) + g[y0 * 64 + x1] * tx * (1 - ty) +
+             g[y1 * 64 + x0] * (1 - tx) * ty + g[y1 * 64 + x1] * tx * ty;
+    };
+    const NX = 256, NY = Math.max(64, Math.round(NX * H / W));
+    const field = new Float32Array(NX * NY);
+    const img = ctx.createImageData(NX, NY);
+    const TIERS = [[211, 224, 236], [211, 169, 79], [169, 68, 56]]; // 蓝灰 / 赭 / 砖红
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const v = val(i / (NX - 1) * 63, (1 - j / (NY - 1)) * 63);
+      field[j * NX + i] = v;
+      const o = (j * NX + i) * 4;
+      if (v <= 0) { img.data[o + 3] = 0; continue; }
+      const c = TIERS[v < 0.50 * peak ? 0 : v < 0.75 * peak ? 1 : 2];
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
     }
-    // 焊盘点/热点十字: 白描边打底再上色, 1.5px 半透明点在实机截图里看不见
-    const pinsDrawn = Array.isArray(r.pins_xy) ? r.pins_xy.filter(([x, y]) =>
-      x >= bx0 && x <= bx1 && y >= by0 && y <= by1) : [];
-    for (const [x, y] of pinsDrawn) {
-      const px = ox + (x - bx0) * sc, py = oy + (by1 - y) * sc;
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 2.2, py - 2.2, 4.4, 4.4);
-      ctx.fillStyle = '#1a1a1a'; ctx.fillRect(px - 1.4, py - 1.4, 2.8, 2.8);
-    }
-    const hotIn = r.hotspot && r.hotspot.x >= bx0 && r.hotspot.x <= bx1 &&
-      r.hotspot.y >= by0 && r.hotspot.y <= by1;
-    if (hotIn) {
-      const hx = ox + (r.hotspot.x - bx0) * sc, hy = oy + (by1 - r.hotspot.y) * sc;
-      for (const [style, w] of [['#ffffff', 4.6], ['#b04a3a', 2.4]]) {
-        ctx.strokeStyle = style; ctx.lineWidth = w;
-        ctx.beginPath(); ctx.moveTo(hx - 11, hy); ctx.lineTo(hx + 11, hy);
-        ctx.moveTo(hx, hy - 11); ctx.lineTo(hx, hy + 11); ctx.stroke();
+    const off = document.createElement('canvas'); off.width = NX; off.height = NY;
+    off.getContext('2d').putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, W, H);
+
+    // 等值线(marching squares): 50% / 75% 两条细线, 顶刊图的骨架
+    const contour = (thr, style) => {
+      ctx.strokeStyle = style; ctx.lineWidth = 0.7; ctx.beginPath();
+      const sx = W / (NX - 1), sy = H / (NY - 1);
+      for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+        const a = field[j * NX + i], b = field[j * NX + i + 1],
+              c = field[(j + 1) * NX + i + 1], d = field[(j + 1) * NX + i];
+        const pts = [];
+        const edge = (v1, v2, x1, y1, x2, y2) => {
+          if ((v1 < thr) !== (v2 < thr)) { const t = (thr - v1) / (v2 - v1);
+            pts.push([(x1 + (x2 - x1) * t) * sx, (y1 + (y2 - y1) * t) * sy]); }
+        };
+        edge(a, b, i, j, i + 1, j); edge(b, c, i + 1, j, i + 1, j + 1);
+        edge(d, c, i, j + 1, i + 1, j + 1); edge(a, d, i, j, i, j + 1);
+        if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
+          if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); } }
+      }
+      ctx.stroke();
+    };
+    contour(0.50 * peak, 'rgba(70,90,110,.45)');
+    contour(0.75 * peak, 'rgba(120,45,35,.55)');
+
+    const X = x => (x - bx0) / bw * W, Y = y => (by1 - y) / bh * H;
+    const pinsDrawn = (r.pins_xy || []).filter(([x, y]) => x >= bx0 && x <= bx1 && y >= by0 && y <= by1);
+    if (pinsDrawn.length) { // 焊盘点: 深灰小点, 白晕保证在赭/砖红上也看得见
+      for (const [x, y] of pinsDrawn) {
+        ctx.fillStyle = 'rgba(255,255,255,.65)';
+        ctx.beginPath(); ctx.arc(X(x), Y(y), 1.9, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(28,28,28,.55)';
+        ctx.beginPath(); ctx.arc(X(x), Y(y), 1.15, 0, 7); ctx.fill();
       }
     }
-    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.8;
-    ctx.strokeRect(ox + 0.4, oy + 0.4, dw - 0.8, dh - 0.8);
+    if (bd && bd.length >= 3) { // 板框细线
+      ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.beginPath();
+      bd.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1])));
+      ctx.closePath(); ctx.stroke();
+    } else { ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.strokeRect(0.45, 0.45, W - 0.9, H - 0.9); }
+
+    const hotspotIn = r.hotspot && r.hotspot.x >= bx0 && r.hotspot.x <= bx1 && r.hotspot.y >= by0 && r.hotspot.y <= by1;
+    if (hotspotIn) { // 热点: 砖红圈 + 十字 + 白晕, 一眼定位
+      const hx = X(r.hotspot.x), hy = Y(r.hotspot.y);
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.stroke();
+      ctx.strokeStyle = '#a94438'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(hx - 11, hy); ctx.lineTo(hx - 4, hy); ctx.moveTo(hx + 4, hy); ctx.lineTo(hx + 11, hy);
+      ctx.moveTo(hx, hy - 11); ctx.lineTo(hx, hy - 4); ctx.moveTo(hx, hy + 4); ctx.lineTo(hx, hy + 11);
+      ctx.stroke();
+    }
+    // 比例尺: 取接近板宽 1/5 的整 mm
+    const nice = [1, 2, 5, 10, 20, 50, 100];
+    const targetMm = bw / 1000 / 5;
+    const barMm = nice.reduce((s, v) => Math.abs(v - targetMm) < Math.abs(s - targetMm) ? v : s, 10);
+    const barPx = barMm * 1000 / bw * W, bx = 10, by = H - 12;
+    ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(bx + barPx, by);
+    ctx.moveTo(bx, by - 3); ctx.lineTo(bx, by + 3);
+    ctx.moveTo(bx + barPx, by - 3); ctx.lineTo(bx + barPx, by + 3); ctx.stroke();
+    ctx.fillStyle = '#444'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(barMm + ' mm', bx + barPx / 2, by - 5);
     document.getElementById('meta').textContent +=
-      ' 色阶按本板 RUDY 峰值 ' + peak.toFixed(2) + ' 相对分档 (峰值/cap=' +
-      (peak / Math.max(r.cap, 1e-9)).toFixed(2) + ')' +
-      (pinsDrawn.length ? ', 黑点为焊盘(' + pinsDrawn.length + ')' : ', 无焊盘点叠加') +
-      (hotIn ? ', 红十字为热点。' : ', 热点不在板框内未标。');
+      ' 黑点为焊盘（' + pinsDrawn.length + ' 个），' +
+      (hotspotIn ? '砖红圈为热点。' : '热点不在板框内未标。');
   } catch (e) {
-    document.getElementById('p').textContent = '无结果';
+    document.getElementById('headline').textContent = '无结果';
     document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';
+    document.getElementById('chip').textContent = '—';
+    document.getElementById('axis').style.opacity = '.35';
+    document.getElementById('dot').style.display = 'none';
+    document.getElementById('stem').style.display = 'none';
   }
 })();
 </script>

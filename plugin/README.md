@@ -56,6 +56,11 @@ node test/test_plugin.js
   源自 easyeda-eprj3-skill MIT), 官方 validate-source 校验 0 error;
   解析 24 器件/192 焊盘, 单焊盘单网 p=0.378 {0,1}; 真实 EDA 打开待复验。
 
+弹窗 UI 为 A 区间轴版 (2026-12-27 HK 选定): 判定句先行, 0-1 概率轴上
+赭色带为弃权区 (0.33-0.67, q=0.6734), p 点随四态变色 (倾向布通蓝/
+倾向布不通砖红/不确定弃权赭/OOD 灰空心), 热图三档等值线保留。
+本地渲染与 node 测试已过, 新 UI 待真实 EDA 导入截图复验。
+
 未验证: ExternalApi annotate/recheck 在真实 EDA 内被其他扩展调用;
 真实板 p 与 CLI .eprj3 路径同板对照; 设计规则读取 (实机未读到, 已明标)。
 logo 已换 A 版区间走线正式图 (512x512)。
