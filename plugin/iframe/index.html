@@ -68,6 +68,9 @@
     let bx0 = 0, bx1 = 1, by0 = 0, by1 = 1;
     if (bd) { const xs = bd.map(q => q[0]), ys = bd.map(q => q[1]);
       bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
+    else if (r.pins_xy && r.pins_xy.length) { // 无板框: 用焊盘包围盒, 否则标记全落图外
+      const xs = r.pins_xy.map(q => q[0]), ys = r.pins_xy.map(q => q[1]);
+      bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
     const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
     const sc = Math.min(448 / bw, 448 / bh), dw = bw * sc, dh = bh * sc;
     const ox = (448 - dw) / 2, oy = (448 - dh) / 2, cw = dw / 64, ch = dh / 64;
@@ -75,21 +78,31 @@
       ctx.fillStyle = band(r.rudy64[row * 64 + col]);
       ctx.fillRect(ox + col * cw, oy + (63 - row) * ch, cw + 0.5, ch + 0.5);
     }
-    if (r.pins_xy) { // 焊盘点叠加, 核对热图与板子对位
-      ctx.fillStyle = 'rgba(26,26,26,0.55)';
-      for (const [x, y] of r.pins_xy) ctx.fillRect(ox + (x - bx0) * sc - 0.75, oy + (by1 - y) * sc - 0.75, 1.5, 1.5);
+    // 焊盘点/热点十字: 白描边打底再上色, 1.5px 半透明点在实机截图里看不见
+    const pinsDrawn = Array.isArray(r.pins_xy) ? r.pins_xy.filter(([x, y]) =>
+      x >= bx0 && x <= bx1 && y >= by0 && y <= by1) : [];
+    for (const [x, y] of pinsDrawn) {
+      const px = ox + (x - bx0) * sc, py = oy + (by1 - y) * sc;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 2.2, py - 2.2, 4.4, 4.4);
+      ctx.fillStyle = '#1a1a1a'; ctx.fillRect(px - 1.4, py - 1.4, 2.8, 2.8);
     }
-    if (r.hotspot) { // 热点十字
+    const hotIn = r.hotspot && r.hotspot.x >= bx0 && r.hotspot.x <= bx1 &&
+      r.hotspot.y >= by0 && r.hotspot.y <= by1;
+    if (hotIn) {
       const hx = ox + (r.hotspot.x - bx0) * sc, hy = oy + (by1 - r.hotspot.y) * sc;
-      ctx.strokeStyle = '#b04a3a'; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(hx - 7, hy); ctx.lineTo(hx + 7, hy);
-      ctx.moveTo(hx, hy - 7); ctx.lineTo(hx, hy + 7); ctx.stroke();
+      for (const [style, w] of [['#ffffff', 4.6], ['#b04a3a', 2.4]]) {
+        ctx.strokeStyle = style; ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(hx - 11, hy); ctx.lineTo(hx + 11, hy);
+        ctx.moveTo(hx, hy - 11); ctx.lineTo(hx, hy + 11); ctx.stroke();
+      }
     }
     ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.8;
     ctx.strokeRect(ox + 0.4, oy + 0.4, dw - 0.8, dh - 0.8);
     document.getElementById('meta').textContent +=
       ' 色阶按本板 RUDY 峰值 ' + peak.toFixed(2) + ' 相对分档 (峰值/cap=' +
-      (peak / Math.max(r.cap, 1e-9)).toFixed(2) + '), 黑点为焊盘, 红十字为热点。';
+      (peak / Math.max(r.cap, 1e-9)).toFixed(2) + ')' +
+      (pinsDrawn.length ? ', 黑点为焊盘(' + pinsDrawn.length + ')' : ', 无焊盘点叠加') +
+      (hotIn ? ', 红十字为热点。' : ', 热点不在板框内未标。');
   } catch (e) {
     document.getElementById('p').textContent = '无结果';
     document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';

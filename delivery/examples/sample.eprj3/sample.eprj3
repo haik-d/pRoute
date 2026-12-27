@@ -1,10 +1,10 @@
 {
  "name": "sample",
- "owner_uuid": "",
- "creator_uuid": "",
+ "owner_uuid": "cca99aaa07c1a4599a87138e818b2415",
+ "creator_uuid": "cca99aaa07c1a4599a87138e818b2415",
  "created_at": "2026-12-27 00:00:00",
  "updated_at": "2026-12-27 00:00:00",
- "modifier_uuid": "",
+ "modifier_uuid": "cca99aaa07c1a4599a87138e818b2415",
  "content": "",
  "archive": false,
  "cbb_project": 0,
@@ -34,14 +34,14 @@
     "board": "5185110a34700ad0",
     "parent_uuid": "",
     "source": "",
-    "version": "1",
-    "updateTime": 1
+    "version": "1766793600000",
+    "updateTime": 1766793600000
    }
   },
   "panels": {},
   "blockSymbols": {},
   "owner": {
-   "uuid": ""
+   "uuid": "cca99aaa07c1a4599a87138e818b2415"
   },
   "simSchematics": {},
   "simulations": {}

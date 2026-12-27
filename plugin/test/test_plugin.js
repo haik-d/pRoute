@@ -119,3 +119,14 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert.strictEqual(ann.verdict, 'abstain'); assert.strictEqual(ann.abstain, true);
   console.log('abstain-band ok verdict=', ann.verdict);
 })().catch(e => { console.error(e); process.exit(1); });
+
+// 9) 热图标记回归: 焊盘点/热点十字须放大加白描边, 图注按实际绘制写
+(async () => {
+  const fs = require('fs'), path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
+  assert(html.includes("fillRect(px - 1.4, py - 1.4, 2.8, 2.8)"), 'pin marker size');
+  assert(html.includes("'#ffffff', 4.6"), 'hotspot halo');
+  assert(html.includes('pinsDrawn.length'), 'caption counts drawn pins');
+  assert(html.includes('热点不在板框内未标'), 'caption honest when hotspot outside');
+  console.log('heatmap markers ok');
+})().catch(e => { console.error(e); process.exit(1); });

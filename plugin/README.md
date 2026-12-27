@@ -46,12 +46,15 @@ node test/test_plugin.js
 热点约 (14.2mm, 21.7mm), 页脚千板口径无误; 未读到设计规则时明标。
 本机 node: 特征等价、样本板 p 对齐、mock eda 全链路、空板报错、打包结构。
 
-实机发现并已修 (修复版待实机复验):
+实机发现并已修:
 - 拥塞热图空白: RUDY 典型值远低于 cap, 按 cap 分档整图同色。已改按本板
-  峰值相对分档 (0 值留白), 保板框长宽比, 叠焊盘点与热点十字, 图注报峰值/cap。
-- 合成样本工程打开灰屏: 清单只有 title 且 PCB 文件名不对。已按官方
-  eprj3 格式重写 (profile.boards/pcbs 清单 + pcb/PCB1.epcb2 + 真实字段),
-  解析 p=0.183 与 DSN 对齐; 真实 EDA 打开待复验。
+  峰值相对分档 (0 值留白), 保板框长宽比; 2026-12-27 V4.1.140 实机复验
+  真实板 p=0.660 四档色可见。焊盘点/热点十字原 1.5px 半透明截图看不见,
+  已放大加白描边, 图注按实际绘制 (点数/热点在框内) 写, 待截图确认。
+- 合成样本工程打开黑屏: 手写极简记录缺 CANVAS/META/NET 与完整字段。
+  已以官方空白 PCB 模板为底重建 (delivery/examples/pcb_blank_template.epcb2,
+  源自 easyeda-eprj3-skill MIT), 官方 validate-source 校验 0 error;
+  解析 24 器件/192 焊盘, 单焊盘单网 p=0.378 {0,1}; 真实 EDA 打开待复验。
 
 未验证: ExternalApi annotate/recheck 在真实 EDA 内被其他扩展调用;
 真实板 p 与 CLI .eprj3 路径同板对照; 设计规则读取 (实机未读到, 已明标)。
