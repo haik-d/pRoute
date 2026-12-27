@@ -15,21 +15,62 @@ for n in range(40):
 nets["GND"]=[(c[0],"1") for c in comps[:12]]; nets["VCC"]=[(c[0],"8") for c in comps[12:]]
 
 def write_eprj3(root):
-    os.makedirs(os.path.join(root,"pcb"),exist_ok=True)
-    open(os.path.join(root,"sample.eprj3"),"w").write(json.dumps({"title":"sample"})+"\n")
-    lines=[]
-    def rec(t,i,p): lines.append(json.dumps({"type":t,"id":i,"ticket":1})+"||"+json.dumps(p)+"|")
-    rec("DOCHEAD","fp1",{"docType":"FOOTPRINT","title":"SOIC8"})
-    for j,(px,py) in enumerate(pads):
-        rec("PAD",f"pad{j+1}",{"num":str(j+1),"centerX":px/25.4,"centerY":py/25.4,"layerId":1})
-    rec("DOCHEAD","pcb1",{"docType":"PCB","title":"sample"})
-    rec("POLY","outline",{"layerId":11,"points":[[0,0],[W/25.4,0],[W/25.4,H/25.4],[0,H/25.4]]})
-    for ref,x,y,ang in comps:
-        rec("COMPONENT",ref,{"positionX":x/25.4,"positionY":y/25.4,"angle":ang,"layerId":1,"attrs":{}})
-    for net,members in nets.items():
-        for ref,pin in members:
-            rec("PAD_NET",ref,{"padNum":pin,"padNet":net,"padId":f"pad{pin}"})
-    open(os.path.join(root,"pcb","sample.epcb2"),"w").write("\n".join(lines)+"\n")
+    # 按官方 eprj3 文件夹工程格式 (easyeda/easyeda-eprj3-format 示例):
+    # 清单 sample.eprj3 含 profile.boards/pcbs, PCB 文件 pcb/PCB1.epcb2,
+    # 记录 shell||payload| , DOCHEAD 分段 (FOOTPRINT 在前, PCB 在后),
+    # COMPONENT x/y/angle, ATTR Footprint 关联封装段 uuid,
+    # PAD_NET shell id 为 JSON 数组字符串, 板框 POLY layerId=11 path 命令式。
+    # 旧版清单只有 {"title":"sample"} 且 PCB 文件名 sample.epcb2,
+    # 2026-12-27 真实 EDA 打开灰屏, 故重写。
+    import hashlib
+    def u(name): return hashlib.md5(("proute-sample-" + name).encode()).hexdigest()[:16]
+    board_u, pcb_u, fp_u = u("board"), u("pcb"), u("soic8")
+    os.makedirs(os.path.join(root, "pcb"), exist_ok=True)
+    manifest = {
+        "name": "sample", "owner_uuid": "", "creator_uuid": "",
+        "created_at": "2026-12-27 00:00:00", "updated_at": "2026-12-27 00:00:00",
+        "modifier_uuid": "", "content": "", "archive": False, "cbb_project": 0,
+        "thumb": "", "ticket": 1, "g_ticket": 1, "boards": [],
+        "block_symbol_attrs_groups": {}, "default_sheet": "", "branch_uuid": "",
+        "pcb_count": 1, "format": "folder",
+        "profile": {
+            "boards": {board_u: {"uuid": board_u, "title": "Board1", "zIndex": 1}},
+            "schematics": {}, "sheets": {},
+            "pcbs": {pcb_u: {"uuid": pcb_u, "title": "PCB1", "board": board_u,
+                             "parent_uuid": "", "source": "",
+                             "version": "1", "updateTime": 1}},
+            "panels": {}, "blockSymbols": {}, "owner": {"uuid": ""},
+            "simSchematics": {}, "simulations": {},
+        },
+        "config": {"defaultSheet": "", "settings": {}},
+    }
+    open(os.path.join(root, "sample.eprj3"), "w").write(
+        json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    lines = []
+    def rec(t, i, payload):
+        lines.append(json.dumps({"type": t, "id": i, "ticket": 1}) + "||"
+                     + json.dumps(payload) + "|")
+    rec("DOCHEAD", fp_u, {"docType": "FOOTPRINT", "uuid": fp_u, "title": "SOIC8"})
+    for j, (px, py) in enumerate(pads):
+        rec("PAD", f"e{j+1}", {"num": str(j + 1), "centerX": px / 25.4,
+                               "centerY": py / 25.4, "layerId": 1})
+    rec("DOCHEAD", pcb_u, {"docType": "PCB", "uuid": pcb_u, "title": "PCB1"})
+    for lid, lt in [(1, "TOP"), (2, "BOTTOM"), (11, "BOARD_OUTLINE")]:
+        rec("LAYER", f"layer{lid}", {"layerId": lid, "layerType": lt})
+    rec("POLY", "outline", {"layerId": 11,
+        "path": ["R", 0, H / 25.4, W / 25.4, H / 25.4, 0, 0]})
+    for ref, x, y, ang in comps:
+        rec("COMPONENT", ref, {"x": x / 25.4, "y": y / 25.4, "angle": ang, "layerId": 1})
+        rec("ATTR", f"attr-{ref}-fp", {"parentId": ref, "key": "Footprint", "value": fp_u})
+        rec("ATTR", f"attr-{ref}-des", {"parentId": ref, "key": "Designator", "value": ref})
+    for net, members in nets.items():
+        for ref, pin in members:
+            rec("PAD_NET", json.dumps(["PAD_NET", ref, pin, f"e{pin}"]),
+                {"padNet": net})
+    open(os.path.join(root, "pcb", "PCB1.epcb2"), "w").write("\n".join(lines) + "\n")
+    stale = os.path.join(root, "pcb", "sample.epcb2")
+    if os.path.exists(stale):
+        os.remove(stale)  # 旧灰屏样本, 与 PCB1 并存会让解析选错文件
 
 def write_dsn(path):
     L=["(pcb sample"," (parser)",

@@ -1,0 +1,230 @@
+{"type": "DOCHEAD", "id": "847f6ed9d4120bd8", "ticket": 1}||{"docType": "FOOTPRINT", "uuid": "847f6ed9d4120bd8", "title": "SOIC8"}|
+{"type": "PAD", "id": "e1", "ticket": 1}||{"num": "1", "centerX": -74.80314960629921, "centerY": -50.0, "layerId": 1}|
+{"type": "PAD", "id": "e2", "ticket": 1}||{"num": "2", "centerX": -74.80314960629921, "centerY": -25.0, "layerId": 1}|
+{"type": "PAD", "id": "e3", "ticket": 1}||{"num": "3", "centerX": -74.80314960629921, "centerY": 0.0, "layerId": 1}|
+{"type": "PAD", "id": "e4", "ticket": 1}||{"num": "4", "centerX": -74.80314960629921, "centerY": 25.0, "layerId": 1}|
+{"type": "PAD", "id": "e5", "ticket": 1}||{"num": "5", "centerX": 74.80314960629921, "centerY": -50.0, "layerId": 1}|
+{"type": "PAD", "id": "e6", "ticket": 1}||{"num": "6", "centerX": 74.80314960629921, "centerY": -25.0, "layerId": 1}|
+{"type": "PAD", "id": "e7", "ticket": 1}||{"num": "7", "centerX": 74.80314960629921, "centerY": 0.0, "layerId": 1}|
+{"type": "PAD", "id": "e8", "ticket": 1}||{"num": "8", "centerX": 74.80314960629921, "centerY": 25.0, "layerId": 1}|
+{"type": "DOCHEAD", "id": "17f6678445626c7a", "ticket": 1}||{"docType": "PCB", "uuid": "17f6678445626c7a", "title": "PCB1"}|
+{"type": "LAYER", "id": "layer1", "ticket": 1}||{"layerId": 1, "layerType": "TOP"}|
+{"type": "LAYER", "id": "layer2", "ticket": 1}||{"layerId": 2, "layerType": "BOTTOM"}|
+{"type": "LAYER", "id": "layer11", "ticket": 1}||{"layerId": 11, "layerType": "BOARD_OUTLINE"}|
+{"type": "POLY", "id": "outline", "ticket": 1}||{"layerId": 11, "path": ["R", 0, 1574.8031496062993, 2362.2047244094488, 1574.8031496062993, 0, 0]}|
+{"type": "COMPONENT", "id": "U1", "ticket": 1}||{"x": 282.44638718174366, "y": 287.25109700796355, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U1-fp", "ticket": 1}||{"parentId": "U1", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U1-des", "ticket": 1}||{"parentId": "U1", "key": "Designator", "value": "U1"}|
+{"type": "COMPONENT", "id": "U2", "ticket": 1}||{"x": 581.7410978423544, "y": 197.310298364722, "angle": 90, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U2-fp", "ticket": 1}||{"parentId": "U2", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U2-des", "ticket": 1}||{"parentId": "U2", "key": "Designator", "value": "U2"}|
+{"type": "COMPONENT", "id": "U3", "ticket": 1}||{"x": 1000.6174563182402, "y": 218.41069397634934, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U3-fp", "ticket": 1}||{"parentId": "U3", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U3-des", "ticket": 1}||{"parentId": "U3", "key": "Designator", "value": "U3"}|
+{"type": "COMPONENT", "id": "U4", "ticket": 1}||{"x": 1373.479460168744, "y": 226.9302045596153, "angle": 270, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U4-fp", "ticket": 1}||{"parentId": "U4", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U4-des", "ticket": 1}||{"parentId": "U4", "key": "Designator", "value": "U4"}|
+{"type": "COMPONENT", "id": "U5", "ticket": 1}||{"x": 1783.2753247844819, "y": 205.78386944600865, "angle": 90, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U5-fp", "ticket": 1}||{"parentId": "U5", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U5-des", "ticket": 1}||{"parentId": "U5", "key": "Designator", "value": "U5"}|
+{"type": "COMPONENT", "id": "U6", "ticket": 1}||{"x": 2119.0899961361692, "y": 209.58449520982555, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U6-fp", "ticket": 1}||{"parentId": "U6", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U6-des", "ticket": 1}||{"parentId": "U6", "key": "Designator", "value": "U6"}|
+{"type": "COMPONENT", "id": "U7", "ticket": 1}||{"x": 228.8891998625951, "y": 585.2066066378899, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U7-fp", "ticket": 1}||{"parentId": "U7", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U7-des", "ticket": 1}||{"parentId": "U7", "key": "Designator", "value": "U7"}|
+{"type": "COMPONENT", "id": "U8", "ticket": 1}||{"x": 621.0407639796643, "y": 624.4513880423451, "angle": 90, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U8-fp", "ticket": 1}||{"parentId": "U8", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U8-des", "ticket": 1}||{"parentId": "U8", "key": "Designator", "value": "U8"}|
+{"type": "COMPONENT", "id": "U9", "ticket": 1}||{"x": 1036.5851483742128, "y": 644.0034311329722, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U9-fp", "ticket": 1}||{"parentId": "U9", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U9-des", "ticket": 1}||{"parentId": "U9", "key": "Designator", "value": "U9"}|
+{"type": "COMPONENT", "id": "U10", "ticket": 1}||{"x": 1415.7498419891963, "y": 634.1045970333137, "angle": 270, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U10-fp", "ticket": 1}||{"parentId": "U10", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U10-des", "ticket": 1}||{"parentId": "U10", "key": "Designator", "value": "U10"}|
+{"type": "COMPONENT", "id": "U11", "ticket": 1}||{"x": 1737.477575097153, "y": 566.4126702695689, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U11-fp", "ticket": 1}||{"parentId": "U11", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U11-des", "ticket": 1}||{"parentId": "U11", "key": "Designator", "value": "U11"}|
+{"type": "COMPONENT", "id": "U12", "ticket": 1}||{"x": 2103.819161949747, "y": 646.1936238831796, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U12-fp", "ticket": 1}||{"parentId": "U12", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U12-des", "ticket": 1}||{"parentId": "U12", "key": "Designator", "value": "U12"}|
+{"type": "COMPONENT", "id": "U13", "ticket": 1}||{"x": 244.72882778492868, "y": 1001.8869969612931, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U13-fp", "ticket": 1}||{"parentId": "U13", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U13-des", "ticket": 1}||{"parentId": "U13", "key": "Designator", "value": "U13"}|
+{"type": "COMPONENT", "id": "U14", "ticket": 1}||{"x": 591.6491253514166, "y": 974.2218444127642, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U14-fp", "ticket": 1}||{"parentId": "U14", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U14-des", "ticket": 1}||{"parentId": "U14", "key": "Designator", "value": "U14"}|
+{"type": "COMPONENT", "id": "U15", "ticket": 1}||{"x": 940.5531405800755, "y": 980.9622974540085, "angle": 270, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U15-fp", "ticket": 1}||{"parentId": "U15", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U15-des", "ticket": 1}||{"parentId": "U15", "key": "Designator", "value": "U15"}|
+{"type": "COMPONENT", "id": "U16", "ticket": 1}||{"x": 1334.3692648397068, "y": 976.1182234625933, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U16-fp", "ticket": 1}||{"parentId": "U16", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U16-des", "ticket": 1}||{"parentId": "U16", "key": "Designator", "value": "U16"}|
+{"type": "COMPONENT", "id": "U17", "ticket": 1}||{"x": 1693.1709446120192, "y": 993.893412033982, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U17-fp", "ticket": 1}||{"parentId": "U17", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U17-des", "ticket": 1}||{"parentId": "U17", "key": "Designator", "value": "U17"}|
+{"type": "COMPONENT", "id": "U18", "ticket": 1}||{"x": 2106.6413586962135, "y": 992.2701906852407, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U18-fp", "ticket": 1}||{"parentId": "U18", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U18-des", "ticket": 1}||{"parentId": "U18", "key": "Designator", "value": "U18"}|
+{"type": "COMPONENT", "id": "U19", "ticket": 1}||{"x": 230.13657433424984, "y": 1304.775198745403, "angle": 180, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U19-fp", "ticket": 1}||{"parentId": "U19", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U19-des", "ticket": 1}||{"parentId": "U19", "key": "Designator", "value": "U19"}|
+{"type": "COMPONENT", "id": "U20", "ticket": 1}||{"x": 662.696328878127, "y": 1289.7790847423742, "angle": 90, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U20-fp", "ticket": 1}||{"parentId": "U20", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U20-des", "ticket": 1}||{"parentId": "U20", "key": "Designator", "value": "U20"}|
+{"type": "COMPONENT", "id": "U21", "ticket": 1}||{"x": 1023.1929678002823, "y": 1301.3670636091326, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U21-fp", "ticket": 1}||{"parentId": "U21", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U21-des", "ticket": 1}||{"parentId": "U21", "key": "Designator", "value": "U21"}|
+{"type": "COMPONENT", "id": "U22", "ticket": 1}||{"x": 1349.9601973724466, "y": 1314.1534442093696, "angle": 0, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U22-fp", "ticket": 1}||{"parentId": "U22", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U22-des", "ticket": 1}||{"parentId": "U22", "key": "Designator", "value": "U22"}|
+{"type": "COMPONENT", "id": "U23", "ticket": 1}||{"x": 1776.8537578569362, "y": 1259.814672575891, "angle": 270, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U23-fp", "ticket": 1}||{"parentId": "U23", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U23-des", "ticket": 1}||{"parentId": "U23", "key": "Designator", "value": "U23"}|
+{"type": "COMPONENT", "id": "U24", "ticket": 1}||{"x": 2146.5611475235823, "y": 1275.8378663567262, "angle": 270, "layerId": 1}|
+{"type": "ATTR", "id": "attr-U24-fp", "ticket": 1}||{"parentId": "U24", "key": "Footprint", "value": "847f6ed9d4120bd8"}|
+{"type": "ATTR", "id": "attr-U24-des", "ticket": 1}||{"parentId": "U24", "key": "Designator", "value": "U24"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U4\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET0"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET0"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U6\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET0"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET0"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U3\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET1"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET1"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET1"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET1"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET2"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET2"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET2"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET3"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET3"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET3"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET3"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET4"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U7\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET4"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET4"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U19\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET4"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET5"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U12\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET5"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U10\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET5"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET6"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U2\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET6"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET6"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U12\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET6"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET7"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U7\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET7"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET8"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U16\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET8"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET8"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET8"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET9"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET9"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U4\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET9"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U1\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET9"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET10"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET10"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET10"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET10"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U4\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET11"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET11"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET11"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET12"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET12"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET12"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET12"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U19\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET13"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U2\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET13"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U4\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET14"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U6\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET14"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET14"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET15"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U10\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET15"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U16\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET15"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET16"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET16"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET16"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET16"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U7\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET17"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U12\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET17"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET18"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U3\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET18"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET18"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET18"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET19"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U19\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET19"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET19"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET20"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET20"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U16\", \"4\", \"e4\"]", "ticket": 1}||{"padNet": "NET20"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET20"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U6\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET21"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U23\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET21"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U9\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET21"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET21"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET22"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U12\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET22"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET22"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET23"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U3\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET23"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET24"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET24"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET24"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET25"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET25"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET26"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET26"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U7\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET27"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET27"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET27"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET27"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET28"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET28"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U10\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET29"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET29"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET30"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET30"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET30"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET31"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET31"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET32"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U2\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET32"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U1\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET33"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U2\", \"5\", \"e5\"]", "ticket": 1}||{"padNet": "NET33"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET33"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET34"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET34"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U9\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET35"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U19\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET35"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET35"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET35"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "NET36"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U3\", \"7\", \"e7\"]", "ticket": 1}||{"padNet": "NET36"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U1\", \"6\", \"e6\"]", "ticket": 1}||{"padNet": "NET37"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "NET37"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET38"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U23\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET38"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"2\", \"e2\"]", "ticket": 1}||{"padNet": "NET39"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"3\", \"e3\"]", "ticket": 1}||{"padNet": "NET39"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U1\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U2\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U3\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U4\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U5\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U6\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U7\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U8\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U9\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U10\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U11\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U12\", \"1\", \"e1\"]", "ticket": 1}||{"padNet": "GND"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U13\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U14\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U15\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U16\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U17\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U18\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U19\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U20\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U21\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U22\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U23\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|
+{"type": "PAD_NET", "id": "[\"PAD_NET\", \"U24\", \"8\", \"e8\"]", "ticket": 1}||{"padNet": "VCC"}|

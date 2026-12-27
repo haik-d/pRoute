@@ -362,7 +362,7 @@ function qcAnnotate(board, r, opts) {
       action: `疏散 ${h.components.slice(0, 4).join(',')} 周边器件或给穿越网络留通道` });
   });
   const verdict = (r.ood && r.ood.ood) ? 'abstain'
-    : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : 'revise'));
+    : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : (pset === '{0}' ? 'revise' : 'abstain')));
   const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
   return {
     schema: 'proute-qc/1', contract: qcContract(mode), mode, abstain: verdict === 'abstain',
@@ -509,6 +509,7 @@ async function runPredict(eda, predictFn, model) {
       components: r.components, pins: r.pins, layers: r.layers,
       hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
       boundary: board.boundary,
+      pins_xy: board.pins.filter((_, i) => i % Math.ceil(board.pins.length / 2000 || 1) === 0).map(q => [q.x, q.y]),
     }));
     const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
     if (!opened) throw new Error('iframe 未打开');

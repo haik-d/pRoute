@@ -104,6 +104,7 @@ async function runPredict(eda, predictFn, model) {
       components: r.components, pins: r.pins, layers: r.layers,
       hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
       boundary: board.boundary,
+      pins_xy: board.pins.filter((_, i) => i % Math.ceil(board.pins.length / 2000 || 1) === 0).map(q => [q.x, q.y]),
     }));
     const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 520, 560, 'proute-result', { title: 'pRoute 布线前预测' });
     if (!opened) throw new Error('iframe 未打开');

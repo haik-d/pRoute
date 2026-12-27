@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-在嘉立创EDA专业版 PCB 页点菜单「pRoute -> 布线前预测」, 读当前板器件/焊盘/板框,
+在嘉立创EDA专业版 PCB 页点菜单「高级(A) -> pRoute -> 布线前预测」, 读当前板器件/焊盘/板框,
 纯本地跑 44 结构特征 GBM, 弹窗出快速档布通概率、共形预测集、triage 建议和
 RUDY 拥塞热图。不联网, 不改板。
 
@@ -13,9 +13,10 @@ node build.js        # 生成 build/dist/proute-predict_v0.2.0.eext
 node test/test_plugin.js
 ```
 
-导入: 嘉立创EDA专业版 V3 顶部菜单 高级 -> 扩展管理器 -> 导入, 选 .eext
-(V2: 设置 -> 扩展 -> 扩展管理器 -> 导入扩展)。导入后打开 PCB 页,
-顶部菜单出现 pRoute。
+导入: 嘉立创EDA专业版顶部菜单 高级 -> 扩展管理器 -> 导入, 选 .eext。
+导入后打开 PCB 页, 菜单在「高级(A)」下拉最下面的 pRoute 子菜单
+(布线前预测 / 关于 pRoute), 不是顶栏独立菜单 (2026-12-27 实机确认)。
+扩展 UUID 必须是 32 位十六进制无连字符, 带连字符报「扩展的 UUID 不符合规范」。
 
 ## 实现
 
@@ -38,14 +39,23 @@ node test/test_plugin.js
 
 ## 已验证 / 未验证
 
-已验证 (本机 node): 特征等价、样本板 p 对齐、mock eda 全链路
-(collect -> predict -> storage -> iframe 参数)、空板报错、.eext 打包结构。
+已验证 (2026-12-27 真实嘉立创 EDA 专业版 V4.1.128, HK 电脑):
+.eext 导入成功并出现在已安装列表; 「高级(A)」下拉 pRoute 子菜单两项可点,
+「关于 pRoute」弹窗正常; 真实板 (工程 pRoute-eda-loop, PCB1, 24 器件/
+58 焊盘/2 铜层) 点布线前预测出 iframe 结果 p=0.660、预测集 {0,1} 弃权、
+热点约 (14.2mm, 21.7mm), 页脚千板口径无误; 未读到设计规则时明标。
+本机 node: 特征等价、样本板 p 对齐、mock eda 全链路、空板报错、打包结构。
 
-未验证 (需在 HK 电脑真实 EDA 里做): .eext 导入是否被接受 (本包为手工 zip,
-非官方 SDK `npm run build` 产物; 导入失败走
-`npx github:easyeda/easyeda-api-sdk` 官方脚手架把 src/ 拷进去重打),
-菜单 registerFn 绑定、焊盘 getState_Net/PadNumber 字段名 (代码已做多名回退),
-真实板 p 与 CLI .eprj3 路径对照。logo 为 1x1 占位图, 发布前换正式图。
+实机发现并已修 (修复版待实机复验):
+- 拥塞热图空白: RUDY 典型值远低于 cap, 按 cap 分档整图同色。已改按本板
+  峰值相对分档 (0 值留白), 保板框长宽比, 叠焊盘点与热点十字, 图注报峰值/cap。
+- 合成样本工程打开灰屏: 清单只有 title 且 PCB 文件名不对。已按官方
+  eprj3 格式重写 (profile.boards/pcbs 清单 + pcb/PCB1.epcb2 + 真实字段),
+  解析 p=0.183 与 DSN 对齐; 真实 EDA 打开待复验。
+
+未验证: ExternalApi annotate/recheck 在真实 EDA 内被其他扩展调用;
+真实板 p 与 CLI .eprj3 路径同板对照; 设计规则读取 (实机未读到, 已明标)。
+logo 已换 A 版区间走线正式图 (512x512)。
 
 样本说明: `test/sample_board.json` 为合成样本板, 同一焊盘挂多网,
 故带 nets 成员表; 真实板焊盘单网, mock 测试 p=0.3779 与多网口径
@@ -56,7 +66,7 @@ node test/test_plugin.js
 加载即 `eda.sys_ExternalApi.register('proute','annotate'/'recheck',...)`,
 画板 AI/其他扩展/runApi 调 `external.proute.annotate(opts)` 拿
 findings+verdict, 改完 `external.proute.recheck(prev, opts)` 复检。
-mock 注册测试通; 真实 EDA 导入未验。
+mock 注册测试通; 插件本体已实机导入验证, ExternalApi 真实调用未验。
 
 输出契约: 每份标注带 `contract` 字段 (contract_version=1): p 定义
 (FreeRouting 快速档布通概率, 非嘉立创保证)、verdict 枚举

@@ -1,4 +1,4 @@
-// 打包: node build.js -> build/dist/proute-predict_v0.1.0.eext (zip)
+// 打包: node build.js -> build/dist/proute-predict_v<version>.eext (zip)
 // dist/index.js = model.js + predict.js + index.js 拼接 (扩展主线程单脚本, 无模块系统时亦可跑).
 // .eext 结构按官方 SDK 文档 (extension.json + dist/ + iframe/ + images/);
 // 未在真实 EDA 导入验证前, 导入失败请走官方 SDK: npx github:easyeda/easyeda-api-sdk
@@ -25,7 +25,12 @@ if (!fs.existsSync(path.join(root, 'images/logo.png'))) {
   fs.writeFileSync(path.join(root, 'images/logo.png'),
     Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64'));
 }
-const ver = JSON.parse(fs.readFileSync(path.join(root, 'extension.json'), 'utf8')).version;
+const ext = JSON.parse(fs.readFileSync(path.join(root, 'extension.json'), 'utf8'));
+// 嘉立创 EDA 要求 uuid 为 32 位十六进制字符串 (无连字符), 带连字符的标准 UUID 导入报"不符合规范"
+if (!/^[0-9a-f]{32}$/.test(ext.uuid || '')) {
+  throw new Error('extension.json uuid 须为 32 位小写十六进制 (无连字符), 当前: ' + ext.uuid);
+}
+const ver = ext.version;
 const out = path.join(root, `build/dist/proute-predict_v${ver}.eext`);
 try { fs.unlinkSync(out); } catch (e) {}
 execFileSync('zip', ['-r', out, 'extension.json', 'dist', 'iframe', 'images'], { cwd: root, stdio: 'inherit' });

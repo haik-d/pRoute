@@ -49,6 +49,11 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   // mock 焊盘单网 (样本多网成员丢失) p 偏高, 只验链路通与量级
   assert(r2.p_fast_success > 0 && r2.p_fast_success < 1);
   assert(stored && JSON.parse(stored).rudy64.length === 4096);
+  assert(JSON.parse(stored).pins_xy.length === 192); // 热图焊盘叠加层
+  // 热图回归(2026-12-27 实机空白): 相对峰值分档须分出多档, 按 cap 分档样本整图一档
+  const peak = Math.max(...r.rudy64);
+  const bands = new Set(r.rudy64.map(v => v <= 0 ? 0 : v < .25*peak ? 1 : v < .5*peak ? 2 : v < .75*peak ? 3 : 4));
+  assert(bands.size >= 3, 'heatmap bands ' + [...bands]);
   assert.strictEqual(iframeArgs[0], '/iframe/index.html');
   console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.1829 差见 README)');
 
@@ -104,4 +109,13 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert.strictEqual(qcRecheck(rule, board, r).rule_score_delta, 0);
   assert.throws(() => qcAnnotate(board, r, { mode: 'x' }), /mode/);
   console.log('qc contract/rule-mode ok rule_score=', rule.rule_score);
+})().catch(e => { console.error(e); process.exit(1); });
+// 8) 回归: 共形集 {0,1} 非 OOD 必须 abstain, 不能 revise (2026-12-26 实机前核出)
+(async () => {
+  const { qcAnnotate } = require('../src/qc.js');
+  const r = predict(board, model);
+  const fake = { ...r, p_fast_success: 0.378, conformal_set: '{0,1}', ood: { ood: false } };
+  const ann = qcAnnotate(board, fake);
+  assert.strictEqual(ann.verdict, 'abstain'); assert.strictEqual(ann.abstain, true);
+  console.log('abstain-band ok verdict=', ann.verdict);
 })().catch(e => { console.error(e); process.exit(1); });

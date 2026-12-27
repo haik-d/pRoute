@@ -31,11 +31,11 @@
     <div style="background:#eef3f8"></div><div style="background:#7fa8c9"></div>
     <div style="background:#c9a227"></div><div style="background:#b04a3a"></div>
   </div>
-  <div class="barlab"><span>0</span><span>0.5×cap</span><span>1×cap</span><span>1.5×cap</span><span>RUDY demand</span></div>
+  <div class="barlab"><span>0</span><span>25% 峰值</span><span>50%</span><span>75%</span><span>RUDY 相对峰值</span></div>
   <figcaption id="meta"></figcaption>
 </figure>
-<p class="sub foot">44 结构特征 GBM，247 块真实板训练，OOF AUC 0.812。
-共形 q=0.716，名义 90%，测试覆盖 0.911（n=123），Mondrian 0.894。
+<p class="sub foot">44 结构特征 GBM，千板版 train462 拟合，test231 AUC 0.839（A 档 0.805）。
+共形 q=0.6734，名义 90%，test 覆盖 0.870（20 次重复中位 0.903），弃权约三成。OOD 参考分布仍为 247 板。
 预测集 {0,1} 表示弃权，不硬报；OOD 板强制弃权。
 器件级着色未校准，只标热点。规则特征为辅助量，不进模型。</p>
 <script>
@@ -56,17 +56,40 @@
       '器件 ' + r.components + ' / 焊盘 ' + r.pins + ' / 铜层 ' + r.layers +
       ' · 热点约 (' + (r.hotspot.x / 1000).toFixed(1) + ' mm, ' + (r.hotspot.y / 1000).toFixed(1) + ' mm)' +
       (rf.rule_known ? ' · 规则 pitch ' + rf.rule_pitch_mm + ' mm' : ' · 未读到设计规则') +
-      '。拥塞图为 RUDY 需求 64×64，色阶按容量 cap 分档。';
-    const band = v => v < 0.5 ? '#eef3f8' : v < 1 ? '#7fa8c9' : v < 1.5 ? '#c9a227' : '#b04a3a';
-    const ctx = document.getElementById('heat').getContext('2d');
-    const cell = 448 / 64;
+      '。拥塞图为 RUDY 需求 64×64。';
+    // 色阶按本板峰值相对分档: RUDY 典型值远低于 cap(2层 cap=4.44),
+    // 按 cap 分档会整图同色(2026-12-27 实机热图空白)。0 值留白与低需求分开。
+    const peak = Math.max(...r.rudy64, 1e-9);
+    const band = v => v <= 0 ? '#ffffff' : v < 0.25 * peak ? '#dbe7f2' : v < 0.5 * peak ? '#7fa8c9' : v < 0.75 * peak ? '#c9a227' : '#b04a3a';
+    const cv = document.getElementById('heat'), ctx = cv.getContext('2d');
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 448, 448);
+    // 保板框长宽比居中绘制, 不再把任意板拉成正方形
+    const bd = (r.boundary && r.boundary.length >= 2) ? r.boundary : null;
+    let bx0 = 0, bx1 = 1, by0 = 0, by1 = 1;
+    if (bd) { const xs = bd.map(q => q[0]), ys = bd.map(q => q[1]);
+      bx0 = Math.min(...xs); bx1 = Math.max(...xs); by0 = Math.min(...ys); by1 = Math.max(...ys); }
+    const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
+    const sc = Math.min(448 / bw, 448 / bh), dw = bw * sc, dh = bh * sc;
+    const ox = (448 - dw) / 2, oy = (448 - dh) / 2, cw = dw / 64, ch = dh / 64;
     for (let row = 0; row < 64; row++) for (let col = 0; col < 64; col++) {
-      ctx.fillStyle = band(r.rudy64[row * 64 + col] / Math.max(r.cap, 1e-9));
-      ctx.fillRect(col * cell, (63 - row) * cell, cell + 0.5, cell + 0.5);
+      ctx.fillStyle = band(r.rudy64[row * 64 + col]);
+      ctx.fillRect(ox + col * cw, oy + (63 - row) * ch, cw + 0.5, ch + 0.5);
+    }
+    if (r.pins_xy) { // 焊盘点叠加, 核对热图与板子对位
+      ctx.fillStyle = 'rgba(26,26,26,0.55)';
+      for (const [x, y] of r.pins_xy) ctx.fillRect(ox + (x - bx0) * sc - 0.75, oy + (by1 - y) * sc - 0.75, 1.5, 1.5);
+    }
+    if (r.hotspot) { // 热点十字
+      const hx = ox + (r.hotspot.x - bx0) * sc, hy = oy + (by1 - r.hotspot.y) * sc;
+      ctx.strokeStyle = '#b04a3a'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(hx - 7, hy); ctx.lineTo(hx + 7, hy);
+      ctx.moveTo(hx, hy - 7); ctx.lineTo(hx, hy + 7); ctx.stroke();
     }
     ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.8;
-    ctx.strokeRect(0.4, 0.4, 447.2, 447.2);
+    ctx.strokeRect(ox + 0.4, oy + 0.4, dw - 0.8, dh - 0.8);
+    document.getElementById('meta').textContent +=
+      ' 色阶按本板 RUDY 峰值 ' + peak.toFixed(2) + ' 相对分档 (峰值/cap=' +
+      (peak / Math.max(r.cap, 1e-9)).toFixed(2) + '), 黑点为焊盘, 红十字为热点。';
   } catch (e) {
     document.getElementById('p').textContent = '无结果';
     document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';
