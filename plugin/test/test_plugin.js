@@ -133,7 +133,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   console.log('heatmap markers ok');
 })().catch(e => { console.error(e); process.exit(1); });
 
-// 10) A 区间轴 UI 回归: 四态判定句 + 弃权带位置(q=0.6734) + p 点随判定变色
+// 10) 黑色 C UI 回归: 四态判定句 + 弃权带位置(q=0.6734) + 大 p 随判定变色
 (async () => {
   const fs = require('fs'), path = require('path');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
@@ -142,10 +142,13 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   for (const s of ['预测集 {1}', '预测集 {0}', '预测集 {0,1} · 弃权', "chip: '弃权'"])
     assert(html.includes(s), 'four-state chip ' + s);
   assert(html.includes('left: 32.66%') && html.includes('width: 34.68%'), 'abstain band 0.33-0.67');
-  assert(html.includes('.axis .dot { background: #2f6fb2; }'), 'axis single blue dot');
-  assert(!html.includes('.axis.revise .dot'), 'axis no verdict colors');
-  assert(!html.includes('id="p"'), 'old big-p layout gone');
-  console.log('interval-axis UI ok');
+  // 黑色 C 版 (2026-12-28 HK 选定): 黑底大 p, 颜色随判定绿/橙/红, 苹果字体栈
+  assert(html.includes('id="bigp"'), 'black-C big p');
+  for (const c of ['body.pass { --accent: #30d158; }', 'body.abstain { --accent: #ff9f0a; }', 'body.revise { --accent: #ff453a; }'])
+    assert(html.includes(c), 'verdict color ' + c);
+  assert(html.includes('-apple-system, "PingFang SC"'), 'apple font stack');
+  assert(html.includes('background: #101014'), 'black background');
+  console.log('black-C UI ok');
 })().catch(e => { console.error(e); process.exit(1); });
 
 // 11) 回归: 实机读不到板框时热图范围须用 predict extent, 焊盘/热点不能被过滤成 0
@@ -158,7 +161,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(r.hotspot.x >= r.extent.x0 && r.hotspot.x <= r.extent.x1 && r.hotspot.y >= r.extent.y0 && r.hotspot.y <= r.extent.y1, 'hotspot in extent');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
   assert(html.includes('r.extent'), 'iframe uses extent');
-  assert(html.includes('Math.min(210,'), 'heat height capped for footer');
+  assert(html.includes('Math.min(195,'), 'heat height capped for footer');
   console.log('extent/no-boundary ok pins=', noBd.pins.length);
 })().catch(e => { console.error(e); process.exit(1); });
 

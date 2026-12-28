@@ -4,71 +4,72 @@
 <meta charset="utf-8">
 <title>pRoute 布线前预测</title>
 <style>
-  /* 医学顶刊图风: 白底、细线、三档 muted 色(蓝灰/赭/砖红)、图例一行。
-     首屏一屏看完: 弹窗 540x640, 热图高度随板框长宽比收, 不再方画布硬撑。 */
+  /* 黑色 C 版 (2026-12-28 HK 选定): 黑底大数字, p 颜色随判定, 苹果风圆角分组卡。
+     弹窗 540x640 一屏看完, 热图 inferno 不变。 */
   * { box-sizing: border-box; }
-  body { font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-         margin: 12px 22px 10px; color: #1c1c1c; background: #fff;
+  :root { --accent: #98989f; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; padding: 14px 22px 10px; color: #f5f5f7; background: #101014;
          font-variant-numeric: tabular-nums; }
-  .head { display: flex; justify-content: space-between; align-items: baseline; }
-  .kicker { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8c8c8c; }
-  .chip { font-size: 11.5px; padding: 2px 9px; border: 0.8px solid #999; border-radius: 999px; color: #444; white-space: nowrap; }
-  /* 区间轴与 chip 中性灰加单蓝, inferno 只管热图空间拥堵, 不借颜色表判定 */
-  /* A 区间轴版: 判定句先行, 弃权带画在 0-1 概率轴上, 与 A 版 logo 区间走线同语言 */
-  #headline { font-size: 23px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; letter-spacing: -.01em; }
-  #advice { font-size: 13px; color: #464646; }
-  .axis { position: relative; height: 58px; margin-top: 2px; }
-  .axis .zones { position: absolute; left: 0; right: 0; top: 22px; display: flex; font-size: 10.5px; }
+  body.pass { --accent: #30d158; }
+  body.abstain { --accent: #ff9f0a; }
+  body.revise { --accent: #ff453a; }
+  body.ood { --accent: #98989f; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .kicker { font-size: 15px; color: #98989f; }
+  .kicker b { color: #f5f5f7; font-weight: 700; }
+  body.pass .chip { background: rgba(48,209,88,.16); }
+  body.abstain .chip { background: rgba(255,159,10,.16); }
+  body.revise .chip { background: rgba(255,69,58,.16); }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+          color: var(--accent); background: rgba(152,152,159,.18);
+          white-space: nowrap; }
+  #headline { font-size: 23px; font-weight: 700; line-height: 1.25; margin: 10px 0 2px; letter-spacing: -.01em; }
+  #advice { font-size: 14px; color: #98989f; }
+  #bigp { font-size: 52px; font-weight: 700; line-height: 1.1; color: var(--accent);
+          letter-spacing: -.02em; margin-top: 6px; }
+  #bigp small { font-size: 14px; font-weight: 600; color: #98989f; letter-spacing: 0; }
+  .axis { position: relative; height: 46px; margin-top: 2px; }
+  .axis .zones { position: absolute; left: 0; right: 0; top: 0; display: flex; font-size: 11.5px; color: #98989f; }
   .axis .zones span { text-align: center; }
-  .axis .z-revise { width: 32.66%; color: #8c8c8c; }
-  .axis .z-abstain { width: 34.68%; color: #666; }
-  .axis .z-pass { width: 32.66%; color: #8c8c8c; }
-  .axis .band { position: absolute; left: 32.66%; width: 34.68%; top: 39px; height: 14px; background: #eeeeee; }
-  .axis .line { position: absolute; left: 0; right: 0; top: 46px; border-top: 0.9px solid #5a5a5a; }
-  .axis .tick { position: absolute; top: 42px; width: 0; height: 8px; border-left: 0.8px solid #5a5a5a; }
-  .axis .ticklab { position: absolute; top: 52px; transform: translateX(-50%); font-size: 10px; color: #8c8c8c; }
-  .axis .plab { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .axis .stem { position: absolute; top: 17px; height: 24px; border-left: 0.7px solid; }
-  .axis .dot { position: absolute; top: 41px; width: 10px; height: 10px; border-radius: 50%;
-               border: 1.6px solid #fff; transform: translateX(-50%); box-shadow: 0 0 0 0.6px rgba(0,0,0,.25); }
-  .axis .plab, .axis .stem { color: #2f6fb2; border-color: #2f6fb2; }
-  .axis .dot { background: #2f6fb2; }
-  .axis.ood .plab, .axis.ood .stem { color: #777; border-color: #999; }
-  .axis.ood .dot { background: #fff; box-shadow: 0 0 0 1.2px #999 inset, 0 0 0 0.6px rgba(0,0,0,.25); }
-  #ood { font-size: 12.5px; color: #9c3d2f; margin-top: 2px; display: none; }
-  .stats { display: flex; margin-top: 5px; padding-top: 6px; border-top: 0.9px solid #1c1c1c; }
-  .stats div { flex: 1; padding-left: 10px; border-left: 0.6px solid #ddd; }
+  .axis .z-revise { width: 32.66%; }
+  .axis .z-abstain { width: 34.68%; }
+  .axis .z-pass { width: 32.66%; }
+  .axis .band { position: absolute; left: 32.66%; width: 34.68%; top: 20px; height: 3px;
+                background: #48484f; border-radius: 2px; }
+  .axis .line { position: absolute; left: 0; right: 0; top: 21px; height: 1.5px; background: #636368; border-radius: 1px; }
+  .axis .tick { position: absolute; top: 17px; width: 1.5px; height: 9px; background: #636368; }
+  .axis .ticklab { position: absolute; top: 30px; transform: translateX(-50%); font-size: 11px; color: #98989f; }
+  .axis .dot { position: absolute; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+               background: var(--accent); border: 2.5px solid #f5f5f7; transform: translateX(-50%); }
+  #ood { font-size: 12.5px; color: #ff9f0a; margin-top: 2px; display: none; }
+  .stats { display: flex; margin-top: 8px; padding: 10px 16px; background: #1c1c22; border-radius: 16px; }
+  .stats div { flex: 1; padding-left: 14px; border-left: 0.6px solid #38383f; }
   .stats div:first-child { padding-left: 0; border-left: none; }
-  .stats b { display: block; font-size: 16px; font-weight: 600; }
-  .stats span { font-size: 11px; color: #8c8c8c; }
-  figure { margin: 9px 0 0; }
-  .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
-  .figtitle b { font-size: 12.5px; font-weight: 600; }
-  .figtitle span { font-size: 11px; color: #8c8c8c; }
-  /* A 深底版 (2026-12-28 HK 选定, 参考真实拥塞图深底 inferno + 四档图例排法, 不借置信度语义):
-     白弹窗里嵌深色板面区, 热区发光, 器件框垫底 */
-  .heatwrap { background: #0a0a12; border-radius: 8px; padding: 10px 10px 8px; }
+  .stats b { display: block; font-size: 19px; font-weight: 700; }
+  .stats span { font-size: 11.5px; color: #98989f; }
+  figure { margin: 10px 0 0; }
+  .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+  .figtitle b { font-size: 15px; font-weight: 700; }
+  .figtitle span { font-size: 12px; color: #98989f; }
+  .heatwrap { background: #0a0a12; border-radius: 14px; overflow: hidden; }
   canvas { width: 100%; display: block; }
-  .legend { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 11px; color: #c9c9d4; }
-  .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px;
-              border: 0.6px solid rgba(255,255,255,.25); vertical-align: -1px; }
-  .legend .right { margin-left: auto; color: #8e8ea3; }
-  .legendnote { margin-top: 4px; font-size: 10.5px; color: #8e8ea3; }
-  figcaption { margin-top: 5px; color: #777; font-size: 11.5px; line-height: 1.6; }
-  .foot { margin-top: 7px; padding-top: 6px; border-top: 0.6px solid #ddd;
-          color: #8c8c8c; font-size: 11px; line-height: 1.5; }
+  .legend { display: flex; align-items: center; gap: 14px; margin-top: 9px; font-size: 11.5px; color: #c7c7cc; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3.5px; vertical-align: -1.5px; }
+  .legend .right { margin-left: auto; color: #98989f; }
+  figcaption { margin-top: 5px; color: #98989f; font-size: 11.5px; line-height: 1.55; }
+  .foot { margin: 7px 0 0; color: #98989f; font-size: 11.5px; line-height: 1.55; }
 </style>
 </head>
 <body>
 <div class="head">
-  <div class="kicker">pRoute · 布线前预测</div>
+  <div class="kicker"><b>pRoute</b> 布线前预测</div>
   <div class="chip" id="chip">…</div>
 </div>
 <div id="headline">…</div>
 <div id="advice"></div>
+<div id="bigp">p = …</div>
 <div class="axis" id="axis">
-  <div class="plab" id="plab"></div>
-  <div class="stem" id="stem"></div>
   <div class="zones"><span class="z-revise">布不通</span><span class="z-abstain">拿不准</span><span class="z-pass">布通</span></div>
   <div class="band"></div>
   <div class="line"></div>
@@ -84,14 +85,13 @@
   <div class="figtitle"><b>拥塞热图</b><span id="peaklab"></span></div>
   <div class="heatwrap">
   <canvas id="heat"></canvas>
+  </div>
   <div class="legend">
     <span><i style="background:#3b0f4f"></i>&lt;25% 峰值</span>
     <span><i style="background:#932667"></i>25–50%</span>
     <span><i style="background:#dd513a"></i>50–75%</span>
     <span><i style="background:#f9c932"></i>&gt;75% 峰值</span>
     <span class="right">▭ 器件　· 焊盘　◎ 热点</span>
-  </div>
-  <div class="legendnote">四档按这块板的峰值分。没有校准。</div>
   </div>
   <figcaption id="meta"></figcaption>
 </figure>
@@ -116,14 +116,13 @@
     const chip = document.getElementById('chip');
     chip.textContent = st.chip;
     chip.className = 'chip ' + state;
+    document.body.className = state;
     const axis = document.getElementById('axis');
     axis.className = 'axis ' + state;
     const pct = Math.min(100, Math.max(0, r.p * 100));
     document.getElementById('dot').style.left = pct + '%';
-    document.getElementById('stem').style.left = pct + '%';
-    const plab = document.getElementById('plab');
-    plab.textContent = 'p = ' + r.p.toFixed(3) + (ood ? '（仅供参考）' : '');
-    plab.style.left = Math.min(92, Math.max(8, pct)) + '%'; // 标签不出轴, 点和杆按真值
+    document.getElementById('bigp').innerHTML =
+      'p = ' + r.p.toFixed(3) + (ood ? ' <small>仅供参考</small>' : '');
     if (ood) {
       const el = document.getElementById('ood');
       el.style.display = 'block';
@@ -144,7 +143,7 @@
     document.getElementById('peaklab').textContent =
       '峰值 ' + peak.toFixed(2) + ' · 占容量 ' + Math.round(peak / Math.max(r.cap, 1e-9) * 100) + '%';
     document.getElementById('meta').textContent =
-      '图做过平滑，数值没改。' +
+      '四档按这块板的峰值分。没有校准。图做过平滑，数值没改。' +
       (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '没读到设计规则。');
 
     const bd = (r.boundary && r.boundary.length >= 3) ? r.boundary : null;
@@ -164,7 +163,7 @@
     }
     const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
 
-    const W = 476, H = Math.max(140, Math.min(210, W * bh / bw)); // 深色内嵌区内宽, 高度随板框收, 一屏看完
+    const W = 476, H = Math.max(130, Math.min(195, W * bh / bw)); // 深色内嵌区内宽, 高度随板框收, 一屏看完
     const DPR = 2, cv = document.getElementById('heat'), ctx = cv.getContext('2d');
     cv.width = W * DPR; cv.height = H * DPR; cv.style.height = H + 'px';
     ctx.scale(DPR, DPR);
@@ -260,7 +259,7 @@
     document.getElementById('chip').textContent = '—';
     document.getElementById('axis').style.opacity = '.35';
     document.getElementById('dot').style.display = 'none';
-    document.getElementById('stem').style.display = 'none';
+    document.getElementById('bigp').textContent = 'p = —';
   }
 })();
 </script>
