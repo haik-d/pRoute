@@ -13,20 +13,17 @@
   .head { display: flex; justify-content: space-between; align-items: baseline; }
   .kicker { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8c8c8c; }
   .chip { font-size: 11.5px; padding: 2px 9px; border: 0.8px solid #999; border-radius: 999px; color: #444; white-space: nowrap; }
-  .chip.abstain { border-color: #b08a2e; color: #8a6a1d; }
-  .chip.pass { border-color: #5b7f9e; color: #3f617e; }
-  .chip.revise { border-color: #b04a3a; color: #9c3d2f; }
-  .chip.ood { border-color: #8c8c8c; color: #666; }
+  /* 区间轴与 chip 中性灰加单蓝, inferno 只管热图空间拥堵, 不借颜色表判定 */
   /* A 区间轴版: 判定句先行, 弃权带画在 0-1 概率轴上, 与 A 版 logo 区间走线同语言 */
   #headline { font-size: 23px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; letter-spacing: -.01em; }
   #advice { font-size: 13px; color: #464646; }
   .axis { position: relative; height: 58px; margin-top: 2px; }
   .axis .zones { position: absolute; left: 0; right: 0; top: 22px; display: flex; font-size: 10.5px; }
   .axis .zones span { text-align: center; }
-  .axis .z-revise { width: 32.66%; color: #a94438; }
-  .axis .z-abstain { width: 34.68%; color: #8a6a1d; }
-  .axis .z-pass { width: 32.66%; color: #3f617e; }
-  .axis .band { position: absolute; left: 32.66%; width: 34.68%; top: 39px; height: 14px; background: #f6eedb; }
+  .axis .z-revise { width: 32.66%; color: #8c8c8c; }
+  .axis .z-abstain { width: 34.68%; color: #666; }
+  .axis .z-pass { width: 32.66%; color: #8c8c8c; }
+  .axis .band { position: absolute; left: 32.66%; width: 34.68%; top: 39px; height: 14px; background: #eeeeee; }
   .axis .line { position: absolute; left: 0; right: 0; top: 46px; border-top: 0.9px solid #5a5a5a; }
   .axis .tick { position: absolute; top: 42px; width: 0; height: 8px; border-left: 0.8px solid #5a5a5a; }
   .axis .ticklab { position: absolute; top: 52px; transform: translateX(-50%); font-size: 10px; color: #8c8c8c; }
@@ -34,14 +31,10 @@
   .axis .stem { position: absolute; top: 17px; height: 24px; border-left: 0.7px solid; }
   .axis .dot { position: absolute; top: 41px; width: 10px; height: 10px; border-radius: 50%;
                border: 1.6px solid #fff; transform: translateX(-50%); box-shadow: 0 0 0 0.6px rgba(0,0,0,.25); }
-  .axis.pass .plab, .axis.pass .stem { color: #3f617e; border-color: #3f617e; }
-  .axis.pass .dot { background: #3f617e; }
-  .axis.revise .plab, .axis.revise .stem { color: #a94438; border-color: #a94438; }
-  .axis.revise .dot { background: #a94438; }
-  .axis.abstain .plab, .axis.abstain .stem { color: #8a6a1d; border-color: #b08a2e; }
-  .axis.abstain .dot { background: #b08a2e; }
+  .axis .plab, .axis .stem { color: #2f6fb2; border-color: #2f6fb2; }
+  .axis .dot { background: #2f6fb2; }
   .axis.ood .plab, .axis.ood .stem { color: #777; border-color: #999; }
-  .axis.ood .dot { background: #fff; border-color: #fff; box-shadow: 0 0 0 1.2px #999 inset, 0 0 0 0.6px rgba(0,0,0,.25); }
+  .axis.ood .dot { background: #fff; box-shadow: 0 0 0 1.2px #999 inset, 0 0 0 0.6px rgba(0,0,0,.25); }
   #ood { font-size: 12.5px; color: #9c3d2f; margin-top: 2px; display: none; }
   .stats { display: flex; margin-top: 5px; padding-top: 6px; border-top: 0.9px solid #1c1c1c; }
   .stats div { flex: 1; padding-left: 10px; border-left: 0.6px solid #ddd; }
@@ -52,7 +45,7 @@
   .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
   .figtitle b { font-size: 12.5px; font-weight: 600; }
   .figtitle span { font-size: 11px; color: #8c8c8c; }
-  /* A 深底版 (2026-12-28 HK 选定, 参考真实拥塞图深底 inferno + pLDDT 四档图例):
+  /* A 深底版 (2026-12-28 HK 选定, 参考真实拥塞图深底 inferno + 四档图例排法, 不借置信度语义):
      白弹窗里嵌深色板面区, 热区发光, 器件框垫底 */
   .heatwrap { background: #0a0a12; border-radius: 8px; padding: 10px 10px 8px; }
   canvas { width: 100%; display: block; }
@@ -60,6 +53,7 @@
   .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px;
               border: 0.6px solid rgba(255,255,255,.25); vertical-align: -1px; }
   .legend .right { margin-left: auto; color: #8e8ea3; }
+  .legendnote { margin-top: 4px; font-size: 10.5px; color: #8e8ea3; }
   figcaption { margin-top: 5px; color: #777; font-size: 11.5px; line-height: 1.6; }
   .foot { margin-top: 7px; padding-top: 6px; border-top: 0.6px solid #ddd;
           color: #8c8c8c; font-size: 11px; line-height: 1.5; }
@@ -97,10 +91,11 @@
     <span><i style="background:#f9c932"></i>&gt;75% 峰值</span>
     <span class="right">▭ 器件　· 焊盘　◎ 热点</span>
   </div>
+  <div class="legendnote">四档按这块板的峰值分。没有校准。</div>
   </div>
   <figcaption id="meta"></figcaption>
 </figure>
-<p class="foot">千板验证：test231 AUC 0.839（A 档 0.805）；名义 90% 覆盖，实测 0.870，约三成弃权。分布外参考 247 板，超出强制弃权。</p>
+<p class="foot">231 块测试板上 AUC 0.839，A 档 0.805。名义覆盖 90%，实测 87.0%，约三成弃权。分布外参考只有 247 板，超出就弃权。</p>
 <script>
 (async () => {
   try {
@@ -109,15 +104,15 @@
     const ood = r.ood && r.ood.ood;
     /* 四态文案: 判定句先行, p 落在区间轴哪一区一眼看懂 (q=0.6734, 弃权带 0.33-0.67) */
     const STATES = {
-      pass:    { chip: '倾向布通',    head: '大概率能布通',       sub: '直接跑快速档；失败再用高努力。' },
-      revise:  { chip: '倾向布不通',  head: '大概率布不通',       sub: '先改布局，或直接用高努力。' },
-      abstain: { chip: '不确定 · 弃权', head: '拿不准，先跑快速档', sub: '失败再优先升级高努力。' },
-      ood:     { chip: '超出范围 · 弃权', head: '这块板超出经验范围', sub: '不给判定，p 只作参考。' },
+      pass:    { chip: '预测集 {1}',   head: '大概率能布通。直接跑快速档。', sub: '失败再用高努力。' },
+      revise:  { chip: '预测集 {0}',   head: '大概率布不通。先改布局。',     sub: '不改就直接用高努力。' },
+      abstain: { chip: '预测集 {0,1} · 弃权', head: '拿不准。先跑快速档。', sub: '失败再升级高努力。' },
+      ood:     { chip: '弃权',         head: '这块板超出经验范围。不给判定。', sub: 'p 只作参考。' },
     };
     const state = ood ? 'ood' : r.set === '{1}' ? 'pass' : r.set === '{0}' ? 'revise' : 'abstain';
     const st = STATES[state];
     document.getElementById('headline').textContent = st.head;
-    document.getElementById('advice').textContent = st.sub + '（预测集 ' + r.set + '）';
+    document.getElementById('advice').textContent = st.sub;
     const chip = document.getElementById('chip');
     chip.textContent = st.chip;
     chip.className = 'chip ' + state;
@@ -132,8 +127,8 @@
     if (ood) {
       const el = document.getElementById('ood');
       el.style.display = 'block';
-      el.textContent = '超出参考范围：' + r.ood.exceed + ' 个特征越界' +
-        (r.ood.geometry_reason ? '，' + r.ood.geometry_reason : '') + '。';
+      el.textContent = '有 ' + r.ood.exceed + ' 个特征越界' +
+        (r.ood.geometry_reason ? '。' + r.ood.geometry_reason : '') + '。';
     }
     const rf = r.rule_features || {};
     document.getElementById('stats').innerHTML =
@@ -149,8 +144,8 @@
     document.getElementById('peaklab').textContent =
       '峰值 ' + peak.toFixed(2) + ' · 占容量 ' + Math.round(peak / Math.max(r.cap, 1e-9) * 100) + '%';
     document.getElementById('meta').textContent =
-      '颜色按本板峰值分档，未校准；已平滑显示，数值未改。' +
-      (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '未读到设计规则。');
+      '图做过平滑，数值没改。' +
+      (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '没读到设计规则。');
 
     const bd = (r.boundary && r.boundary.length >= 3) ? r.boundary : null;
     // 热图范围必须与 predict 计算 rudy64 时一致: 优先 extent。
@@ -257,7 +252,7 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(barMm + ' mm', bx + barPx / 2, by - 5);
     document.getElementById('meta').textContent +=
-      ' 白框器件 ' + boxesDrawn.length + ' 个，白点焊盘 ' + pinsDrawn.length + ' 个，' +
+      ' 白框是 ' + boxesDrawn.length + ' 个器件。白点是 ' + pinsDrawn.length + ' 个焊盘。' +
       (hotspotIn ? '橙圈是热点。' : '热点在图外，未标。');
   } catch (e) {
     document.getElementById('headline').textContent = '还没有结果';
