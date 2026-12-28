@@ -52,11 +52,14 @@
   .figtitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
   .figtitle b { font-size: 12.5px; font-weight: 600; }
   .figtitle span { font-size: 11px; color: #8c8c8c; }
+  /* A 深底版 (2026-12-28 HK 选定, 参考真实拥塞图深底 inferno + pLDDT 四档图例):
+     白弹窗里嵌深色板面区, 热区发光, 器件框垫底 */
+  .heatwrap { background: #0a0a12; border-radius: 8px; padding: 10px 10px 8px; }
   canvas { width: 100%; display: block; }
-  .legend { display: flex; align-items: center; gap: 14px; margin-top: 7px; font-size: 11.5px; color: #555; }
+  .legend { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 11px; color: #c9c9d4; }
   .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px;
-              border: 0.6px solid rgba(0,0,0,.18); vertical-align: -1px; }
-  .legend .right { margin-left: auto; color: #8c8c8c; }
+              border: 0.6px solid rgba(255,255,255,.25); vertical-align: -1px; }
+  .legend .right { margin-left: auto; color: #8e8ea3; }
   figcaption { margin-top: 5px; color: #777; font-size: 11.5px; line-height: 1.6; }
   .foot { margin-top: 7px; padding-top: 6px; border-top: 0.6px solid #ddd;
           color: #8c8c8c; font-size: 11px; line-height: 1.5; }
@@ -85,12 +88,15 @@
 <div class="stats" id="stats"></div>
 <figure>
   <div class="figtitle"><b>图 1 · 布线需求密度（RUDY）</b><span id="peaklab"></span></div>
+  <div class="heatwrap">
   <canvas id="heat"></canvas>
   <div class="legend">
-    <span><i style="background:#d3e0ec"></i>低 &lt;50% 峰值</span>
-    <span><i style="background:#d3a94f"></i>中 50–75%</span>
-    <span><i style="background:#a94438"></i>高 &gt;75%</span>
-    <span class="right">· 焊盘　◎ 热点</span>
+    <span><i style="background:#3b0f4f"></i>&lt;25% 峰值</span>
+    <span><i style="background:#932667"></i>25–50%</span>
+    <span><i style="background:#dd513a"></i>50–75%</span>
+    <span><i style="background:#f9c932"></i>&gt;75% 峰值</span>
+    <span class="right">▭ 器件　· 焊盘　◎ 热点</span>
+  </div>
   </div>
   <figcaption id="meta"></figcaption>
 </figure>
@@ -144,7 +150,7 @@
     document.getElementById('peaklab').textContent =
       '峰值 ' + peak.toFixed(2) + ' · 峰值/cap ' + (peak / Math.max(r.cap, 1e-9)).toFixed(2);
     document.getElementById('meta').textContent =
-      '64×64 RUDY 需求，显示经双线性平滑分档，数值未改。' +
+      '64×64 RUDY 需求，相对本板峰值分档，未校准；显示经平滑，数值未改。' +
       (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '未读到设计规则。');
 
     const bd = (r.boundary && r.boundary.length >= 3) ? r.boundary : null;
@@ -164,11 +170,11 @@
     }
     const bw = Math.max(bx1 - bx0, 1), bh = Math.max(by1 - by0, 1);
 
-    const W = 496, H = Math.max(150, Math.min(228, W * bh / bw)); // CSS 像素, 高度随板框收, 判定+轴占位后一屏看完
+    const W = 476, H = Math.max(140, Math.min(210, W * bh / bw)); // 深色内嵌区内宽, 高度随板框收, 一屏看完
     const DPR = 2, cv = document.getElementById('heat'), ctx = cv.getContext('2d');
     cv.width = W * DPR; cv.height = H * DPR; cv.style.height = H + 'px';
     ctx.scale(DPR, DPR);
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0a0a12'; ctx.fillRect(0, 0, W, H);
 
     // 双线性采样场: col/row 坐标, row0 在板底(与旧版 (63-row) 一致)
     const val = (fx, fy) => {
@@ -179,16 +185,22 @@
       return g[y0 * 64 + x0] * (1 - tx) * (1 - ty) + g[y0 * 64 + x1] * tx * (1 - ty) +
              g[y1 * 64 + x0] * (1 - tx) * ty + g[y1 * 64 + x1] * tx * ty;
     };
+    /* A 深底 inferno: 连续色阶, 低值压暗到深紫黑, 热区发光。
+       归一化相对本板峰值, 去 12% 基线防低值铺满, gamma 1.35 拉开热区。
+       显示平滑只动像素, rudy64 原值与 p 不变。 */
+    const INFERNO = [[0,0,4],[42,10,74],[87,16,110],[136,34,106],[188,55,84],
+                     [227,89,51],[249,142,9],[249,201,50],[252,255,164]];
+    const inferno = t => {
+      const x = Math.min(1, Math.max(0, t)) * (INFERNO.length - 1);
+      const i = Math.min(INFERNO.length - 2, Math.floor(x)), f = x - i;
+      return INFERNO[i].map((c, k) => Math.round(c + (INFERNO[i + 1][k] - c) * f));
+    };
     const NX = 256, NY = Math.max(64, Math.round(NX * H / W));
-    const field = new Float32Array(NX * NY);
     const img = ctx.createImageData(NX, NY);
-    const TIERS = [[211, 224, 236], [211, 169, 79], [169, 68, 56]]; // 蓝灰 / 赭 / 砖红
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
       const v = val(i / (NX - 1) * 63, (1 - j / (NY - 1)) * 63);
-      field[j * NX + i] = v;
-      const o = (j * NX + i) * 4;
-      if (v <= 0) { img.data[o + 3] = 0; continue; }
-      const c = TIERS[v < 0.50 * peak ? 0 : v < 0.75 * peak ? 1 : 2];
+      const t = Math.pow(Math.min(1, Math.max(0, (v / peak - 0.12) / 0.88)), 1.35);
+      const c = inferno(t), o = (j * NX + i) * 4;
       img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
     }
     const off = document.createElement('canvas'); off.width = NX; off.height = NY;
@@ -196,70 +208,58 @@
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(off, 0, 0, W, H);
 
-    // 等值线(marching squares): 50% / 75% 两条细线, 顶刊图的骨架
-    const contour = (thr, style) => {
-      ctx.strokeStyle = style; ctx.lineWidth = 0.7; ctx.beginPath();
-      const sx = W / (NX - 1), sy = H / (NY - 1);
-      for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
-        const a = field[j * NX + i], b = field[j * NX + i + 1],
-              c = field[(j + 1) * NX + i + 1], d = field[(j + 1) * NX + i];
-        const pts = [];
-        const edge = (v1, v2, x1, y1, x2, y2) => {
-          if ((v1 < thr) !== (v2 < thr)) { const t = (thr - v1) / (v2 - v1);
-            pts.push([(x1 + (x2 - x1) * t) * sx, (y1 + (y2 - y1) * t) * sy]); }
-        };
-        edge(a, b, i, j, i + 1, j); edge(b, c, i + 1, j, i + 1, j + 1);
-        edge(d, c, i, j + 1, i + 1, j + 1); edge(a, d, i, j, i, j + 1);
-        if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
-          if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); } }
-      }
-      ctx.stroke();
-    };
-    contour(0.50 * peak, 'rgba(70,90,110,.45)');
-    contour(0.75 * peak, 'rgba(120,45,35,.55)');
-
     const X = x => (x - bx0) / bw * W, Y = y => (by1 - y) / bh * H;
-    const pinsDrawn = (r.pins_xy || []).filter(([x, y]) => x >= bx0 && x <= bx1 && y >= by0 && y <= by1);
-    if (pinsDrawn.length) { // 焊盘点: 深灰小点, 白晕保证在赭/砖红上也看得见
-      for (const [x, y] of pinsDrawn) {
-        ctx.fillStyle = 'rgba(255,255,255,.65)';
-        ctx.beginPath(); ctx.arc(X(x), Y(y), 1.9, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(28,28,28,.55)';
-        ctx.beginPath(); ctx.arc(X(x), Y(y), 1.15, 0, 7); ctx.fill();
+    // 器件框垫底: 白线半透明, 位号够宽才标 (读不到位号只画框)
+    const boxesDrawn = (r.comp_boxes || []).filter(b => b.x1 >= bx0 && b.x0 <= bx1 && b.y1 >= by0 && b.y0 <= by1);
+    ctx.lineWidth = 0.7;
+    for (const b of boxesDrawn) {
+      const x = X(Math.max(b.x0, bx0)), y = Y(Math.min(b.y1, by1));
+      const w = X(Math.min(b.x1, bx1)) - x, h = Y(Math.max(b.y0, by0)) - y;
+      if (w < 2 || h < 2) continue;
+      ctx.strokeStyle = 'rgba(255,255,255,.55)';
+      ctx.strokeRect(x, y, w, h);
+      if (b.label && w >= 30 && h >= 13) {
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '9px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(b.label, x + w / 2, y + h / 2);
       }
     }
-    if (bd && bd.length >= 3) { // 板框细线
-      ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.beginPath();
+    const pinsDrawn = (r.pins_xy || []).filter(([x, y]) => x >= bx0 && x <= bx1 && y >= by0 && y <= by1);
+    for (const [x, y] of pinsDrawn) { // 焊盘: 淡白点, 不抢热区
+      ctx.fillStyle = 'rgba(255,255,255,.45)';
+      ctx.beginPath(); ctx.arc(X(x), Y(y), 1.15, 0, 7); ctx.fill();
+    }
+    if (bd && bd.length >= 3) { // 板框
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 0.9; ctx.beginPath();
       bd.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1])));
       ctx.closePath(); ctx.stroke();
-    } else { ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.strokeRect(0.45, 0.45, W - 0.9, H - 0.9); }
+    } else { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 0.9; ctx.strokeRect(0.45, 0.45, W - 0.9, H - 0.9); }
 
     const hotspotIn = r.hotspot && r.hotspot.x >= bx0 && r.hotspot.x <= bx1 && r.hotspot.y >= by0 && r.hotspot.y <= by1;
-    if (hotspotIn) { // 热点: 砖红圈 + 十字 + 白晕, 一眼定位
+    if (hotspotIn) { // 热点: 橙圈 + 白十字
       const hx = X(r.hotspot.x), hy = Y(r.hotspot.y);
-      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ff7d45'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.stroke();
-      ctx.strokeStyle = '#a94438'; ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.stroke();
-      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.3; ctx.beginPath();
       ctx.moveTo(hx - 11, hy); ctx.lineTo(hx - 4, hy); ctx.moveTo(hx + 4, hy); ctx.lineTo(hx + 11, hy);
       ctx.moveTo(hx, hy - 11); ctx.lineTo(hx, hy - 4); ctx.moveTo(hx, hy + 4); ctx.lineTo(hx, hy + 11);
       ctx.stroke();
     }
-    // 比例尺: 取接近板宽 1/5 的整 mm
+    // 比例尺: 取接近板宽 1/5 的整 mm, 白字压深底
     const nice = [1, 2, 5, 10, 20, 50, 100];
     const targetMm = bw / 1000 / 5;
     const barMm = nice.reduce((s, v) => Math.abs(v - targetMm) < Math.abs(s - targetMm) ? v : s, 10);
     const barPx = barMm * 1000 / bw * W, bx = 10, by = H - 12;
-    ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 0.9; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 0.9; ctx.beginPath();
     ctx.moveTo(bx, by); ctx.lineTo(bx + barPx, by);
     ctx.moveTo(bx, by - 3); ctx.lineTo(bx, by + 3);
     ctx.moveTo(bx + barPx, by - 3); ctx.lineTo(bx + barPx, by + 3); ctx.stroke();
-    ctx.fillStyle = '#444'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '10.5px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(barMm + ' mm', bx + barPx / 2, by - 5);
     document.getElementById('meta').textContent +=
-      ' 黑点为焊盘（' + pinsDrawn.length + ' 个），' +
-      (hotspotIn ? '砖红圈为热点。' : '热点不在图幅内未标。');
+      ' 白框为器件（' + boxesDrawn.length + ' 个），白点为焊盘（' + pinsDrawn.length + ' 个），' +
+      (hotspotIn ? '橙圈为热点。' : '热点不在图幅内未标。');
   } catch (e) {
     document.getElementById('headline').textContent = '无结果';
     document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';

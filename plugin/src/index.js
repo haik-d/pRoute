@@ -34,7 +34,8 @@ async function collectBoard(eda) {
   for (const c of comps) {
     const id = String(state(c, 'PrimitiveId'));
     components.push({ id, x: (state(c, 'X') || 0) * MIL, y: (state(c, 'Y') || 0) * MIL,
-                      rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1 });
+                      rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1,
+                      designator: String(state(c, 'Designator') || state(c, 'Name') || '') });
     let pads = [];
     try { pads = (typeof c.getAllPins === 'function' ? await c.getAllPins()
                  : await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)) || []; } catch (e) { pads = []; }
@@ -105,6 +106,15 @@ async function runPredict(eda, predictFn, model) {
       hotspot: r.hotspot, cap: r.cap, rudy64: r.rudy64, ood: r.ood, rule_features: r.rule_features,
       extent: r.extent, boundary: (board.boundary && board.boundary.length >= 3) ? board.boundary : r.boundary_effective,
       pins_xy: board.pins.filter((_, i) => i % Math.ceil(board.pins.length / 2000 || 1) === 0).map(q => [q.x, q.y]),
+      // 热图器件框垫底: 焊盘包围盒近似器件范围 (与 devdens 同口径), 位号读不到留空不编造
+      comp_boxes: board.components.map(c => {
+        const ps = board.pins.filter(q => q.comp === c.id);
+        if (!ps.length) return null;
+        const xs = ps.map(q => q.x), ys = ps.map(q => q.y);
+        const pad = 400; // um, 框略大于焊盘群
+        return { label: c.designator || '', x0: Math.min(...xs) - pad, x1: Math.max(...xs) + pad,
+                 y0: Math.min(...ys) - pad, y1: Math.max(...ys) + pad };
+      }).filter(Boolean),
     }));
     const opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 540, 640, 'proute-result', { title: 'pRoute 布线前预测' });
     if (!opened) throw new Error('iframe 未打开');

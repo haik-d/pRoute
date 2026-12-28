@@ -50,6 +50,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(r2.p_fast_success > 0 && r2.p_fast_success < 1);
   assert(stored && JSON.parse(stored).rudy64.length === 4096);
   assert(JSON.parse(stored).pins_xy.length === 192); // 热图焊盘叠加层
+  assert(JSON.parse(stored).comp_boxes.length === 24); // 热图器件框垫底
   // 热图回归(2026-12-27 实机空白): 相对峰值分档须分出多档, 按 cap 分档样本整图一档
   const peak = Math.max(...r.rudy64);
   const bands = new Set(r.rudy64.map(v => v <= 0 ? 0 : v < .25*peak ? 1 : v < .5*peak ? 2 : v < .75*peak ? 3 : 4));
@@ -125,6 +126,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   const fs = require('fs'), path = require('path');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
   assert(html.includes('arc(X(x), Y(y), 1.15'), 'pin marker size');
+  assert(html.includes('comp_boxes'), 'component boxes under heat');
   assert(html.includes("rgba(255,255,255,.9)"), 'hotspot halo');
   assert(html.includes('pinsDrawn.length'), 'caption counts drawn pins');
   assert(html.includes('热点不在图幅内未标'), 'caption honest when hotspot outside');
@@ -156,6 +158,20 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(r.hotspot.x >= r.extent.x0 && r.hotspot.x <= r.extent.x1 && r.hotspot.y >= r.extent.y0 && r.hotspot.y <= r.extent.y1, 'hotspot in extent');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
   assert(html.includes('r.extent'), 'iframe uses extent');
-  assert(html.includes('Math.min(228,'), 'heat height capped for footer');
+  assert(html.includes('Math.min(210,'), 'heat height capped for footer');
   console.log('extent/no-boundary ok pins=', noBd.pins.length);
+})().catch(e => { console.error(e); process.exit(1); });
+
+// 12) A 深底版回归 (2026-12-28 HK 选定): 深色内嵌区 + inferno + 四档图例 + 未校准图注
+(async () => {
+  const fs = require('fs'), path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
+  assert(html.includes('heatwrap') && html.includes('#0a0a12'), 'dark inset');
+  assert(html.includes('INFERNO'), 'inferno scale');
+  for (const t of ['<25% 峰值', '25–50%', '50–75%', '>75% 峰值'])
+    assert(html.includes(t.replace('<','&lt;').replace('>','&gt;')) || html.includes(t), 'legend tier ' + t);
+  assert(html.includes('相对本板峰值分档，未校准'), 'caption uncalibrated');
+  assert(html.includes('显示经平滑，数值未改'), 'caption smoothing');
+  assert(!html.includes('#d3e0ec'), 'old three-tier muted gone');
+  console.log('dark inferno heatmap ok');
 })().catch(e => { console.error(e); process.exit(1); });
