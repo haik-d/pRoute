@@ -75,7 +75,7 @@
 <div class="axis" id="axis">
   <div class="plab" id="plab"></div>
   <div class="stem" id="stem"></div>
-  <div class="zones"><span class="z-revise">倾向布不通</span><span class="z-abstain">不确定 · 弃权</span><span class="z-pass">倾向布通</span></div>
+  <div class="zones"><span class="z-revise">布不通</span><span class="z-abstain">拿不准</span><span class="z-pass">布通</span></div>
   <div class="band"></div>
   <div class="line"></div>
   <div class="tick" style="left:0"></div><div class="tick" style="left:32.66%"></div>
@@ -87,7 +87,7 @@
 <div id="ood"></div>
 <div class="stats" id="stats"></div>
 <figure>
-  <div class="figtitle"><b>图 1 · 布线需求密度（RUDY）</b><span id="peaklab"></span></div>
+  <div class="figtitle"><b>拥塞热图</b><span id="peaklab"></span></div>
   <div class="heatwrap">
   <canvas id="heat"></canvas>
   <div class="legend">
@@ -100,8 +100,7 @@
   </div>
   <figcaption id="meta"></figcaption>
 </figure>
-<p class="foot">千板 train462 拟合 · test231 AUC 0.839（A 档 0.805）· 共形名义 90%，覆盖 0.870（中位 0.903），弃权约三成。
-器件级着色未校准，只标热点。OOD 参考仍为 247 板，强制弃权。</p>
+<p class="foot">千板验证：test231 AUC 0.839（A 档 0.805）；名义 90% 覆盖，实测 0.870，约三成弃权。分布外参考 247 板，超出强制弃权。</p>
 <script>
 (async () => {
   try {
@@ -110,15 +109,15 @@
     const ood = r.ood && r.ood.ood;
     /* 四态文案: 判定句先行, p 落在区间轴哪一区一眼看懂 (q=0.6734, 弃权带 0.33-0.67) */
     const STATES = {
-      pass:    { chip: '倾向布通',    head: '快速档大概率布通',   sub: '直接快速档跑，失败再升级高努力。' },
-      revise:  { chip: '倾向布不通',  head: '快速档大概率失败',   sub: '直接高努力，或先改布局再跑。' },
-      abstain: { chip: '不确定 · 弃权', head: '拿不准，先跑快速档', sub: '快速档先跑，失败优先升级高努力。' },
-      ood:     { chip: 'OOD · 弃权',  head: '超出模型见过的范围', sub: '分布外弃权，p 仅供参考，不做 triage 判定。' },
+      pass:    { chip: '倾向布通',    head: '大概率能布通',       sub: '直接跑快速档；失败再用高努力。' },
+      revise:  { chip: '倾向布不通',  head: '大概率布不通',       sub: '先改布局，或直接用高努力。' },
+      abstain: { chip: '不确定 · 弃权', head: '拿不准，先跑快速档', sub: '失败再优先升级高努力。' },
+      ood:     { chip: '超出范围 · 弃权', head: '这块板超出经验范围', sub: '不给判定，p 只作参考。' },
     };
     const state = ood ? 'ood' : r.set === '{1}' ? 'pass' : r.set === '{0}' ? 'revise' : 'abstain';
     const st = STATES[state];
     document.getElementById('headline').textContent = st.head;
-    document.getElementById('advice').textContent = st.sub + '预测集 ' + r.set;
+    document.getElementById('advice').textContent = st.sub + '（预测集 ' + r.set + '）';
     const chip = document.getElementById('chip');
     chip.textContent = st.chip;
     chip.className = 'chip ' + state;
@@ -133,8 +132,8 @@
     if (ood) {
       const el = document.getElementById('ood');
       el.style.display = 'block';
-      el.textContent = '分布外（OOD）弃权：score ' + r.ood.score + '，越界特征 ' + r.ood.exceed + ' 个' +
-        (r.ood.geometry_reason ? '，' + r.ood.geometry_reason : '') + '。p 仅供参考。';
+      el.textContent = '超出参考范围：' + r.ood.exceed + ' 个特征越界' +
+        (r.ood.geometry_reason ? '，' + r.ood.geometry_reason : '') + '。';
     }
     const rf = r.rule_features || {};
     document.getElementById('stats').innerHTML =
@@ -148,9 +147,9 @@
        只在显示层平滑分档边界, 去掉硬方块; 0 值留白。 */
     const peak = Math.max(...r.rudy64, 1e-9);
     document.getElementById('peaklab').textContent =
-      '峰值 ' + peak.toFixed(2) + ' · 峰值/cap ' + (peak / Math.max(r.cap, 1e-9)).toFixed(2);
+      '峰值 ' + peak.toFixed(2) + ' · 占容量 ' + Math.round(peak / Math.max(r.cap, 1e-9) * 100) + '%';
     document.getElementById('meta').textContent =
-      '64×64 RUDY 需求，相对本板峰值分档，未校准；显示经平滑，数值未改。' +
+      '颜色按本板峰值分档，未校准；已平滑显示，数值未改。' +
       (rf.rule_known ? '规则 pitch ' + rf.rule_pitch_mm + ' mm。' : '未读到设计规则。');
 
     const bd = (r.boundary && r.boundary.length >= 3) ? r.boundary : null;
@@ -258,11 +257,11 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(barMm + ' mm', bx + barPx / 2, by - 5);
     document.getElementById('meta').textContent +=
-      ' 白框为器件（' + boxesDrawn.length + ' 个），白点为焊盘（' + pinsDrawn.length + ' 个），' +
-      (hotspotIn ? '橙圈为热点。' : '热点不在图幅内未标。');
+      ' 白框器件 ' + boxesDrawn.length + ' 个，白点焊盘 ' + pinsDrawn.length + ' 个，' +
+      (hotspotIn ? '橙圈是热点。' : '热点在图外，未标。');
   } catch (e) {
-    document.getElementById('headline').textContent = '无结果';
-    document.getElementById('advice').textContent = '先在 PCB 页点菜单运行预测';
+    document.getElementById('headline').textContent = '还没有结果';
+    document.getElementById('advice').textContent = '先在 PCB 页运行「布线前预测」。';
     document.getElementById('chip').textContent = '—';
     document.getElementById('axis').style.opacity = '.35';
     document.getElementById('dot').style.display = 'none';

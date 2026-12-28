@@ -129,7 +129,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(html.includes('comp_boxes'), 'component boxes under heat');
   assert(html.includes("rgba(255,255,255,.9)"), 'hotspot halo');
   assert(html.includes('pinsDrawn.length'), 'caption counts drawn pins');
-  assert(html.includes('热点不在图幅内未标'), 'caption honest when hotspot outside');
+  assert(html.includes('热点在图外，未标'), 'caption honest when hotspot outside');
   console.log('heatmap markers ok');
 })().catch(e => { console.error(e); process.exit(1); });
 
@@ -137,9 +137,9 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
 (async () => {
   const fs = require('fs'), path = require('path');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
-  for (const s of ['快速档大概率布通', '快速档大概率失败', '拿不准，先跑快速档', '超出模型见过的范围'])
+  for (const s of ['大概率能布通', '大概率布不通', '拿不准，先跑快速档', '这块板超出经验范围'])
     assert(html.includes(s), 'four-state headline ' + s);
-  for (const s of ['倾向布通', '倾向布不通', '不确定 · 弃权', 'OOD · 弃权'])
+  for (const s of ['倾向布通', '倾向布不通', '不确定 · 弃权', '超出范围 · 弃权'])
     assert(html.includes(s), 'four-state chip ' + s);
   assert(html.includes('left: 32.66%') && html.includes('width: 34.68%'), 'abstain band 0.33-0.67');
   assert(html.includes('.axis.pass .dot') && html.includes('.axis.revise .dot') &&
@@ -170,8 +170,8 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(html.includes('INFERNO'), 'inferno scale');
   for (const t of ['<25% 峰值', '25–50%', '50–75%', '>75% 峰值'])
     assert(html.includes(t.replace('<','&lt;').replace('>','&gt;')) || html.includes(t), 'legend tier ' + t);
-  assert(html.includes('相对本板峰值分档，未校准'), 'caption uncalibrated');
-  assert(html.includes('显示经平滑，数值未改'), 'caption smoothing');
+  assert(html.includes('颜色按本板峰值分档，未校准'), 'caption uncalibrated');
+  assert(html.includes('已平滑显示，数值未改'), 'caption smoothing');
   assert(!html.includes('#d3e0ec'), 'old three-tier muted gone');
   console.log('dark inferno heatmap ok');
 })().catch(e => { console.error(e); process.exit(1); });
