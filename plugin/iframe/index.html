@@ -95,14 +95,14 @@
   </div>
   <figcaption id="meta"></figcaption>
 </figure>
-<p class="foot">231 块测试板上 AUC 0.839，A 档 0.805。名义覆盖 90%，实测 87.0%，约三成弃权。分布外参考只有 247 板，超出就弃权。</p>
+<p class="foot">231 块测试板上 AUC 0.851，A 档 0.828。名义覆盖 90%，实测 88.3%，26.4% 弃权。分布外参考只有 247 板，超出就弃权。</p>
 <script>
 (async () => {
   try {
     const raw = await eda.sys_Storage.getExtensionUserConfig('proute_last_result');
     const r = JSON.parse(raw);
     const ood = r.ood && r.ood.ood;
-    /* 四态文案: 判定句先行, p 落在区间轴哪一区一眼看懂 (q=0.6734, 弃权带 0.33-0.67) */
+    /* 四态文案: 判定句先行, p 落在区间轴哪一区一眼看懂 (q=0.6879, 弃权带 0.31-0.69) */
     const STATES = {
       pass:    { chip: '预测集 {1}',   head: '大概率能布通。直接跑快速档。', sub: '失败再用高努力。' },
       revise:  { chip: '预测集 {0}',   head: '大概率布不通。先改布局。',     sub: '不改就直接用高努力。' },

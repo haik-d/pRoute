@@ -174,7 +174,7 @@ function structFeatures(board) {
   return { features: f, hotspot, rudy64: [...rudy], cap, extent: { x0, x1, y0, y1 }, boundary_effective: boundary };
 }
 
-const Q = 0.6734; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.870(名义0.90), 20次重复中位0.903
+const Q = 0.6879; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.883(名义0.90), 20次重复中位0.897, 弃权26.4%
 const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
   : (typeof require !== 'undefined' ? require('./ood.js') : null);
 function oodAssess(features, board) {
@@ -235,6 +235,6 @@ function predict(board, model) {
   return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
            components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
            hotspot, rudy64, cap, extent, boundary_effective, features, ood, rule_features: ruleFeatures(board),
-           conformal_coverage_test: 0.870, conformal_coverage_median20: 0.903 };
+           conformal_coverage_test: 0.883, conformal_coverage_median20: 0.897 };
 }
 if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };

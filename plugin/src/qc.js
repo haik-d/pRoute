@@ -17,8 +17,8 @@ function qcContract(mode) {
     uncalibrated_fields: ['findings[kind=congestion_hotspot_uncalibrated]', 'rule_score'],
     abstain_semantics: 'verdict=abstain 时 p/rule_score 仅供参考, 调用方不得据此放行或否决',
     null_semantics: 'mode=rule 时 p_fast_success/conformal_set 为 null(规则分数不是概率)',
-    model: { kind: 'gbm_struct44', train_n: 462, cal_n: 228, test_n: 231, test_auc: 0.839,
-             a_tier_auc: 0.805, q: 0.6734, coverage_test: 0.870, coverage_median20: 0.903, ood_reference_n: 247 },
+    model: { kind: 'gbm_struct44', train_n: 462, cal_n: 228, test_n: 231, test_auc: 0.851,
+             a_tier_auc: 0.828, q: 0.6879, coverage_test: 0.883, coverage_median20: 0.897, ood_reference_n: 247 },
     rule: { kind: 'hand3_rankavg', features: HAND_FEATURES, test231_auc: 0.807, calibrated: false,
             bands: { 'pass>=': 0.66, 'revise<=': 0.33, else: 'abstain' },
             note: '组合事后选定有选择偏差; 分数经 247 板参考分布近似 CDF 映射, 非概率' } };
@@ -113,7 +113,7 @@ function qcAnnotate(board, r, opts) {
       action: `疏散 ${h.components.slice(0, 4).join(',')} 周边器件或给穿越网络留通道` });
   });
   const verdict = (r.ood && r.ood.ood) ? 'abstain'
-    : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : 'revise'));
+    : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : (pset === '{0}' ? 'revise' : 'abstain')));
   const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
   return {
     schema: 'proute-qc/1', contract: qcContract(mode), mode, abstain: verdict === 'abstain',
@@ -122,14 +122,14 @@ function qcAnnotate(board, r, opts) {
                +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
     components: r.components, pins: r.pins,
     p_fast_success: mode === 'rule' ? null : +p.toFixed(3),
-    conformal_set: mode === 'rule' ? null : pset, q: 0.6734,
+    conformal_set: mode === 'rule' ? null : pset, q: 0.6879,
     rule_score: score, rule_agreement: agreement,
-    coverage_test: 0.870, coverage_median20: 0.903,
+    coverage_test: 0.883, coverage_median20: 0.897,
     ood: r.ood, rule_features: rules, triage_advice: r.triage_advice,
     findings, verdict,
     next: { pass: '放行快速档布线', revise: '画板 AI 按 findings 修改后调 recheck',
             abstain: '交人工或直接高努力, p 仅供参考' }[verdict],
-    caliber: 'p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.839), 非嘉立创布通保证; 热点未校准只标位置',
+    caliber: 'p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.851), 非嘉立创布通保证; 热点未校准只标位置',
   };
 }
 

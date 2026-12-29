@@ -7,9 +7,9 @@ const { predict } = require('../src/predict.js');
 const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
 
 (async () => {
-  // 1) 与 Python CLI 同板同结果: jlc_entry.py examples/sample.dsn -> p=0.183 {0} (千板版)
+  // 1) 与 Python CLI 同板同结果: jlc_entry.py examples/sample.dsn -> p=0.067 {0} (千板版 rotate-fix 2026-12-29)
   const r = predict(board, model);
-  assert(Math.abs(r.p_fast_success - 0.1829) < 0.001, r.p_fast_success);
+  assert(Math.abs(r.p_fast_success - 0.0672) < 0.001, r.p_fast_success);
   assert.strictEqual(r.conformal_set, '{0}');
   assert.strictEqual(Object.keys(r.features).length, 44);
   console.log('predict ok p=', r.p_fast_success.toFixed(4), r.conformal_set);
@@ -56,7 +56,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   const bands = new Set(r.rudy64.map(v => v <= 0 ? 0 : v < .25*peak ? 1 : v < .5*peak ? 2 : v < .75*peak ? 3 : 4));
   assert(bands.size >= 3, 'heatmap bands ' + [...bands]);
   assert.strictEqual(iframeArgs[0], '/iframe/index.html');
-  console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.1829 差见 README)');
+  console.log('mock eda ok p=', r2.p_fast_success.toFixed(4), '(单网口径, 与多网样本 0.0672 差见 README)');
 
   // 4) 空板报错明说
   await assert.rejects(collectBoard({ pcb_PrimitiveComponent: { getAll: async () => [] } }), /没有器件/);
@@ -77,7 +77,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   const { registerQcApi } = require('../src/index.js');
   const ann = qcAnnotate(board, predict(board, model));
   assert.strictEqual(ann.schema, 'proute-qc/1');
-  assert.strictEqual(ann.verdict, 'revise'); // p=0.183 {0}
+  assert.strictEqual(ann.verdict, 'revise'); // p=0.067 {0}
   assert(ann.findings.some(f => f.id === 'low_p'));
   assert(ann.findings.some(f => f.kind === 'congestion_hotspot_uncalibrated'));
   const re = qcRecheck(ann, board, predict(board, model));
@@ -106,7 +106,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert.strictEqual(rule.verdict, 'revise');
   assert.deepStrictEqual(rule.contract.calibrated_fields, []);
   const both = qcAnnotate(board, r, { mode: 'both' });
-  assert.strictEqual(both.rule_agreement, 'agree'); assert.strictEqual(both.p_fast_success, 0.183);
+  assert.strictEqual(both.rule_agreement, 'agree'); assert.strictEqual(both.p_fast_success, 0.067);
   assert.strictEqual(qcRecheck(rule, board, r).rule_score_delta, 0);
   assert.throws(() => qcAnnotate(board, r, { mode: 'x' }), /mode/);
   console.log('qc contract/rule-mode ok rule_score=', rule.rule_score);
@@ -133,7 +133,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   console.log('heatmap markers ok');
 })().catch(e => { console.error(e); process.exit(1); });
 
-// 10) 黑色 C UI 回归: 四态判定句 + 弃权带位置(q=0.6734) + 大 p 随判定变色
+// 10) 黑色 C UI 回归: 四态判定句 + 弃权带位置(q=0.6879) + 大 p 随判定变色
 (async () => {
   const fs = require('fs'), path = require('path');
   const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');

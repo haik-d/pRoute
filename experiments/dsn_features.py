@@ -95,10 +95,11 @@ def parse_board(path):
     if lib:
         for img in children(lib, "image"):
             pins, xs, ys = {}, [], []
-            for pin in children(img, "pin"):  # pin padstack pin_id x y [rot]
-                v = nums(pin, 3)
-                if len(v) >= 2 and len(pin) > 2:
-                    pins[str(pin[2])] = (v[0], v[1]); xs.append(v[0]); ys.append(v[1])
+            for pin in children(img, "pin"):  # pin padstack [(rotate a)] pin_id x y [rot]
+                toks = [t for t in pin[2:] if not isinstance(t, list)]
+                v = [fnum(t) for t in toks[1:3]]
+                if len(toks) >= 3 and None not in v:
+                    pins[str(toks[0])] = (v[0], v[1]); xs.append(v[0]); ys.append(v[1])
             for ol in children(img, "outline"):
                 p = child(ol, "path")
                 if p:
