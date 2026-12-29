@@ -1,0 +1,399 @@
+{
+ "schema": "proute-multivendor-compat/1",
+ "date": "2026-12-29",
+ "proute_version": "qc_agent.py proute-qc/1 千板版 AUC0.851 q0.6879",
+ "sample": "examples/sample.dsn 24器件 60x40mm",
+ "command": "python3 qc_agent.py annotate examples/sample.dsn -> 模型按 findings 给移位 JSON -> apply_moves 确定性应用 -> annotate_board 复检",
+ "pass_criterion": "HTTP200 且 JSON 数组可解析且 >=1 移位应用且复检完成; p 涨跌只记录不作通过条件",
+ "before": {
+  "p_fast_success": 0.067,
+  "conformal_set": "{0}",
+  "verdict": "revise"
+ },
+ "results": [
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash-free",
+   "cost_tier": "free",
+   "http_status": "200",
+   "seconds": 10.0,
+   "usage": {
+    "completion_tokens": 1500,
+    "prompt_tokens": 775,
+    "total_tokens": 2275,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1500
+    }
+   },
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析",
+   "raw_excerpt": ""
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash-free",
+   "cost_tier": "free",
+   "http_status": "200",
+   "seconds": 24.4,
+   "usage": {
+    "completion_tokens": 4000,
+    "prompt_tokens": 775,
+    "total_tokens": 4775,
+    "prompt_tokens_details": {
+     "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4000
+    }
+   },
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析",
+   "raw_excerpt": ""
+  },
+  {
+   "vendor": "智谱 GLM",
+   "model": "glm-5.3-flash-free",
+   "cost_tier": "free",
+   "http_status": "200",
+   "seconds": 21.7,
+   "usage": {
+    "prompt_tokens": 756,
+    "total_tokens": 4756,
+    "completion_tokens": 4000,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "reasoning_tokens": 4000,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4000
+    }
+   },
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析",
+   "raw_excerpt": ""
+  },
+  {
+   "vendor": "Google",
+   "model": "gemini-4-hydrogen-free",
+   "cost_tier": "free",
+   "http_status": "200",
+   "seconds": 13.8,
+   "usage": {
+    "prompt_tokens": 838,
+    "completion_tokens": 2886,
+    "total_tokens": 3724,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2647
+    }
+   },
+   "moves_proposed": 8,
+   "moves_applied": 8,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[\n  {\"comp\": \"U8\", \"dx_mm\": -1.2, \"dy_mm\": 1.8},\n  {\"comp\": \"U2\", \"dx_mm\": -1.0, \"dy_mm\": -1.2},\n  {\"comp\": \"U3\", \"dx_mm\": 1.5, \"dy_mm\": -1.5},\n  {\"comp\": \"U7\", \"dx_mm\": -1.8, \"dy_mm\": 0.0},\n  {\"comp\": \"U9\", \"dx_mm\": 2.0, \"dy_mm\": 0.5},\n  {\"comp\": \"U10\", \"dx_mm\": 1.0, \"dy_mm\": 0.0},\n  {\"comp\": \"U14\""
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "cost_tier": "paid",
+   "http_status": "200",
+   "seconds": 15.0,
+   "usage": {
+    "prompt_tokens": 963,
+    "completion_tokens": 2558,
+    "total_tokens": 3521
+   },
+   "moves_proposed": 7,
+   "moves_applied": 7,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[{\"comp\":\"U8\",\"dx_mm\":-1.5,\"dy_mm\":1.8},{\"comp\":\"U14\",\"dx_mm\":1.2,\"dy_mm\":2.0},{\"comp\":\"U9\",\"dx_mm\":1.0,\"dy_mm\":-0.6},{\"comp\":\"U2\",\"dx_mm\":-0.8,\"dy_mm\":-1.0},{\"comp\":\"U15\",\"dx_mm\":1.2,\"dy_mm\":1.2},{\"comp\":\"U7\",\"dx_mm\":-0.8,\"dy_mm\":0.6},{\"comp\":\"U10\",\"dx_mm\":0.8,\"dy_mm\":-0.8}]"
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-5.4-mini",
+   "cost_tier": "paid-low",
+   "http_status": "400",
+   "seconds": 1.1,
+   "usage": {},
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "http 400",
+   "raw_excerpt": "{\"error\":{\"message\":\"当前路由暂无可用渠道，请切换为精品路由或稍后重试。\",\"type\":\"routing_strategy_resource_unavailable\",\"code\":400,\"details\":{\"model\":\"gpt-5.4-mini\",\"routing_strategy\":\"low_price\",\"recommended_fold\":\"6.0\",\"settings_url\":null}},\"trace_id\":\"fac7ee19-85f3-41d4-8d58-c4f121f19a8e\",\"request_id\":\"806be82b-6bbd-4921"
+  },
+  {
+   "vendor": "阿里 Qwen",
+   "model": "qwen3.7-flash",
+   "cost_tier": "paid-low",
+   "http_status": "200",
+   "seconds": 49.8,
+   "usage": {
+    "prompt_tokens": 806,
+    "total_tokens": 5285,
+    "completion_tokens": 4479,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 806
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4319,
+     "text_tokens": 4479
+    }
+   },
+   "moves_proposed": 8,
+   "moves_applied": 8,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.037,
+   "p_delta": -0.03,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[{\"comp\":\"U8\",\"dx_mm\":0.0,\"dy_mm\":-5.0},{\"comp\":\"U7\",\"dx_mm\":-2.5,\"dy_mm\":0.0},{\"comp\":\"U9\",\"dx_mm\":4.0,\"dy_mm\":0.0},{\"comp\":\"U2\",\"dx_mm\":0.0,\"dy_mm\":-2.0},{\"comp\":\"U14\",\"dx_mm\":0.0,\"dy_mm\":5.0},{\"comp\":\"U3\",\"dx_mm\":2.0,\"dy_mm\":-1.0},{\"comp\":\"U10\",\"dx_mm\":3.0,\"dy_mm\":0.0},{\"comp\":\"U11\",\"dx_mm\":2.0,\""
+  },
+  {
+   "vendor": "字节豆包",
+   "model": "doubao-seed-2.1-lite",
+   "cost_tier": "paid-low",
+   "http_status": "200",
+   "seconds": 89.7,
+   "usage": {
+    "completion_tokens": 6426,
+    "prompt_tokens": 857,
+    "total_tokens": 7283,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6304
+    }
+   },
+   "moves_proposed": 6,
+   "moves_applied": 6,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[{\"comp\":\"U8\",\"dx_mm\":-2.0,\"dy_mm\":4.0},{\"comp\":\"U9\",\"dx_mm\":3.0,\"dy_mm\":0},{\"comp\":\"U14\",\"dx_mm\":0,\"dy_mm\":3.0},{\"comp\":\"U7\",\"dx_mm\":-2.0,\"dy_mm\":0},{\"comp\":\"U15\",\"dx_mm\":2.0,\"dy_mm\":0},{\"comp\":\"U13\",\"dx_mm\":0,\"dy_mm\":2.0}]"
+  },
+  {
+   "vendor": "MiniMax",
+   "model": "minimax-m3.1-flash",
+   "cost_tier": "paid-low",
+   "http_status": "200",
+   "seconds": 71.3,
+   "usage": {
+    "prompt_tokens": 1377,
+    "completion_tokens": 496,
+    "total_tokens": 1873,
+    "prompt_tokens_details": {
+     "cached_tokens": 608
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 431
+    }
+   },
+   "moves_proposed": 3,
+   "moves_applied": 3,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[{\"comp\":\"U8\",\"dx_mm\":3.0,\"dy_mm\":-2.5},{\"comp\":\"U9\",\"dx_mm\":1.5,\"dy_mm\":-0.5},{\"comp\":\"U14\",\"dx_mm\":-0.5,\"dy_mm\":1.5}]"
+  },
+  {
+   "vendor": "xAI",
+   "model": "grok-4.6",
+   "cost_tier": "paid",
+   "http_status": "200",
+   "seconds": 85.9,
+   "usage": {
+    "prompt_tokens": 3947,
+    "completion_tokens": 6592,
+    "total_tokens": 10539,
+    "prompt_tokens_details": {
+     "cached_tokens": 3072
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6450
+    }
+   },
+   "moves_proposed": 6,
+   "moves_applied": 6,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "[{\"comp\":\"U8\",\"dx_mm\":-3.0,\"dy_mm\":1.5},{\"comp\":\"U2\",\"dx_mm\":-2.0,\"dy_mm\":-2.0},{\"comp\":\"U7\",\"dx_mm\":-2.5,\"dy_mm\":0.0},{\"comp\":\"U9\",\"dx_mm\":3.5,\"dy_mm\":0.0},{\"comp\":\"U14\",\"dx_mm\":0.0,\"dy_mm\":3.0},{\"comp\":\"U20\",\"dx_mm\":0.0,\"dy_mm\":3.0}]"
+  },
+  {
+   "vendor": "Moonshot Kimi",
+   "model": "kimi-k3",
+   "cost_tier": "paid",
+   "http_status": "200",
+   "seconds": 13.3,
+   "usage": {
+    "prompt_tokens": 1001,
+    "completion_tokens": 391,
+    "total_tokens": 1392,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 245,
+     "rejected_prediction_tokens": 0,
+     "cached_tokens": 0
+    },
+    "prompt_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "cached_tokens": 192
+    },
+    "prompt_cache_hit_tokens": 192,
+    "prompt_cache_miss_tokens": 809,
+    "cache_read_input_tokens": 192,
+    "cache_creation_input_tokens": 0,
+    "prompt_cache_write_tokens": 0,
+    "completion_thinking_tokens": 245,
+    "credit": 1.68,
+    "cached_tokens": 256
+   },
+   "moves_proposed": 5,
+   "moves_applied": 5,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": true,
+   "fail_reason": null,
+   "raw_excerpt": "```json\n[\n  {\"comp\": \"U8\", \"dx_mm\": -4.0, \"dy_mm\": 2.5},\n  {\"comp\": \"U7\", \"dx_mm\": -2.0, \"dy_mm\": 0.0},\n  {\"comp\": \"U2\", \"dx_mm\": 0.0, \"dy_mm\": -1.5},\n  {\"comp\": \"U14\", \"dx_mm\": -1.5, \"dy_mm\": 2.0},\n  {\"comp\": \"U9\", \"dx_mm\": 2.0, \"dy_mm\": 0.0}\n]\n```"
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-5.4",
+   "cost_tier": "paid",
+   "http_status": "400",
+   "seconds": 1.0,
+   "usage": {},
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "http 400",
+   "raw_excerpt": "{\"error\":{\"message\":\"当前路由暂无可用渠道，请切换为精品路由或稍后重试。\",\"type\":\"routing_strategy_resource_unavailable\",\"code\":400,\"details\":{\"model\":\"gpt-5.4\",\"routing_strategy\":\"low_price\",\"recommended_fold\":\"6.0\",\"settings_url\":null}},\"trace_id\":\"f1935bbe-792b-410e-b5ec-91406fb6ec5d\",\"request_id\":\"076d81d3-3f5d-42d6-a43f"
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-v4-flash",
+   "cost_tier": "paid-low",
+   "http_status": "?",
+   "seconds": 270.9,
+   "usage": {},
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "http ?",
+   "raw_excerpt": ""
+  },
+  {
+   "vendor": "智谱 GLM",
+   "model": "glm-5.3-flash",
+   "cost_tier": "paid-low",
+   "http_status": "200",
+   "seconds": 37.6,
+   "usage": {
+    "prompt_tokens": 756,
+    "total_tokens": 4756,
+    "completion_tokens": 4000,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "reasoning_tokens": 4000
+   },
+   "moves_proposed": 0,
+   "moves_applied": 0,
+   "moves_rejected": 0,
+   "p_before": 0.067,
+   "p_after": 0.067,
+   "p_delta": 0.0,
+   "verdict_before": "revise",
+   "verdict_after": "revise",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析",
+   "raw_excerpt": ""
+  }
+ ]
+}
