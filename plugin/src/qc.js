@@ -67,8 +67,10 @@ function qcAnnotate(board, r, opts) {
   const findings = [];
   if (r.ood && r.ood.ood) {
     pset = '{0,1}';
+    // 打包后 oodReasonText 与本文件同脚本; Node 测试时从 predict.js 取
+    const qcOodText = (typeof oodReasonText !== 'undefined') ? oodReasonText : require('./predict.js').oodReasonText;
     findings.push({ id: 'ood', severity: 'high', kind: 'out_of_distribution',
-      detail: r.ood.geometry_reason || '特征超出 OOD 参考分布(247板)',
+      detail: qcOodText(r.ood),
       action: 'abstain: 不做判定, 交人工或直接高努力布线' });
   }
   let agreement = null;

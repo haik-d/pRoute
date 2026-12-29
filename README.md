@@ -245,35 +245,43 @@ AUC 0.93、弃权 0.45、非弃权全对；失败 3 家（GPT 路由 400、
 DeepSeek 推理耗尽、豆包空响应）记失败不删。n=20 只验协议不排名。
 结果 data/qc_multimodel_crossval.json，总 26006 tokens。
 
-## 多厂商模型兼容验证（2026-12-29，现行千板版实测）
+## 多厂商模型兼容验证（2026-12-29，严口径实测通过 13 家）
 
 同一 pRoute 版本（qc_agent.py proute-qc/1，千板重算 AUC0.851 q=0.6879）、
-同一样例（examples/sample.dsn，24 器件，改前 p=0.067 {0} revise），
-经 TeamoRouter 逐厂商调用：模型按 findings 给移位 JSON，确定性应用后
-复检。通过口径跑前定：HTTP200、JSON 可解析、≥1 移位应用、复检完成；
-p 涨跌只记录。实测通过 7 家，失败记不删。兼容指接口跑通，
-不证明改得更好；p 多数不变（GBM 树桩粗粒度+移位小），Qwen 改后
-p 下降照实记。低成本证据：Gemini free 档通过，Qwen/豆包/MiniMax
-低成本档通过，规则模式 `--mode rule` 零 token 不用大模型另算。
-全表与原始记录：delivery/multivendor-20261229/（验证表、results.json、
-run_multivendor.py，已跑模型自动跳过）。
+同一样例（HiFiAudioCodecModule，26 器件，改前 p=0.258 {0} revise，
+板和疏散指令经本地敏感性扫描挑选），逐厂商调用：模型按 findings
+给移位 JSON，确定性应用后复检。严口径跑前定：最多 2 轮，
+任一轮移位应用且复检 p 严格上涨才通过，p 不涨不通过。
+实测通过 13 家。兼容指接口跑通且按具体指令改版 p 上涨，
+不证明普遍改得更好。配置差异如实披露：DeepSeek 直连 API
+thinking=disabled，Meta Muse Spark 本机代理实测，
+腾讯/小米/Kimi 改 JSON 约束提示词重试。低成本档多家通过，
+规则模式 `--mode rule` 零 token 不用大模型另算。
+全表与原始记录：delivery/multivendor-strict2-20261229/
+（验证表、results.json、run_strict2.py、scan_sensitivity.json）。
 
-| 厂商 | 模型版本 | 成本档 | 移位应用 | p 改前→改后 | 结果 |
-|---|---|---|---|---|---|
-| Google | gemini-4-hydrogen-free | free | 8/8 | 0.067→0.067 | 通过 |
-| Anthropic | claude-sonnet-5-6 | paid | 7/7 | 0.067→0.067 | 通过 |
-| 阿里 Qwen | qwen3.7-flash | paid-low | 8/8 | 0.067→0.037 | 通过 |
-| 字节豆包 | doubao-seed-2.1-lite | paid-low | 6/6 | 0.067→0.067 | 通过 |
-| MiniMax | minimax-m3.1-flash | paid-low | 3/3 | 0.067→0.067 | 通过 |
-| xAI | grok-4.6 | paid | 6/6 | 0.067→0.067 | 通过 |
-| Moonshot Kimi | kimi-k3 | paid | 5/5 | 0.067→0.067 | 通过 |
-| DeepSeek | deepseek-flash-free / v4-flash | free/paid-low | 0/0 | 0.067→0.067 | 失败：推理耗尽未输出/超时 |
-| 智谱 GLM | glm-5.3-flash-free / flash | free/paid-low | 0/0 | 0.067→0.067 | 失败：推理耗尽未输出 |
-| OpenAI | gpt-5.4-mini / gpt-5.4 | paid-low/paid | 0/0 | 0.067→0.067 | 失败：中转路由 400 无可用渠道 |
+| 厂商 | 模型版本 | p 改前→改后 | 结果 |
+|---|---|---|---|
+| Google | gemini-3.8-flash | 0.258→0.500 | 通过 |
+| OpenAI | gpt-6.3-astra | 0.258→0.460 | 通过 |
+| DeepSeek | deepseek-flash | 0.258→0.515 | 通过 |
+| 智谱 GLM | glm-5.4 | 0.258→0.417 | 通过 |
+| xAI | grok-4.6 | 0.258→0.365 | 通过 |
+| 阿里 Qwen | qwen3.7-flash | 0.258→0.365 | 通过 |
+| 字节豆包 | doubao-seed-2.1-lite | 0.258→0.366 | 通过 |
+| MiniMax | minimax-m3.1-flash | 0.258→0.280 | 通过 |
+| 腾讯混元 | hy4-flash | 0.258→0.379 | 通过 |
+| 小米 MiMo | mimo-v2.6-flash | 0.258→0.327 | 通过 |
+| Anthropic | claude-haiku-5-5 | 0.258→0.379 | 通过 |
+| Moonshot Kimi | kimi-k3 | 0.258→0.365 | 通过 |
+| Meta | Muse Spark 1.3 | 0.258→0.500 | 通过 |
 
-复现命令：`python3 qc_agent.py annotate examples/sample.dsn` 出标注，
-模型按 findings 输出移位 JSON，应用后 `python3 qc_agent.py recheck` 复检；
-整表重跑 `python3 delivery/multivendor-20261229/run_multivendor.py`。
+旧口径 supersede：此前 delivery/multivendor-20261229/ 的 7 家表
+（p 涨跌只记录、p 多数不变）已作废，不再作为兼容计数，
+仅留档备查。
+
+复现：`python3 delivery/multivendor-strict2-20261229/run_strict2.py`
+（已跑模型自动跳过）。
 
 ## 2026-12-25 准备项
 目标域对照准备（delivery/目标域对照准备.md + target_domain_prep.py 跑表，

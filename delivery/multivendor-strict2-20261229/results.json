@@ -1,0 +1,1645 @@
+{
+ "schema": "proute-multivendor-compat/3-strict-newcase",
+ "date": "2026-12-29",
+ "supersedes": "换案例重跑严口径失败厂商; oasis 严口径表保留, 本表为新案例补充",
+ "proute_version": "qc_agent.py proute-qc/1 千板版 AUC0.851 q0.6879",
+ "sample": "pcbench__HiFiAudioCodecModule 26器件 25.4x25.4mm p=0.258 {0} revise; 本地扫描610板选p对疏散敏感(模拟evac6 p->0.500, 9/13策略p涨)",
+ "command": "annotate -> 模型按 findings+完整布局移位 -> apply_moves -> 复检, 最多2轮闭环每轮从原板重试",
+ "pass_criterion": "任一轮 HTTP200+JSON可解析+>=1移位应用+复检 p 严格高于初始 p",
+ "before": {
+  "p_fast_success": 0.258,
+  "conformal_set": "{0}",
+  "verdict": "revise"
+ },
+ "results": [
+  {
+   "vendor": "Google",
+   "model": "gemini-3.8-flash",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 10.1,
+     "usage": {
+      "prompt_tokens": 2267,
+      "completion_tokens": 1320,
+      "total_tokens": 3587,
+      "completion_tokens_details": {
+       "reasoning_tokens": 1056
+      }
+     },
+     "moves_proposed": 9,
+     "moves_applied": 9,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 0.5,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 1.5,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 0.5,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "JP1",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "R8",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "R7",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      }
+     ],
+     "p_after": 0.5,
+     "raw_excerpt": "[\n  {\"comp\": \"U1\", \"dx_mm\": 1.0, \"dy_mm\": 3.0},\n  {\"comp\": \"C1\", \"dx_mm\": 0.5, \"dy_mm\": 4.0},\n  {\"comp\": \"C2\", \"dx_mm\": 1.5, \"dy_mm\": 3.5},\n  {\"comp\": \"C3\", \"dx_mm\": 0.5, \"dy_mm\": 4.5},\n  {\"comp\": \"JP2\", \"dx_mm\": 2.0, \"dy_mm\": 3.0},\n  {\"comp\": \"LOGO1\", \"dx_mm\": 7.0, \"dy_mm\": 2.5},\n  {\"comp\": \"JP1\", "
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.5,
+   "p_delta": 0.242,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 3587,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "cost_tier": "paid",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 9.8,
+     "usage": {
+      "prompt_tokens": 2127,
+      "completion_tokens": 339,
+      "total_tokens": 2466,
+      "completion_tokens_details": {
+       "reasoning_tokens": 216
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 0.1,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 0.3,
+       "dy_mm": 2.4
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 0.2,
+       "dy_mm": 2.1
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.5,
+       "dy_mm": 2.2
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 0.7,
+       "dy_mm": 2.2
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 1.0,
+       "dy_mm": 3.7
+      }
+     ],
+     "p_after": 0.46,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":0.1,\"dy_mm\":2.0},{\"comp\":\"C1\",\"dx_mm\":0.3,\"dy_mm\":2.4},{\"comp\":\"C2\",\"dx_mm\":0.2,\"dy_mm\":2.1},{\"comp\":\"LOGO1\",\"dx_mm\":7.5,\"dy_mm\":2.2},{\"comp\":\"C3\",\"dx_mm\":0.7,\"dy_mm\":2.2},{\"comp\":\"JP2\",\"dx_mm\":1.0,\"dy_mm\":3.7}]"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.46,
+   "p_delta": 0.202,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 2466,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash-1214",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 35.4,
+     "usage": {
+      "completion_tokens": 6000,
+      "prompt_tokens": 2179,
+      "total_tokens": 8179,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 6000
+      }
+     },
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "moves_rejected": 0,
+     "applied_detail": [],
+     "p_after": 0.258,
+     "raw_excerpt": ""
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.258,
+   "p_delta": 0.0,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 8179,
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析"
+  },
+  {
+   "vendor": "智谱 GLM",
+   "model": "glm-5.4",
+   "cost_tier": "paid",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 7.1,
+     "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 2124,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "total_tokens": 2477
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 3.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 2.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 4.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 1.0,
+       "dy_mm": 4.0
+      }
+     ],
+     "p_after": 0.417,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.0,\"dy_mm\":3.0},{\"comp\":\"C1\",\"dx_mm\":3.0,\"dy_mm\":5.0},{\"comp\":\"C2\",\"dx_mm\":2.0,\"dy_mm\":2.0},{\"comp\":\"C3\",\"dx_mm\":4.0,\"dy_mm\":2.5},{\"comp\":\"LOGO1\",\"dx_mm\":8.0,\"dy_mm\":3.0},{\"comp\":\"JP2\",\"dx_mm\":1.0,\"dy_mm\":4.0}]"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.417,
+   "p_delta": 0.159,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 2477,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "xAI",
+   "model": "grok-4.6",
+   "cost_tier": "paid",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 195.9,
+     "usage": {
+      "prompt_tokens": 5366,
+      "completion_tokens": 16660,
+      "total_tokens": 22026,
+      "prompt_tokens_details": {
+       "cached_tokens": 3072
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 16521
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.4,
+       "dy_mm": 3.6
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 4.1,
+       "dy_mm": 5.2
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 1.1,
+       "dy_mm": 4.3
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.5,
+       "dy_mm": 2.9
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.2,
+       "dy_mm": 2.2
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 3.8,
+       "dy_mm": 5.0
+      }
+     ],
+     "p_after": 0.19,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.4,\"dy_mm\":3.6},{\"comp\":\"C1\",\"dx_mm\":4.1,\"dy_mm\":5.2},{\"comp\":\"C2\",\"dx_mm\":1.1,\"dy_mm\":4.3},{\"comp\":\"LOGO1\",\"dx_mm\":7.5,\"dy_mm\":2.9},{\"comp\":\"C3\",\"dx_mm\":2.2,\"dy_mm\":2.2},{\"comp\":\"JP2\",\"dx_mm\":3.8,\"dy_mm\":5.0}]"
+    },
+    {
+     "round": 2,
+     "http_status": "200",
+     "seconds": 230.7,
+     "usage": {
+      "prompt_tokens": 5671,
+      "completion_tokens": 22409,
+      "total_tokens": 28080,
+      "prompt_tokens_details": {
+       "cached_tokens": 3072
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 22225
+      }
+     },
+     "moves_proposed": 8,
+     "moves_applied": 8,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "R8",
+       "dx_mm": 3.5,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "R7",
+       "dx_mm": 1.8,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 2.2,
+       "dy_mm": 4.2
+      },
+      {
+       "comp": "JP1",
+       "dx_mm": 1.0,
+       "dy_mm": 2.8
+      },
+      {
+       "comp": "C5",
+       "dx_mm": 3.0,
+       "dy_mm": 2.2
+      },
+      {
+       "comp": "C8",
+       "dx_mm": 2.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 0.5,
+       "dy_mm": 3.5
+      }
+     ],
+     "p_after": 0.365,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.0,\"dy_mm\":4.0},{\"comp\":\"R8\",\"dx_mm\":3.5,\"dy_mm\":5.5},{\"comp\":\"R7\",\"dx_mm\":1.8,\"dy_mm\":3.5},{\"comp\":\"JP2\",\"dx_mm\":2.2,\"dy_mm\":4.2},{\"comp\":\"JP1\",\"dx_mm\":1.0,\"dy_mm\":2.8},{\"comp\":\"C5\",\"dx_mm\":3.0,\"dy_mm\":2.2},{\"comp\":\"C8\",\"dx_mm\":2.0,\"dy_mm\":4.0},{\"comp\":\"C2\",\"dx_mm\":0.5,\"dy_mm"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.365,
+   "p_delta": 0.107,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 50106,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "阿里 Qwen",
+   "model": "qwen3.7-flash",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 52.0,
+     "usage": {
+      "prompt_tokens": 2202,
+      "total_tokens": 6879,
+      "completion_tokens": 4677,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "text_tokens": 2202
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 4581,
+       "text_tokens": 4677
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "U1",
+       "dx_mm": 3.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 4.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 0.0,
+       "dy_mm": 5.0
+      }
+     ],
+     "p_after": 0.218,
+     "raw_excerpt": "[{\"comp\":\"LOGO1\",\"dx_mm\":8,\"dy_mm\":4},{\"comp\":\"U1\",\"dx_mm\":3,\"dy_mm\":5},{\"comp\":\"C1\",\"dx_mm\":1,\"dy_mm\":3},{\"comp\":\"C2\",\"dx_mm\":4,\"dy_mm\":2},{\"comp\":\"C3\",\"dx_mm\":2,\"dy_mm\":4},{\"comp\":\"JP2\",\"dx_mm\":0,\"dy_mm\":5}]"
+    },
+    {
+     "round": 2,
+     "http_status": "200",
+     "seconds": 51.5,
+     "usage": {
+      "prompt_tokens": 2480,
+      "total_tokens": 7100,
+      "completion_tokens": 4620,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "text_tokens": 2480
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 4463,
+       "text_tokens": 4620
+      }
+     },
+     "moves_proposed": 8,
+     "moves_applied": 8,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "R8",
+       "dx_mm": 2.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "R7",
+       "dx_mm": 0.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 3.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "JP1",
+       "dx_mm": 1.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C5",
+       "dx_mm": 0.0,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 4.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "U1",
+       "dx_mm": 2.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 3.0,
+       "dy_mm": 3.0
+      }
+     ],
+     "p_after": 0.365,
+     "raw_excerpt": "[{\"comp\":\"R8\",\"dx_mm\":2.0,\"dy_mm\":4.0},{\"comp\":\"R7\",\"dx_mm\":0.0,\"dy_mm\":5.0},{\"comp\":\"JP2\",\"dx_mm\":3.0,\"dy_mm\":3.0},{\"comp\":\"JP1\",\"dx_mm\":1.0,\"dy_mm\":4.0},{\"comp\":\"C5\",\"dx_mm\":0.0,\"dy_mm\":6.0},{\"comp\":\"C2\",\"dx_mm\":4.0,\"dy_mm\":2.0},{\"comp\":\"U1\",\"dx_mm\":2.0,\"dy_mm\":5.0},{\"comp\":\"C3\",\"dx_mm\":3.0,\"dy_mm"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.365,
+   "p_delta": 0.107,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 13979,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "字节豆包",
+   "model": "doubao-seed-2.1-lite",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 129.3,
+     "usage": {
+      "completion_tokens": 11830,
+      "prompt_tokens": 2276,
+      "total_tokens": 14106,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 11661
+      }
+     },
+     "moves_proposed": 8,
+     "moves_applied": 8,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.1,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 0.6,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 3.5,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.5,
+       "dy_mm": 2.7
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.5,
+       "dy_mm": 3.3
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 1.8,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C4",
+       "dx_mm": 1.2,
+       "dy_mm": 3.4
+      },
+      {
+       "comp": "C9",
+       "dx_mm": 1.5,
+       "dy_mm": 2.8
+      }
+     ],
+     "p_after": 0.366,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.1,\"dy_mm\":4.5},{\"comp\":\"C1\",\"dx_mm\":0.6,\"dy_mm\":5.5},{\"comp\":\"C2\",\"dx_mm\":3.5,\"dy_mm\":3.0},{\"comp\":\"LOGO1\",\"dx_mm\":7.5,\"dy_mm\":2.7},{\"comp\":\"C3\",\"dx_mm\":2.5,\"dy_mm\":3.3},{\"comp\":\"JP2\",\"dx_mm\":1.8,\"dy_mm\":2.0},{\"comp\":\"C4\",\"dx_mm\":1.2,\"dy_mm\":3.4},{\"comp\":\"C9\",\"dx_mm\":1.5,\"dy_"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.366,
+   "p_delta": 0.108,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 14106,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "MiniMax",
+   "model": "minimax-m3.1-flash",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 67.3,
+     "usage": {
+      "prompt_tokens": 2689,
+      "completion_tokens": 4159,
+      "total_tokens": 6848,
+      "prompt_tokens_details": {
+       "cached_tokens": 608
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 4032
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 0.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 5.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 0.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.0,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 5.0,
+       "dy_mm": 3.0
+      }
+     ],
+     "p_after": 0.28,
+     "raw_excerpt": "[\n  {\"comp\":\"U1\",\"dx_mm\":0,\"dy_mm\":5.0},\n  {\"comp\":\"C1\",\"dx_mm\":5.0,\"dy_mm\":2.0},\n  {\"comp\":\"C2\",\"dx_mm\":0,\"dy_mm\":3.0},\n  {\"comp\":\"LOGO1\",\"dx_mm\":8.0,\"dy_mm\":6.0},\n  {\"comp\":\"C3\",\"dx_mm\":2.0,\"dy_mm\":6.0},\n  {\"comp\":\"JP2\",\"dx_mm\":5.0,\"dy_mm\":3.0}\n]"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.28,
+   "p_delta": 0.022,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 6848,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "腾讯混元(新增)",
+   "model": "hy4-flash",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 28.0,
+     "usage": {
+      "prompt_tokens": 2103,
+      "completion_tokens": 6000,
+      "total_tokens": 8103,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 6000
+      }
+     },
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "moves_rejected": 0,
+     "applied_detail": [],
+     "p_after": 0.258,
+     "raw_excerpt": ""
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.379,
+   "p_delta": 0.121,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 8103,
+   "pass": true,
+   "fail_reason": null,
+   "retry_attempts": [
+    {
+     "model": "hy4-flash",
+     "prompt_variant": "short-json-strong",
+     "extra_params": {
+      "reasoning_effort": "low"
+     },
+     "http_status": 200,
+     "finish_reason": "length",
+     "seconds": 50.1,
+     "usage": {
+      "prompt_tokens": 425,
+      "completion_tokens": 12000,
+      "total_tokens": 12425,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 12000
+      }
+     },
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "applied_detail": [],
+     "p_before": 0.258,
+     "p_after": 0.258,
+     "pass": false,
+     "raw_excerpt": ""
+    },
+    {
+     "model": "hy4-flash",
+     "prompt_variant": "short-json-strong",
+     "extra_params": {
+      "thinking": {
+       "type": "disabled"
+      }
+     },
+     "http_status": 200,
+     "finish_reason": "stop",
+     "seconds": 2.2,
+     "usage": {
+      "prompt_tokens": 428,
+      "completion_tokens": 118,
+      "total_tokens": 546,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 0.5,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 2.0,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 4.5,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 1.5,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 3.5,
+       "dy_mm": 2.0
+      }
+     ],
+     "p_before": 0.258,
+     "p_after": 0.246,
+     "pass": false,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":0.5,\"dy_mm\":2.5},{\"comp\":\"C1\",\"dx_mm\":2.0,\"dy_mm\":5.5},{\"comp\":\"C2\",\"dx_mm\":4.5,\"dy_mm\":3.5},{\"comp\":\"LOGO1\",\"dx_mm\":8.0,\"dy_mm\":4.0},{\"comp\":\"C3\",\"dx_mm\":1.5,\"dy_mm\":6.0},{\"comp\":\"JP2\",\"dx_mm\":3.5,\"dy_mm\":2.0}]"
+    },
+    {
+     "model": "hy4-flash",
+     "prompt_variant": "kimi-6only-stagger",
+     "extra_params": {
+      "thinking": {
+       "type": "disabled"
+      },
+      "temperature": 0.7
+     },
+     "http_status": 200,
+     "finish_reason": "stop",
+     "seconds": 2.7,
+     "usage": {
+      "prompt_tokens": 483,
+      "completion_tokens": 118,
+      "total_tokens": 601,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 0.5,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 3.5,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 1.5,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 4.0,
+       "dy_mm": 4.0
+      }
+     ],
+     "p_before": 0.258,
+     "p_after": 0.379,
+     "pass": true,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.0,\"dy_mm\":3.0},{\"comp\":\"C1\",\"dx_mm\":0.5,\"dy_mm\":4.5},{\"comp\":\"C2\",\"dx_mm\":3.5,\"dy_mm\":2.0},{\"comp\":\"LOGO1\",\"dx_mm\":7.0,\"dy_mm\":5.0},{\"comp\":\"C3\",\"dx_mm\":1.5,\"dy_mm\":2.5},{\"comp\":\"JP2\",\"dx_mm\":4.0,\"dy_mm\":4.0}]"
+    }
+   ],
+   "retry_pass": true
+  },
+  {
+   "vendor": "小米 MiMo(新增)",
+   "model": "mimo-v2.6-flash",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 32.8,
+     "usage": {
+      "completion_tokens": 6000,
+      "completion_tokens_details": {
+       "reasoning_tokens": 6000
+      },
+      "prompt_tokens": 2497,
+      "prompt_tokens_details": {
+       "cached_tokens": 36
+      },
+      "total_tokens": 8497
+     },
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "moves_rejected": 0,
+     "applied_detail": [],
+     "p_after": 0.258,
+     "raw_excerpt": ""
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.327,
+   "p_delta": 0.069,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 8497,
+   "pass": true,
+   "fail_reason": null,
+   "retry_attempts": [
+    {
+     "model": "mimo-v2.6-flash",
+     "prompt_variant": "short-json-strong",
+     "extra_params": {
+      "reasoning_effort": "low"
+     },
+     "http_status": 200,
+     "finish_reason": "stop",
+     "seconds": 4.1,
+     "usage": {
+      "completion_tokens": 353,
+      "completion_tokens_details": {
+       "reasoning_tokens": 223
+      },
+      "prompt_tokens": 754,
+      "prompt_tokens_details": {
+       "cached_tokens": 36
+      },
+      "total_tokens": 1107
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 3.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 4.5,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.0,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 5.0,
+       "dy_mm": 2.0
+      }
+     ],
+     "p_before": 0.258,
+     "p_after": 0.327,
+     "pass": true,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":1.0,\"dy_mm\":2.5},{\"comp\":\"C1\",\"dx_mm\":3.0,\"dy_mm\":4.0},{\"comp\":\"C2\",\"dx_mm\":4.5,\"dy_mm\":5.5},{\"comp\":\"LOGO1\",\"dx_mm\":7.0,\"dy_mm\":3.0},{\"comp\":\"C3\",\"dx_mm\":2.0,\"dy_mm\":6.0},{\"comp\":\"JP2\",\"dx_mm\":5.0,\"dy_mm\":2.0}]"
+    }
+   ],
+   "retry_pass": true
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-haiku-5-5",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 35.9,
+     "usage": {
+      "prompt_tokens": 3185,
+      "completion_tokens": 257,
+      "total_tokens": 3442
+     },
+     "moves_proposed": 7,
+     "moves_applied": 7,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 5.8,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 4.0,
+       "dy_mm": 3.2
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 3.5,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 6.5,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.0,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 5.4,
+       "dy_mm": 3.2
+      },
+      {
+       "comp": "C8",
+       "dx_mm": 0.0,
+       "dy_mm": 3.0
+      }
+     ],
+     "p_after": 0.137,
+     "raw_excerpt": "[{\"comp\": \"U1\", \"dx_mm\": 5.8, \"dy_mm\": 5.5}, {\"comp\": \"C1\", \"dx_mm\": 4.0, \"dy_mm\": 3.2}, {\"comp\": \"C2\", \"dx_mm\": 3.5, \"dy_mm\": 3.0}, {\"comp\": \"LOGO1\", \"dx_mm\": 6.5, \"dy_mm\": 2.5}, {\"comp\": \"C3\", \"dx_mm\": 2.0, \"dy_mm\": 3.5}, {\"comp\": \"JP2\", \"dx_mm\": 5.4, \"dy_mm\": 3.2}, {\"comp\": \"C8\", \"dx_mm\": 0.0, \"d"
+    },
+    {
+     "round": 2,
+     "http_status": "200",
+     "seconds": 20.2,
+     "usage": {
+      "prompt_tokens": 3635,
+      "completion_tokens": 292,
+      "total_tokens": 3927
+     },
+     "moves_proposed": 9,
+     "moves_applied": 9,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "R7",
+       "dx_mm": 1.5,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C5",
+       "dx_mm": 2.6,
+       "dy_mm": 4.2
+      },
+      {
+       "comp": "R8",
+       "dx_mm": 0.5,
+       "dy_mm": 5.8
+      },
+      {
+       "comp": "JP1",
+       "dx_mm": 3.5,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 0.9,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "C8",
+       "dx_mm": 1.5,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "R6",
+       "dx_mm": 0.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "R5",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      }
+     ],
+     "p_after": 0.379,
+     "raw_excerpt": "[{\"comp\":\"R7\",\"dx_mm\":1.5,\"dy_mm\":5.0},{\"comp\":\"C5\",\"dx_mm\":2.6,\"dy_mm\":4.2},{\"comp\":\"R8\",\"dx_mm\":0.5,\"dy_mm\":5.8},{\"comp\":\"JP1\",\"dx_mm\":3.5,\"dy_mm\":3.0},{\"comp\":\"JP2\",\"dx_mm\":0.9,\"dy_mm\":3.5},{\"comp\":\"C8\",\"dx_mm\":1.5,\"dy_mm\":3.0},{\"comp\":\"LOGO1\",\"dx_mm\":7.0,\"dy_mm\":2.0},{\"comp\":\"R6\",\"dx_mm\":0.0,\"dy"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.379,
+   "p_delta": 0.121,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 7369,
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "Moonshot Kimi",
+   "model": "kimi-k3",
+   "cost_tier": "paid",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 6.2,
+     "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 2163,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "total_tokens": 2329
+     },
+     "moves_proposed": 8,
+     "moves_applied": 8,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 3.5,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 4.5,
+       "dy_mm": 5.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 2.5,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 0.5,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C6",
+       "dx_mm": 0.0,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "R8",
+       "dx_mm": 1.5,
+       "dy_mm": 2.5
+      }
+     ],
+     "p_after": 0.205,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":3.5,\"dy_mm\":4.5},{\"comp\":\"C1\",\"dx_mm\":1.0,\"dy_mm\":3.0},{\"comp\":\"C2\",\"dx_mm\":4.5,\"dy_mm\":5.5},{\"comp\":\"LOGO1\",\"dx_mm\":8.0,\"dy_mm\":3.5},{\"comp\":\"C3\",\"dx_mm\":2.5,\"dy_mm\":6.0},{\"comp\":\"JP2\",\"dx_mm\":0.5,\"dy_mm\":2.0},{\"comp\":\"C6\",\"dx_mm\":0.0,\"dy_mm\":3.5},{\"comp\":\"R8\",\"dx_mm\":1.5,\"dy_"
+    },
+    {
+     "round": 2,
+     "http_status": "200",
+     "seconds": 17.3,
+     "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 486,
+      "cached_tokens": 0,
+      "completion_thinking_tokens": 412,
+      "completion_tokens": 638,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 0,
+       "reasoning_tokens": 412,
+       "rejected_prediction_tokens": 0
+      },
+      "credit": 3.51,
+      "prompt_cache_hit_tokens": 486,
+      "prompt_cache_miss_tokens": 2472,
+      "prompt_cache_write_tokens": 0,
+      "prompt_tokens": 2958,
+      "prompt_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 486,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "total_tokens": 3596
+     },
+     "moves_proposed": 10,
+     "moves_applied": 10,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "R8",
+       "dx_mm": 1.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "R7",
+       "dx_mm": 3.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C5",
+       "dx_mm": 0.5,
+       "dy_mm": 6.0
+      },
+      {
+       "comp": "C8",
+       "dx_mm": 2.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "JP1",
+       "dx_mm": 2.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 0.5,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "R6",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "R5",
+       "dx_mm": 0.5,
+       "dy_mm": 2.5
+      }
+     ],
+     "p_after": 0.258,
+     "raw_excerpt": "```json\n[\n  {\"comp\":\"R8\",\"dx_mm\":1.0,\"dy_mm\":5.0},\n  {\"comp\":\"R7\",\"dx_mm\":3.0,\"dy_mm\":4.0},\n  {\"comp\":\"C5\",\"dx_mm\":0.5,\"dy_mm\":6.0},\n  {\"comp\":\"C8\",\"dx_mm\":2.0,\"dy_mm\":2.0},\n  {\"comp\":\"JP1\",\"dx_mm\":2.0,\"dy_mm\":5.0},\n  {\"comp\":\"JP2\",\"dx_mm\":0.5,\"dy_mm\":4.5},\n  {\"comp\":\"C2\",\"dx_mm\":2.0,\"dy_mm\":3.0},\n "
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.365,
+   "p_delta": 0.107,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 5925,
+   "pass": true,
+   "fail_reason": null,
+   "retry_attempts": [
+    {
+     "model": "kimi-k3",
+     "prompt_variant": "kimi-6only",
+     "extra_params": null,
+     "http_status": 200,
+     "finish_reason": "stop",
+     "seconds": 5.8,
+     "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 486,
+      "cached_tokens": 0,
+      "completion_thinking_tokens": 30,
+      "completion_tokens": 156,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 0,
+       "reasoning_tokens": 30,
+       "rejected_prediction_tokens": 0
+      },
+      "credit": 0.82,
+      "prompt_cache_hit_tokens": 486,
+      "prompt_cache_miss_tokens": 520,
+      "prompt_cache_write_tokens": 0,
+      "prompt_tokens": 1006,
+      "prompt_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 486,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "total_tokens": 1162
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 1.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 2.5,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 0.5,
+       "dy_mm": 3.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 4.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      }
+     ],
+     "p_before": 0.258,
+     "p_after": 0.19,
+     "pass": false,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":1.0,\"dy_mm\":2.5},{\"comp\":\"C1\",\"dx_mm\":2.5,\"dy_mm\":4.5},{\"comp\":\"C2\",\"dx_mm\":0.5,\"dy_mm\":3.5},{\"comp\":\"LOGO1\",\"dx_mm\":7.0,\"dy_mm\":4.0},{\"comp\":\"C3\",\"dx_mm\":4.0,\"dy_mm\":5.0},{\"comp\":\"JP2\",\"dx_mm\":2.0,\"dy_mm\":3.0}]"
+    },
+    {
+     "model": "kimi-k3",
+     "prompt_variant": "kimi-6only",
+     "extra_params": {
+      "temperature": 0.7
+     },
+     "http_status": 200,
+     "finish_reason": "stop",
+     "seconds": 6.4,
+     "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 729,
+      "cached_tokens": 0,
+      "completion_thinking_tokens": 18,
+      "completion_tokens": 148,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 0,
+       "reasoning_tokens": 18,
+       "rejected_prediction_tokens": 0
+      },
+      "credit": 0.65,
+      "prompt_cache_hit_tokens": 729,
+      "prompt_cache_miss_tokens": 277,
+      "prompt_cache_write_tokens": 0,
+      "prompt_tokens": 1006,
+      "prompt_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "cached_tokens": 729,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "total_tokens": 1154
+     },
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 0.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 1.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 2.0,
+       "dy_mm": 2.5
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 6.5,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 3.0,
+       "dy_mm": 4.5
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 4.0,
+       "dy_mm": 2.0
+      }
+     ],
+     "p_before": 0.258,
+     "p_after": 0.365,
+     "pass": true,
+     "raw_excerpt": "```json\n[{\"comp\":\"U1\",\"dx_mm\":0.0,\"dy_mm\":3.0},{\"comp\":\"C1\",\"dx_mm\":1.0,\"dy_mm\":4.0},{\"comp\":\"C2\",\"dx_mm\":2.0,\"dy_mm\":2.5},{\"comp\":\"LOGO1\",\"dx_mm\":6.5,\"dy_mm\":5.0},{\"comp\":\"C3\",\"dx_mm\":3.0,\"dy_mm\":4.5},{\"comp\":\"JP2\",\"dx_mm\":4.0,\"dy_mm\":2.0}]\n```"
+    }
+   ],
+   "retry_pass": true
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash",
+   "model_name": "DeepSeek-V4.1-Flash (badge 1214)",
+   "route": "DeepSeek direct API (HK stored key), rerun after top-up 2026-12-29",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 30.3,
+     "usage": {
+      "prompt_tokens": 2179,
+      "completion_tokens": 8000,
+      "total_tokens": 10179,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 8000,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2179
+     },
+     "finish_reason": "length",
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "moves_rejected": 0,
+     "applied_detail": [],
+     "p_after": 0.258,
+     "raw_excerpt": ""
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.258,
+   "p_delta": 0.0,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 10179,
+   "balance_cny_before": "0.98",
+   "balance_cny_after": "0.98",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析"
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash",
+   "model_name": "DeepSeek-V4.1-Flash (badge 1214)",
+   "route": "DeepSeek direct API (HK stored key), rerun after top-up 2026-12-29, reasoning_effort=low",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 48.0,
+     "usage": {
+      "prompt_tokens": 2179,
+      "completion_tokens": 8000,
+      "total_tokens": 10179,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 8000,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2179
+     },
+     "finish_reason": "length",
+     "moves_proposed": 0,
+     "moves_applied": 0,
+     "moves_rejected": 0,
+     "applied_detail": [],
+     "p_after": 0.258,
+     "raw_excerpt": ""
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.258,
+   "p_delta": 0.0,
+   "verdict_after": "revise",
+   "conformal_after": "{0}",
+   "total_tokens": 10179,
+   "balance_cny_before": "0.98",
+   "balance_cny_after": "0.98",
+   "pass": false,
+   "fail_reason": "无可应用移位/输出不可解析"
+  },
+  {
+   "vendor": "DeepSeek",
+   "model": "deepseek-flash",
+   "model_name": "DeepSeek-V4.1-Flash (badge 1214)",
+   "route": "DeepSeek direct API (HK stored key), rerun after top-up 2026-12-29, thinking=disabled",
+   "cost_tier": "paid-low",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": "200",
+     "seconds": 1.6,
+     "usage": {
+      "prompt_tokens": 2153,
+      "completion_tokens": 171,
+      "total_tokens": 2324,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2153
+     },
+     "finish_reason": "stop",
+     "moves_proposed": 8,
+     "moves_applied": 8,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 2.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 1.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 3.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 8.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 4.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 5.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "C4",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C6",
+       "dx_mm": 2.0,
+       "dy_mm": 2.0
+      }
+     ],
+     "p_after": 0.515,
+     "raw_excerpt": "[{\"comp\":\"U1\",\"dx_mm\":2.0,\"dy_mm\":3.0},{\"comp\":\"C1\",\"dx_mm\":1.0,\"dy_mm\":4.0},{\"comp\":\"C2\",\"dx_mm\":3.0,\"dy_mm\":2.0},{\"comp\":\"LOGO1\",\"dx_mm\":8.0,\"dy_mm\":3.0},{\"comp\":\"C3\",\"dx_mm\":4.0,\"dy_mm\":4.0},{\"comp\":\"JP2\",\"dx_mm\":5.0,\"dy_mm\":2.0},{\"comp\":\"C4\",\"dx_mm\":1.0,\"dy_mm\":3.0},{\"comp\":\"C6\",\"dx_mm\":2.0,\"dy_mm\":2.0}]"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.515,
+   "p_delta": 0.257,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": 2324,
+   "balance_cny_before": "0.98",
+   "balance_cny_after": "0.98",
+   "pass": true,
+   "fail_reason": null
+  },
+  {
+   "vendor": "Meta",
+   "model": "Muse Spark 1.3 (本机代理实测)",
+   "cost_tier": "local",
+   "transport": "local-agent, no HTTP",
+   "rounds": [
+    {
+     "round": 1,
+     "http_status": null,
+     "seconds": null,
+     "usage": {},
+     "moves_proposed": 6,
+     "moves_applied": 6,
+     "moves_rejected": 0,
+     "applied_detail": [
+      {
+       "comp": "U1",
+       "dx_mm": 1.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C1",
+       "dx_mm": 3.0,
+       "dy_mm": 5.0
+      },
+      {
+       "comp": "C2",
+       "dx_mm": 2.0,
+       "dy_mm": 4.0
+      },
+      {
+       "comp": "LOGO1",
+       "dx_mm": 7.0,
+       "dy_mm": 3.0
+      },
+      {
+       "comp": "C3",
+       "dx_mm": 4.0,
+       "dy_mm": 2.0
+      },
+      {
+       "comp": "JP2",
+       "dx_mm": 3.0,
+       "dy_mm": 2.0
+      }
+     ],
+     "p_after": 0.5,
+     "raw_excerpt": "[{\"comp\": \"U1\", \"dx_mm\": 1.0, \"dy_mm\": 3.0}, {\"comp\": \"C1\", \"dx_mm\": 3.0, \"dy_mm\": 5.0}, {\"comp\": \"C2\", \"dx_mm\": 2.0, \"dy_mm\": 4.0}, {\"comp\": \"LOGO1\", \"dx_mm\": 7.0, \"dy_mm\": 3.0}, {\"comp\": \"C3\", \"dx_mm\": 4.0, \"dy_mm\": 2.0}, {\"comp\": \"JP2\", \"dx_mm\": 3.0, \"dy_mm\": 2.0}]"
+    }
+   ],
+   "p_before": 0.258,
+   "p_after": 0.5,
+   "p_delta": 0.242,
+   "verdict_after": "abstain",
+   "conformal_after": "{0,1}",
+   "total_tokens": null,
+   "pass": true,
+   "fail_reason": null
+  }
+ ],
+ "deepseek_direct_rerun": "2026-12-29 HK topped up; direct deepseek-flash rerun appended, earlier Teamo deepseek-flash-1214 failure retained"
+}

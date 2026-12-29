@@ -1,0 +1,1262 @@
+[
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/TinySimon_TinySimon.dsn",
+  "name": "TinySimon_TinySimon.dsn",
+  "n": 20,
+  "p": 0.446,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.253,
+  "best_strategy": "evac14_0.35",
+  "p_sim": 0.699,
+  "board_mm": [
+   28.7,
+   28.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__HiFiAudioCodecModule_HiFiAudioCodecModule.dsn",
+  "name": "pcbench__HiFiAudioCodecModule_HiFiAudioCodecModule.dsn",
+  "n": 26,
+  "p": 0.258,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.242,
+  "best_strategy": "evac6_0.55",
+  "p_sim": 0.5,
+  "board_mm": [
+   25.4,
+   25.4
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/induction-hob_temperature-sender.dsn",
+  "name": "induction-hob_temperature-sender.dsn",
+  "n": 44,
+  "p": 0.315,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.231,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.546,
+  "board_mm": [
+   50.0,
+   25.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/esp8266_network_speaker_esp_network_speaker.dsn",
+  "name": "esp8266_network_speaker_esp_network_speaker.dsn",
+  "n": 50,
+  "p": 0.167,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.192,
+  "best_strategy": "evac14_0.55",
+  "p_sim": 0.359,
+  "board_mm": [
+   24.1,
+   36.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_BQ25570_Harvester.dsn",
+  "name": "kitspace_BQ25570_Harvester.dsn",
+  "n": 20,
+  "p": 0.479,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.17,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.649,
+  "board_mm": [
+   12.7,
+   20.8
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_CO2.dsn",
+  "name": "kitspace_CO2.dsn",
+  "n": 31,
+  "p": 0.487,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.166,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.653,
+  "board_mm": [
+   26.7,
+   48.9
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__AzonInc__Doorman__doorman_slot.dsn",
+  "name": "corpus__AzonInc__Doorman__doorman_slot.dsn",
+  "n": 37,
+  "p": 0.511,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.158,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.669,
+  "board_mm": [
+   23.0,
+   32.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__data-manager_data-manager.dsn",
+  "name": "pcbench__data-manager_data-manager.dsn",
+  "n": 38,
+  "p": 0.167,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.15,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.317,
+  "board_mm": [
+   74.0,
+   38.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/abus-cfa1000-display-grabber_acs-display-grabber.dsn",
+  "name": "abus-cfa1000-display-grabber_acs-display-grabber.dsn",
+  "n": 47,
+  "p": 0.524,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.15,
+  "best_strategy": "evac14_0.35",
+  "p_sim": 0.674,
+  "board_mm": [
+   100.0,
+   100.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__ipod-serial-adapter_s1_ipod_serial.dsn",
+  "name": "pcbench__ipod-serial-adapter_s1_ipod_serial.dsn",
+  "n": 36,
+  "p": 0.272,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.149,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.421,
+  "board_mm": [
+   21.6,
+   49.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/DiscoDanceFloorV1_DiscoDongle.dsn",
+  "name": "DiscoDanceFloorV1_DiscoDongle.dsn",
+  "n": 21,
+  "p": 0.393,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.148,
+  "best_strategy": "evac6_0.55",
+  "p_sim": 0.541,
+  "board_mm": [
+   58.4,
+   15.9
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/antdroid-board_antdroid-board.dsn",
+  "name": "antdroid-board_antdroid-board.dsn",
+  "n": 60,
+  "p": 0.641,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.146,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.787,
+  "board_mm": [
+   99.4,
+   53.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_minisumo_v3.dsn",
+  "name": "kitspace_minisumo_v3.dsn",
+  "n": 30,
+  "p": 0.206,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.145,
+  "best_strategy": "evac10_0.35",
+  "p_sim": 0.351,
+  "board_mm": [
+   98.9,
+   78.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/nrf52-kicad_nrf51x22_qfax_dcdc.dsn",
+  "name": "nrf52-kicad_nrf51x22_qfax_dcdc.dsn",
+  "n": 54,
+  "p": 0.474,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.139,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.613,
+  "board_mm": [
+   17.2,
+   15.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/bikedar_bikedar.dsn",
+  "name": "bikedar_bikedar.dsn",
+  "n": 52,
+  "p": 0.456,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.137,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.593,
+  "board_mm": [
+   50.0,
+   50.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v1.dsn",
+  "name": "Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v1.dsn",
+  "n": 41,
+  "p": 0.342,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.133,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.475,
+  "board_mm": [
+   99.1,
+   106.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/thegrid_pole.dsn",
+  "name": "thegrid_pole.dsn",
+  "n": 25,
+  "p": 0.47,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.112,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.582,
+  "board_mm": [
+   15.0,
+   39.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__ESP_BaPoTeSta_ESP_BaPoTeSta.dsn",
+  "name": "pcbench__ESP_BaPoTeSta_ESP_BaPoTeSta.dsn",
+  "n": 50,
+  "p": 0.576,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.109,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.685,
+  "board_mm": [
+   39.4,
+   49.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__caffeinated-labs__Caffeinated-AFTONSPARV__Caffeinated-AFTONSPARV.dsn",
+  "name": "corpus__caffeinated-labs__Caffeinated-AFTONSPARV__Caffeinated-AFTONSPARV.dsn",
+  "n": 37,
+  "p": 0.192,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.103,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.295,
+  "board_mm": [
+   42.5,
+   16.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/dust_sensor_dust_sensor.dsn",
+  "name": "dust_sensor_dust_sensor.dsn",
+  "n": 32,
+  "p": 0.191,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.103,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.294,
+  "board_mm": [
+   50.0,
+   45.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Shift-in-32-HC165_shift-in.dsn",
+  "name": "Shift-in-32-HC165_shift-in.dsn",
+  "n": 28,
+  "p": 0.322,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.1,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.422,
+  "board_mm": [
+   109.2,
+   38.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__rgb2ypbpr_rgb2ypbpr.dsn",
+  "name": "pcbench__rgb2ypbpr_rgb2ypbpr.dsn",
+  "n": 49,
+  "p": 0.638,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.098,
+  "best_strategy": "evac14_0.35",
+  "p_sim": 0.736,
+  "board_mm": [
+   70.8,
+   89.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/MAPone_MAP_append.dsn",
+  "name": "MAPone_MAP_append.dsn",
+  "n": 37,
+  "p": 0.35,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.097,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.447,
+  "board_mm": [
+   70.0,
+   30.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__m1geo__Pi5_PCIe__Pi5_M2_Hat.dsn",
+  "name": "corpus__m1geo__Pi5_PCIe__Pi5_M2_Hat.dsn",
+  "n": 45,
+  "p": 0.527,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.096,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.623,
+  "board_mm": [
+   65.0,
+   56.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__miniboard-stm32f0_miniboard-stm32f0.dsn",
+  "name": "pcbench__miniboard-stm32f0_miniboard-stm32f0.dsn",
+  "n": 27,
+  "p": 0.155,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.089,
+  "best_strategy": "evac14_0.55",
+  "p_sim": 0.244,
+  "board_mm": [
+   39.1,
+   19.4
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Paperino_HW_paperino_module.dsn",
+  "name": "Paperino_HW_paperino_module.dsn",
+  "n": 20,
+  "p": 0.097,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.088,
+  "best_strategy": "evac6_0.8",
+  "p_sim": 0.185,
+  "board_mm": [
+   28.7,
+   22.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/ReST32_combined.dsn",
+  "name": "ReST32_combined.dsn",
+  "n": 53,
+  "p": 0.637,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.086,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.723,
+  "board_mm": [
+   64.8,
+   43.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__custom_cpu--ALU_custom_cpu--ALU.dsn",
+  "name": "pcbench__custom_cpu--ALU_custom_cpu--ALU.dsn",
+  "n": 25,
+  "p": 0.569,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.084,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.653,
+  "board_mm": [
+   100.0,
+   60.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/1-Wire-Wing-pcb_1-Wire_Wing.dsn",
+  "name": "1-Wire-Wing-pcb_1-Wire_Wing.dsn",
+  "n": 23,
+  "p": 0.542,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.081,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.623,
+  "board_mm": [
+   69.8,
+   24.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M.dsn",
+  "name": "pcbench__Mini-Ultra-8-MHz_RS-MINI-ULTRA-8M.dsn",
+  "n": 24,
+  "p": 0.121,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.079,
+  "best_strategy": "evac14_0.55",
+  "p_sim": 0.2,
+  "board_mm": [
+   18.4,
+   39.4
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/RC2014_RC2014 Tandy Sound Card.dsn",
+  "name": "RC2014_RC2014 Tandy Sound Card.dsn",
+  "n": 32,
+  "p": 0.491,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.073,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.564,
+  "board_mm": [
+   99.1,
+   49.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/nodemcu-basecamp_NodeMCU Basecamp.dsn",
+  "name": "nodemcu-basecamp_NodeMCU Basecamp.dsn",
+  "n": 47,
+  "p": 0.539,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.067,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.606,
+  "board_mm": [
+   63.5,
+   50.8
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__AzonInc__Doorman__doorman.dsn",
+  "name": "corpus__AzonInc__Doorman__doorman.dsn",
+  "n": 44,
+  "p": 0.578,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.066,
+  "best_strategy": "evac6_0.8",
+  "p_sim": 0.644,
+  "board_mm": [
+   37.1,
+   37.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__nan-15_pcb.dsn",
+  "name": "pcbench__nan-15_pcb.dsn",
+  "n": 51,
+  "p": 0.266,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.065,
+  "best_strategy": "radial8_14",
+  "p_sim": 0.331,
+  "board_mm": [
+   68.7,
+   71.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/clock_cb2.dsn",
+  "name": "clock_cb2.dsn",
+  "n": 41,
+  "p": 0.317,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.053,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.37,
+  "board_mm": [
+   110.5,
+   38.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/ESPkit-01_espkit-01.dsn",
+  "name": "ESPkit-01_espkit-01.dsn",
+  "n": 24,
+  "p": 0.27,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.05,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.32,
+  "board_mm": [
+   20.0,
+   35.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/newer-motor-controllers_stm32f407riser.dsn",
+  "name": "newer-motor-controllers_stm32f407riser.dsn",
+  "n": 57,
+  "p": 0.058,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.049,
+  "best_strategy": "radial8_14",
+  "p_sim": 0.107,
+  "board_mm": [
+   69.1,
+   41.9
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_OtterScreen.dsn",
+  "name": "kitspace_OtterScreen.dsn",
+  "n": 33,
+  "p": 0.271,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.047,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.318,
+  "board_mm": [
+   44.8,
+   31.4
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/LoRaCatTrack_GPSLoRa.dsn",
+  "name": "LoRaCatTrack_GPSLoRa.dsn",
+  "n": 32,
+  "p": 0.387,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.045,
+  "best_strategy": "evac14_0.35",
+  "p_sim": 0.432,
+  "board_mm": [
+   80.0,
+   55.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/SmartLaserCO2-PCB__autosave-SmartLaserShield.dsn",
+  "name": "SmartLaserCO2-PCB__autosave-SmartLaserShield.dsn",
+  "n": 40,
+  "p": 0.612,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.041,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.653,
+  "board_mm": [
+   79.0,
+   53.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/newer-motor-controllers_design3.dsn",
+  "name": "newer-motor-controllers_design3.dsn",
+  "n": 32,
+  "p": 0.616,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.041,
+  "best_strategy": "evac10_0.35",
+  "p_sim": 0.657,
+  "board_mm": [
+   100.0,
+   50.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/tdstat_TDstatv2.dsn",
+  "name": "tdstat_TDstatv2.dsn",
+  "n": 56,
+  "p": 0.458,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.037,
+  "best_strategy": "evac10_0.35",
+  "p_sim": 0.495,
+  "board_mm": [
+   92.7,
+   54.6
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/mini_ice40_mini_ice40.dsn",
+  "name": "mini_ice40_mini_ice40.dsn",
+  "n": 33,
+  "p": 0.117,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.031,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.148,
+  "board_mm": [
+   29.4,
+   47.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__kitspace_USB-C-Screen-Adapter-LDR6023SS.dsn",
+  "name": "pcbench__kitspace_USB-C-Screen-Adapter-LDR6023SS.dsn",
+  "n": 42,
+  "p": 0.114,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.026,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.14,
+  "board_mm": [
+   31.0,
+   34.4
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__brenocq__bldc-motor__BLDCM-Power.dsn",
+  "name": "corpus__brenocq__bldc-motor__BLDCM-Power.dsn",
+  "n": 60,
+  "p": 0.121,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.019,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.14,
+  "board_mm": [
+   32.0,
+   32.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/hardware-designs_spirit1-board.dsn",
+  "name": "hardware-designs_spirit1-board.dsn",
+  "n": 23,
+  "p": 0.5,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.016,
+  "best_strategy": "radial8_10",
+  "p_sim": 0.516,
+  "board_mm": [
+   27.0,
+   24.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/m2-electronics_m2pa-m3mount.dsn",
+  "name": "m2-electronics_m2pa-m3mount.dsn",
+  "n": 23,
+  "p": 0.572,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.014,
+  "best_strategy": "evac6_0.8",
+  "p_sim": 0.586,
+  "board_mm": [
+   47.0,
+   28.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/modular_bus_board_bus.dsn",
+  "name": "modular_bus_board_bus.dsn",
+  "n": 26,
+  "p": 0.636,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.014,
+  "best_strategy": "evac6_0.8",
+  "p_sim": 0.65,
+  "board_mm": [
+   111.8,
+   48.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__Hornbill-ESP32-Minima_Beacon32.dsn",
+  "name": "pcbench__Hornbill-ESP32-Minima_Beacon32.dsn",
+  "n": 40,
+  "p": 0.632,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.013,
+  "best_strategy": "evac14_0.8",
+  "p_sim": 0.645,
+  "board_mm": [
+   46.1,
+   46.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__kitspace_GPSMux.dsn",
+  "name": "pcbench__kitspace_GPSMux.dsn",
+  "n": 20,
+  "p": 0.347,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.011,
+  "best_strategy": "evac10_0.55",
+  "p_sim": 0.358,
+  "board_mm": [
+   20.0,
+   26.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__kitspace_Driverino-Shield.dsn",
+  "name": "pcbench__kitspace_Driverino-Shield.dsn",
+  "n": 58,
+  "p": 0.223,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.006,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.229,
+  "board_mm": [
+   68.6,
+   53.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__valletw__esp-atx-power__esp-atx-power.dsn",
+  "name": "corpus__valletw__esp-atx-power__esp-atx-power.dsn",
+  "n": 55,
+  "p": 0.079,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.003,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.082,
+  "board_mm": [
+   76.6,
+   25.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/corpus__justbuchanan__oasis__pcb.dsn",
+  "name": "corpus__justbuchanan__oasis__pcb.dsn",
+  "n": 45,
+  "p": 0.298,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_10",
+  "p_sim": 0.298,
+  "board_mm": [
+   35.9,
+   65.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__16x12-bits-I2C_I2C_Servo.dsn",
+  "name": "pcbench__16x12-bits-I2C_I2C_Servo.dsn",
+  "n": 55,
+  "p": 0.579,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.579,
+  "board_mm": [
+   73.7,
+   45.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__LoRaCatKitty_NodeLoRaGroveKitty.dsn",
+  "name": "pcbench__LoRaCatKitty_NodeLoRaGroveKitty.dsn",
+  "n": 42,
+  "p": 0.549,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "evac14_0.35",
+  "p_sim": 0.549,
+  "board_mm": [
+   50.0,
+   50.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/DC25_DC25.dsn",
+  "name": "DC25_DC25.dsn",
+  "n": 28,
+  "p": 0.623,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.623,
+  "board_mm": [
+   101.6,
+   55.9
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/DasBlinkinput_Das Blinkinput.dsn",
+  "name": "DasBlinkinput_Das Blinkinput.dsn",
+  "n": 36,
+  "p": 0.576,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "radial12_6",
+  "p_sim": 0.576,
+  "board_mm": [
+   25.4,
+   50.8
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/DerKnopf_led-ring.dsn",
+  "name": "DerKnopf_led-ring.dsn",
+  "n": 33,
+  "p": 0.554,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.554,
+  "board_mm": [
+   30.0,
+   31.8
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Hardware_Playground_minimal_node_rfm69w.dsn",
+  "name": "Hardware_Playground_minimal_node_rfm69w.dsn",
+  "n": 58,
+  "p": 0.232,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.232,
+  "board_mm": [
+   27.6,
+   25.1
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/NRC2016_banked_ram.dsn",
+  "name": "NRC2016_banked_ram.dsn",
+  "n": 24,
+  "p": 0.226,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.226,
+  "board_mm": [
+   104.1,
+   54.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD.dsn",
+  "name": "RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD.dsn",
+  "n": 52,
+  "p": 0.296,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "evac6_0.8",
+  "p_sim": 0.296,
+  "board_mm": [
+   71.1,
+   59.7
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/arf154_arf154.dsn",
+  "name": "arf154_arf154.dsn",
+  "n": 30,
+  "p": 0.169,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.169,
+  "board_mm": [
+   18.3,
+   46.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/bee-light-measurement-matrix_bee-light-measurement-matrix.dsn",
+  "name": "bee-light-measurement-matrix_bee-light-measurement-matrix.dsn",
+  "n": 54,
+  "p": 0.273,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_10",
+  "p_sim": 0.273,
+  "board_mm": [
+   59.7,
+   65.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/esp8266_32x32panel_esp_12_f_595.dsn",
+  "name": "esp8266_32x32panel_esp_12_f_595.dsn",
+  "n": 26,
+  "p": 0.075,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_10",
+  "p_sim": 0.075,
+  "board_mm": [
+   85.7,
+   29.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/esp8266_32x32panel_esp_12_f_595_ORDERED.dsn",
+  "name": "esp8266_32x32panel_esp_12_f_595_ORDERED.dsn",
+  "n": 26,
+  "p": 0.075,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_10",
+  "p_sim": 0.075,
+  "board_mm": [
+   85.7,
+   29.2
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_bobbycar.dsn",
+  "name": "kitspace_bobbycar.dsn",
+  "n": 29,
+  "p": 0.637,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "evac10_0.35",
+  "p_sim": 0.637,
+  "board_mm": [
+   61.7,
+   26.9
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_dropbot-front-panel.dsn",
+  "name": "kitspace_dropbot-front-panel.dsn",
+  "n": 29,
+  "p": 0.439,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.439,
+  "board_mm": [
+   108.0,
+   68.8
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/moonpunchorg_pcieduino.dsn",
+  "name": "moonpunchorg_pcieduino.dsn",
+  "n": 32,
+  "p": 0.087,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.087,
+  "board_mm": [
+   51.0,
+   30.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/rfidBoard_rfid.dsn",
+  "name": "rfidBoard_rfid.dsn",
+  "n": 34,
+  "p": 0.572,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "radial8_6",
+  "p_sim": 0.572,
+  "board_mm": [
+   75.0,
+   50.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/uedaino_uedaino.dsn",
+  "name": "uedaino_uedaino.dsn",
+  "n": 31,
+  "p": 0.502,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": 0.0,
+  "best_strategy": "evac6_0.55",
+  "p_sim": 0.502,
+  "board_mm": [
+   50.0,
+   65.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_sympetrum-v2%20NFF1.1.dsn",
+  "name": "kitspace_sympetrum-v2%20NFF1.1.dsn",
+  "n": 49,
+  "p": 0.467,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.01,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.457,
+  "board_mm": [
+   40.0,
+   80.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/blackmagic-isolated_mmp.dsn",
+  "name": "blackmagic-isolated_mmp.dsn",
+  "n": 39,
+  "p": 0.053,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": -0.013,
+  "best_strategy": "radial12_6",
+  "p_sim": 0.04,
+  "board_mm": [
+   15.2,
+   50.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v2.dsn",
+  "name": "pcbench__Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v2.dsn",
+  "n": 42,
+  "p": 0.356,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.014,
+  "best_strategy": "evac14_0.55",
+  "p_sim": 0.342,
+  "board_mm": [
+   93.0,
+   99.6
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/stubby_hex.dsn",
+  "name": "stubby_hex.dsn",
+  "n": 60,
+  "p": 0.219,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": -0.018,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.201,
+  "board_mm": [
+   49.5,
+   49.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/hw_trials_demo.dsn",
+  "name": "hw_trials_demo.dsn",
+  "n": 28,
+  "p": 0.635,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.028,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.607,
+  "board_mm": [
+   49.5,
+   49.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Kefersender_UKW TX.dsn",
+  "name": "Kefersender_UKW TX.dsn",
+  "n": 40,
+  "p": 0.595,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.037,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.558,
+  "board_mm": [
+   38.5,
+   27.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/bmw-ibus-bluetooth_bmw_bt_cdcemu_digital.dsn",
+  "name": "bmw-ibus-bluetooth_bmw_bt_cdcemu_digital.dsn",
+  "n": 58,
+  "p": 0.24,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": -0.045,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.195,
+  "board_mm": [
+   60.0,
+   40.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Teensy-3.5-Breakout-Boaard_TeensyMegaIoShield.dsn",
+  "name": "Teensy-3.5-Breakout-Boaard_TeensyMegaIoShield.dsn",
+  "n": 47,
+  "p": 0.17,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": -0.049,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.121,
+  "board_mm": [
+   101.6,
+   59.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/kitspace_tt_nano_HAT_b2.dsn",
+  "name": "kitspace_tt_nano_HAT_b2.dsn",
+  "n": 25,
+  "p": 0.629,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.054,
+  "best_strategy": "evac6_0.35",
+  "p_sim": 0.575,
+  "board_mm": [
+   34.0,
+   59.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/guitar_fret.dsn",
+  "name": "guitar_fret.dsn",
+  "n": 51,
+  "p": 0.556,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.069,
+  "best_strategy": "radial12_10",
+  "p_sim": 0.487,
+  "board_mm": [
+   65.0,
+   25.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/PmodHDMIIn_PmodHDMIIn.dsn",
+  "name": "PmodHDMIIn_PmodHDMIIn.dsn",
+  "n": 33,
+  "p": 0.582,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.091,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.491,
+  "board_mm": [
+   43.2,
+   34.3
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__Pi-Zero-SD-and-Audio-Out_BaseBoard.dsn",
+  "name": "pcbench__Pi-Zero-SD-and-Audio-Out_BaseBoard.dsn",
+  "n": 57,
+  "p": 0.308,
+  "set": "{0}",
+  "verdict": "revise",
+  "best_delta": -0.119,
+  "best_strategy": "evac10_0.35",
+  "p_sim": 0.189,
+  "board_mm": [
+   64.0,
+   40.0
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_local294/pcbench__WeatherSpot_Weather_station_unit.dsn",
+  "name": "pcbench__WeatherSpot_Weather_station_unit.dsn",
+  "n": 42,
+  "p": 0.577,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.135,
+  "best_strategy": "centroid-0.25",
+  "p_sim": 0.442,
+  "board_mm": [
+   50.6,
+   25.5
+  ]
+ },
+ {
+  "file": "/home/hatch/workspace/proute/experiments/expand1000_2026-12-25/dsn_new/dsn_missing359/Biscay_Blueeye_sipm-fpga.dsn",
+  "name": "Biscay_Blueeye_sipm-fpga.dsn",
+  "n": 24,
+  "p": 0.328,
+  "set": "{0,1}",
+  "verdict": "abstain",
+  "best_delta": -0.138,
+  "best_strategy": "centroid0.25",
+  "p_sim": 0.19,
+  "board_mm": [
+   50.0,
+   50.0
+  ]
+ }
+]

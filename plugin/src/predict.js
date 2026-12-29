@@ -178,7 +178,7 @@ const Q = 0.6879; // 千板版: train462拟合, cal228 split conformal, test231�
 const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
   : (typeof require !== 'undefined' ? require('./ood.js') : null);
 function oodAssess(features, board) {
-  if (!_OOD) return { ood: false, score: null, exceed: null, worst_features: [], geometry_reason: null };
+  if (!_OOD) return { ood: false, score: null, exceed: null, reason: [], worst_features: [], geometry_reason: null };
   let sum = 0, exceed = 0; const worst = [];
   for (const n of _OOD.features) {
     const st = _OOD.stats[n];
@@ -188,18 +188,39 @@ function oodAssess(features, board) {
     if (v < st.lo || v > st.hi) { exceed++; worst.push([Math.abs(z), n]); }
   }
   const score = Math.sqrt(sum / _OOD.features.length);
-  let ood = score > _OOD.threshold_score || exceed > _OOD.threshold_exceed;
+  // reason 与判定同源: score 是 44 特征 z 分数 RMS, exceed=0 时合起来仍可超限
+  const reason = [];
+  if (score > _OOD.threshold_score) reason.push('score');
+  if (exceed > _OOD.threshold_exceed) reason.push('exceed');
+  let ood = reason.length > 0;
   let geo = null;
   const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
   const wMm = (Math.max(...bx) - Math.min(...bx)) / 1000, hMm = (Math.max(...by) - Math.min(...by)) / 1000;
   const aspect = Math.max(wMm, hMm) / Math.max(Math.min(wMm, hMm), 1e-9);
   const cellUm = Math.max(wMm, hMm) * 1000 / 124;
-  if (aspect >= 4) { ood = true; geo = `长宽比 ${aspect.toFixed(1)}>=4 长条板`; }
-  else if (cellUm > 1000) { ood = true; geo = `网格格边长 ${cellUm.toFixed(0)}um>1000um`; }
+  if (aspect >= 4) { ood = true; geo = `长宽比 ${aspect.toFixed(1)}>=4 长条板`; reason.push('geometry'); }
+  else if (cellUm > 1000) { ood = true; geo = `网格格边长 ${cellUm.toFixed(0)}um>1000um`; reason.push('geometry'); }
   worst.sort((a, b) => b[0] - a[0]);
-  return { ood, score: +score.toFixed(3), exceed, threshold_score: +_OOD.threshold_score.toFixed(3),
+  return { ood, score: +score.toFixed(3), exceed, reason, threshold_score: +_OOD.threshold_score.toFixed(3),
            threshold_exceed: _OOD.threshold_exceed, worst_features: worst.slice(0, 5).map(w => w[1]),
            geometry_reason: geo };
+}
+function oodReasonText(ood) {
+  // OOD 原因一句说清, iframe/index/qc 共用口径 (iframe 独立页面内复制同逻辑)。
+  // 旧结果无 reason 时按 score/exceed/geometry_reason 现推, 不报「0 个越界」充原因。
+  if (!ood || !ood.ood) return '';
+  const reason = (Array.isArray(ood.reason) && ood.reason.length) ? ood.reason : [
+    ...(ood.score != null && ood.threshold_score != null && ood.score > ood.threshold_score ? ['score'] : []),
+    ...(ood.exceed != null && ood.threshold_exceed != null && ood.exceed > ood.threshold_exceed ? ['exceed'] : []),
+    ...(ood.geometry_reason ? ['geometry'] : []),
+  ];
+  const parts = [];
+  if (reason.includes('score')) parts.push(ood.exceed === 0
+    ? `单个特征都没越界，合起来的偏离分数 ${ood.score} 超过参考上限 ${ood.threshold_score}`
+    : `有 ${ood.exceed} 个特征越界，偏离分数 ${ood.score} 超过参考上限 ${ood.threshold_score}`);
+  else if (reason.includes('exceed')) parts.push(`有 ${ood.exceed} 个特征越界`);
+  if (reason.includes('geometry')) parts.push(ood.geometry_reason || '板子形状超出参考范围');
+  return parts.length ? parts.join('；') : '特征超出 OOD 参考分布(247板)';
 }
 function ruleFeatures(board) {
   // 规则辅助量, 不进GBM: board.rules 由入口尽力读取, 缺失明标 unknown
@@ -237,4 +258,4 @@ function predict(board, model) {
            hotspot, rudy64, cap, extent, boundary_effective, features, ood, rule_features: ruleFeatures(board),
            conformal_coverage_test: 0.883, conformal_coverage_median20: 0.897 };
 }
-if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, ruleFeatures };
+if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, oodReasonText, ruleFeatures };

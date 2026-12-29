@@ -178,3 +178,61 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
   assert(!html.includes('#d3e0ec'), 'old three-tier muted gone');
   console.log('dark inferno heatmap ok');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// 13) 回归: exceed=0 时 score 合起来超限也判 OOD (starfish 实机 p=0.142,
+//     显示「有 0 个特征越界」却超出经验范围), reason 与文案须说清是 score 触发
+(async () => {
+  const fs = require('fs'), path = require('path');
+  const ref = require('../src/ood.js');
+  const { oodAssess, oodReasonText } = require('../src/predict.js');
+  const { formatResult } = require('../src/index.js');
+  const { qcAnnotate } = require('../src/qc.js');
+  const bd = { boundary: [[0, 0], [50000, 0], [50000, 40000], [0, 40000]] };
+  // 每特征往余量大的一侧偏 2.6 个 scale, 贴界内不越界, RMS 合起来超上限
+  const f = {};
+  for (const n of ref.features) {
+    const st = ref.stats[n];
+    const up = (st.hi - st.median) / st.scale, dn = (st.median - st.lo) / st.scale;
+    const v = st.median + (up >= dn ? 1 : -1) * Math.min(2.6, Math.max(up, dn)) * st.scale;
+    f[n] = st.log ? Math.expm1(v) : v;
+  }
+  const o = oodAssess(f, bd);
+  assert.strictEqual(o.ood, true, JSON.stringify(o));
+  assert.strictEqual(o.exceed, 0, JSON.stringify(o));
+  assert(o.score > o.threshold_score, JSON.stringify(o));
+  assert.deepStrictEqual(o.reason, ['score']);
+  const want = `单个特征都没越界，合起来的偏离分数 ${o.score} 超过参考上限 ${o.threshold_score}`;
+  assert.strictEqual(oodReasonText(o), want);
+  // 旧结果无 reason 也按数值推, 不报 0 个越界
+  assert.strictEqual(oodReasonText({ ...o, reason: undefined }), want);
+  // index 对话框与 qc finding 同文案
+  const r = { ...predict(board, model), ood: o, conformal_set: '{0,1}' };
+  assert(formatResult(r).includes('OOD 弃权: ' + want), formatResult(r));
+  assert(!formatResult(r).includes('越界特征 0 个'));
+  const ann = qcAnnotate(board, r);
+  assert.strictEqual(ann.findings.find(x => x.id === 'ood').detail, want);
+  assert.strictEqual(ann.verdict, 'abstain');
+  // iframe 独立页面同口径, 旧的无条件越界个数文案不许回来
+  const html = fs.readFileSync(path.join(__dirname, '../iframe/index.html'), 'utf8');
+  assert(html.includes('单个特征都没越界，合起来的偏离分数'), 'iframe score text');
+  assert(html.includes("reason.includes('exceed')") && html.includes("reason.includes('geometry')"), 'iframe reason branches');
+  assert(!html.includes("'有 ' + r.ood.exceed + ' 个特征越界' +"), 'iframe unconditional exceed gone');
+  // exceed 单独触发: 中位特征只推 2 个刚过上界, score 不超限
+  const med = {};
+  for (const n of ref.features) { const st = ref.stats[n]; med[n] = st.log ? Math.expm1(st.median) : st.median; }
+  const oEx = oodAssess({ ...med, devdens_p95: 4.1, devdens_p99: 5.1 }, bd);
+  assert.deepStrictEqual(oEx.reason, ['exceed'], JSON.stringify(oEx));
+  assert.strictEqual(oodReasonText(oEx), '有 2 个特征越界');
+  // geometry 单独触发 + 多因并存
+  const oGeo = oodAssess(med, { boundary: [[0, 0], [155000, 0], [155000, 30000], [0, 30000]] });
+  assert.deepStrictEqual(oGeo.reason, ['geometry'], JSON.stringify(oGeo));
+  assert(oodReasonText(oGeo).includes('长宽比'));
+  const oBoth = oodAssess(f, { boundary: [[0, 0], [155000, 0], [155000, 30000], [0, 30000]] });
+  assert.deepStrictEqual(oBoth.reason, ['score', 'geometry'], JSON.stringify(oBoth));
+  assert(oodReasonText(oBoth).startsWith(want + '；长宽比'), oodReasonText(oBoth));
+  // 非 OOD reason 为空, 文案为空
+  const oOk = oodAssess(med, bd);
+  assert.strictEqual(oOk.ood, false); assert.deepStrictEqual(oOk.reason, []);
+  assert.strictEqual(oodReasonText(oOk), '');
+  console.log('ood reason ok score=', o.score, 'exceed=', o.exceed, 'reason=', o.reason.join(','));
+})().catch(e => { console.error(e); process.exit(1); });

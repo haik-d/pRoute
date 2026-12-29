@@ -124,10 +124,22 @@
     document.getElementById('bigp').innerHTML =
       'p = ' + r.p.toFixed(3) + (ood ? ' <small>仅供参考</small>' : '');
     if (ood) {
-      const el = document.getElementById('ood');
+      // 与 predict.js oodReasonText 同口径: score 是合起来的偏离, exceed=0 也能超限,
+      // 不能只报越界个数。旧结果无 reason 时按数值现推。
+      const el = document.getElementById('ood'), o = r.ood;
       el.style.display = 'block';
-      el.textContent = '有 ' + r.ood.exceed + ' 个特征越界' +
-        (r.ood.geometry_reason ? '。' + r.ood.geometry_reason : '') + '。';
+      const reason = (Array.isArray(o.reason) && o.reason.length) ? o.reason : [
+        ...(o.score > o.threshold_score ? ['score'] : []),
+        ...(o.exceed > o.threshold_exceed ? ['exceed'] : []),
+        ...(o.geometry_reason ? ['geometry'] : []),
+      ];
+      const parts = [];
+      if (reason.includes('score')) parts.push(o.exceed === 0
+        ? '单个特征都没越界，合起来的偏离分数 ' + o.score + ' 超过参考上限 ' + o.threshold_score
+        : '有 ' + o.exceed + ' 个特征越界，偏离分数 ' + o.score + ' 超过参考上限 ' + o.threshold_score);
+      else if (reason.includes('exceed')) parts.push('有 ' + o.exceed + ' 个特征越界');
+      if (reason.includes('geometry')) parts.push(o.geometry_reason || '板子形状超出参考范围');
+      el.textContent = (parts.length ? parts.join('；') : '特征超出参考分布') + '。';
     }
     const rf = r.rule_features || {};
     document.getElementById('stats').innerHTML =

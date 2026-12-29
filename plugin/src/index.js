@@ -82,10 +82,12 @@ async function collectBoard(eda) {
 }
 
 function formatResult(r) {
+  // 打包后 oodReasonText 与本文件同脚本; Node 测试时从 predict.js 取
+  const oodText = (typeof oodReasonText !== 'undefined') ? oodReasonText : require('./predict.js').oodReasonText;
   return [
     `快速档布通概率 p = ${r.p_fast_success.toFixed(3)}  (置信度 ${r.confidence_0_100.toFixed(1)}/100)`,
     `共形预测集 ${r.conformal_set} (q=0.6879, 名义 90%, 千板 test231 覆盖 0.883, 重复中位 0.897)`,
-    r.ood && r.ood.ood ? `OOD 弃权: score ${r.ood.score}, 越界特征 ${r.ood.exceed} 个${r.ood.geometry_reason ? ', ' + r.ood.geometry_reason : ''}` : `OOD 检查通过 (score ${r.ood ? r.ood.score : '?'})`,
+    r.ood && r.ood.ood ? `OOD 弃权: ${oodText(r.ood)}` : `OOD 检查通过 (score ${r.ood ? r.ood.score : '?'})`,
     r.rule_features && r.rule_features.rule_caution ? `规则: ${r.rule_features.rule_caution}` : `规则 pitch ${r.rule_features ? r.rule_features.rule_pitch_mm : '?'}mm`,
     `triage: ${r.triage_advice}`,
     `器件 ${r.components} / 焊盘 ${r.pins} / 铜层 ${r.layers}`,
