@@ -1,0 +1,756 @@
+{
+ "date": "2026-12-30",
+ "note": "模拟 p, 非布通保证; 同候选/校验/稳健分",
+ "rows": [
+  {
+   "board": "hifi",
+   "comps": 26,
+   "pins": 98,
+   "p_before": 0.287,
+   "candidates": [
+    "U1",
+    "C1",
+    "C2",
+    "LOGO1",
+    "C3",
+    "JP2"
+   ],
+   "greedy": {
+    "robust_p": 0.415,
+    "delta_robust": 0.128,
+    "calibrated": true,
+    "evals": 277,
+    "ms": 5981,
+    "moves": [
+     {
+      "id": "JP2",
+      "dx_mm": 2,
+      "dy_mm": 2.5
+     }
+    ]
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.275,
+     "center_p": 0.633,
+     "delta_robust": -0.012,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U1",
+       "dx_mm": 2,
+       "dy_mm": 3.2
+      },
+      {
+       "id": "JP2",
+       "dx_mm": 2,
+       "dy_mm": 2.4
+      }
+     ],
+     "evals": 1090,
+     "ms": 17816
+    },
+    {
+     "robust_p": 0.213,
+     "center_p": 0.553,
+     "delta_robust": -0.074,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U1",
+       "dx_mm": 2.1,
+       "dy_mm": 3.15
+      },
+      {
+       "id": "JP2",
+       "dx_mm": 3.6,
+       "dy_mm": 4.8
+      }
+     ],
+     "evals": 1154,
+     "ms": 19961
+    },
+    {
+     "robust_p": 0.275,
+     "center_p": 0.633,
+     "delta_robust": -0.012,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U1",
+       "dx_mm": 2,
+       "dy_mm": 3.2
+      },
+      {
+       "id": "JP2",
+       "dx_mm": 2,
+       "dy_mm": 2.4
+      }
+     ],
+     "evals": 1090,
+     "ms": 22838
+    },
+    {
+     "robust_p": 0.275,
+     "center_p": 0.633,
+     "delta_robust": -0.012,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U1",
+       "dx_mm": 2,
+       "dy_mm": 3.2
+      },
+      {
+       "id": "JP2",
+       "dx_mm": 2,
+       "dy_mm": 2.4
+      }
+     ],
+     "evals": 1090,
+     "ms": 21899
+    },
+    {
+     "robust_p": 0.275,
+     "center_p": 0.538,
+     "delta_robust": -0.012,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U1",
+       "dx_mm": 2.32,
+       "dy_mm": 3.13
+      },
+      {
+       "id": "JP2",
+       "dx_mm": 2,
+       "dy_mm": 2.4
+      }
+     ],
+     "evals": 1078,
+     "ms": 14697
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.275,
+    "center_p": 0.633,
+    "delta_robust": -0.012,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "U1",
+      "dx_mm": 2,
+      "dy_mm": 3.2
+     },
+     {
+      "id": "JP2",
+      "dx_mm": 2,
+      "dy_mm": 2.4
+     }
+    ],
+    "evals": 1108,
+    "ms": 14793
+   }
+  },
+  {
+   "board": "oasis",
+   "comps": 45,
+   "pins": 159,
+   "p_before": 0.33,
+   "candidates": [
+    "U2",
+    "C2",
+    "R7",
+    "U5",
+    "R3",
+    "R12"
+   ],
+   "greedy": {
+    "robust_p": 0.33,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 97,
+    "ms": 1948,
+    "moves": []
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.33,
+     "center_p": 0.33,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R12",
+       "dx_mm": -0.47,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 974,
+     "ms": 31892
+    },
+    {
+     "robust_p": 0.33,
+     "center_p": 0.33,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R12",
+       "dx_mm": -0.47,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 974,
+     "ms": 21697
+    },
+    {
+     "robust_p": 0.33,
+     "center_p": 0.33,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R12",
+       "dx_mm": -0.47,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 975,
+     "ms": 20900
+    },
+    {
+     "robust_p": 0.33,
+     "center_p": 0.33,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R12",
+       "dx_mm": -0.47,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 973,
+     "ms": 30552
+    },
+    {
+     "robust_p": 0.33,
+     "center_p": 0.33,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R12",
+       "dx_mm": -0.47,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 970,
+     "ms": 31702
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.33,
+    "center_p": 0.33,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R12",
+      "dx_mm": -0.47,
+      "dy_mm": -5
+     }
+    ],
+    "evals": 994,
+    "ms": 31201
+   }
+  },
+  {
+   "board": "sample",
+   "comps": 24,
+   "pins": 192,
+   "p_before": 0.333,
+   "candidates": [
+    "U8",
+    "U2",
+    "U9",
+    "U14",
+    "U7",
+    "U1"
+   ],
+   "greedy": {
+    "robust_p": 0.333,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 142,
+    "ms": 2030,
+    "moves": []
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.333,
+     "center_p": 0.333,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U7",
+       "dx_mm": -5.31,
+       "dy_mm": 0
+      }
+     ],
+     "evals": 1038,
+     "ms": 12596
+    },
+    {
+     "robust_p": 0.333,
+     "center_p": 0.333,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U7",
+       "dx_mm": -5.31,
+       "dy_mm": 0
+      }
+     ],
+     "evals": 1038,
+     "ms": 9468
+    },
+    {
+     "robust_p": 0.333,
+     "center_p": 0.333,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U7",
+       "dx_mm": -5.31,
+       "dy_mm": 0
+      }
+     ],
+     "evals": 1038,
+     "ms": 9637
+    },
+    {
+     "robust_p": 0.333,
+     "center_p": 0.333,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U7",
+       "dx_mm": -5.31,
+       "dy_mm": 0
+      }
+     ],
+     "evals": 1038,
+     "ms": 9634
+    },
+    {
+     "robust_p": 0.333,
+     "center_p": 0.333,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U7",
+       "dx_mm": -5.31,
+       "dy_mm": 0
+      }
+     ],
+     "evals": 1037,
+     "ms": 9410
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.333,
+    "center_p": 0.333,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "U7",
+      "dx_mm": -5.31,
+      "dy_mm": 0
+     }
+    ],
+    "evals": 1052,
+    "ms": 10810
+   }
+  },
+  {
+   "board": "loracat",
+   "comps": 42,
+   "pins": 202,
+   "p_before": 0.586,
+   "candidates": [
+    "R16",
+    "R15",
+    "C3",
+    "R14",
+    "R9",
+    "R8"
+   ],
+   "greedy": {
+    "robust_p": 0.586,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 109,
+    "ms": 518,
+    "moves": []
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.586,
+     "center_p": 0.586,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R8",
+       "dx_mm": -1,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 904,
+     "ms": 9530
+    },
+    {
+     "robust_p": 0.586,
+     "center_p": 0.586,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R8",
+       "dx_mm": -1,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 904,
+     "ms": 9190
+    },
+    {
+     "robust_p": 0.586,
+     "center_p": 0.586,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R8",
+       "dx_mm": -1,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 904,
+     "ms": 9331
+    },
+    {
+     "robust_p": 0.586,
+     "center_p": 0.586,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R8",
+       "dx_mm": -1,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 904,
+     "ms": 9321
+    },
+    {
+     "robust_p": 0.586,
+     "center_p": 0.586,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "R8",
+       "dx_mm": -1,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 903,
+     "ms": 9148
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.586,
+    "center_p": 0.586,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R8",
+      "dx_mm": -1,
+      "dy_mm": 2
+     }
+    ],
+    "evals": 916,
+    "ms": 9227
+   }
+  },
+  {
+   "board": "usbc",
+   "comps": 64,
+   "pins": 286,
+   "p_before": 0.065,
+   "candidates": [
+    "C309",
+    "C308",
+    "C312",
+    "R306",
+    "R301",
+    "Y301"
+   ],
+   "greedy": {
+    "robust_p": 0.065,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 133,
+    "ms": 1198,
+    "moves": []
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.065,
+     "center_p": 0.065,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "Y301",
+       "dx_mm": 2,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 1038,
+     "ms": 9813
+    },
+    {
+     "robust_p": 0.065,
+     "center_p": 0.065,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "Y301",
+       "dx_mm": 2,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 1038,
+     "ms": 9980
+    },
+    {
+     "robust_p": 0.065,
+     "center_p": 0.065,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "Y301",
+       "dx_mm": 2,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 1038,
+     "ms": 9905
+    },
+    {
+     "robust_p": 0.065,
+     "center_p": 0.065,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "Y301",
+       "dx_mm": 2,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 1038,
+     "ms": 10050
+    },
+    {
+     "robust_p": 0.065,
+     "center_p": 0.065,
+     "delta_robust": 0,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "Y301",
+       "dx_mm": 2,
+       "dy_mm": -5
+      }
+     ],
+     "evals": 1038,
+     "ms": 9940
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.065,
+    "center_p": 0.065,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "Y301",
+      "dx_mm": 2,
+      "dy_mm": -5
+     }
+    ],
+    "evals": 1058,
+    "ms": 9999
+   }
+  },
+  {
+   "board": "starfish",
+   "comps": 41,
+   "pins": 159,
+   "p_before": 0.084,
+   "candidates": [
+    "U4",
+    "R6",
+    "C11",
+    "C13",
+    "R13",
+    "C10"
+   ],
+   "greedy": {
+    "robust_p": 0.069,
+    "delta_robust": -0.015,
+    "calibrated": false,
+    "evals": 198,
+    "ms": 3897,
+    "moves": []
+   },
+   "docking_seeds": [
+    {
+     "robust_p": 0.069,
+     "center_p": 0.123,
+     "delta_robust": -0.015,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U4",
+       "dx_mm": -1,
+       "dy_mm": 4.4
+      },
+      {
+       "id": "C11",
+       "dx_mm": -5,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 1036,
+     "ms": 29609
+    },
+    {
+     "robust_p": 0.069,
+     "center_p": 0.123,
+     "delta_robust": -0.015,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U4",
+       "dx_mm": -1,
+       "dy_mm": 4.4
+      },
+      {
+       "id": "C11",
+       "dx_mm": -5,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 1036,
+     "ms": 29525
+    },
+    {
+     "robust_p": 0.069,
+     "center_p": 0.123,
+     "delta_robust": -0.015,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U4",
+       "dx_mm": -1,
+       "dy_mm": 4.4
+      },
+      {
+       "id": "C11",
+       "dx_mm": -5,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 1042,
+     "ms": 30679
+    },
+    {
+     "robust_p": 0.069,
+     "center_p": 0.123,
+     "delta_robust": -0.015,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U4",
+       "dx_mm": -1,
+       "dy_mm": 4.4
+      },
+      {
+       "id": "C11",
+       "dx_mm": -5,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 1042,
+     "ms": 30203
+    },
+    {
+     "robust_p": 0.069,
+     "center_p": 0.123,
+     "delta_robust": -0.015,
+     "calibrated": false,
+     "moves": [
+      {
+       "id": "U4",
+       "dx_mm": -1,
+       "dy_mm": 4.4
+      },
+      {
+       "id": "C11",
+       "dx_mm": -5,
+       "dy_mm": 2
+      }
+     ],
+     "evals": 1041,
+     "ms": 30179
+    }
+   ],
+   "docking_polish_seed1": {
+    "robust_p": 0.069,
+    "center_p": 0.123,
+    "delta_robust": -0.015,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "U4",
+      "dx_mm": -1,
+      "dy_mm": 4.4
+     },
+     {
+      "id": "C11",
+      "dx_mm": -5,
+      "dy_mm": 2
+     }
+    ],
+    "evals": 1041,
+    "ms": 29965
+   }
+  }
+ ]
+}

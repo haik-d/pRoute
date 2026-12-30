@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-30",
+ "rows": [
+  {
+   "board": "hifi",
+   "p_before": 0.287,
+   "greedy": {
+    "robust_p": 0.415,
+    "delta_robust": 0.128,
+    "calibrated": true,
+    "evals": 277,
+    "ms": 5981,
+    "moves": [
+     {
+      "id": "JP2",
+      "dx_mm": 2,
+      "dy_mm": 2.5
+     }
+    ]
+   },
+   "docking_v2": {
+    "robust_p": 0.415,
+    "center_p": 0.415,
+    "delta_robust": 0.127,
+    "calibrated": true,
+    "moves": [
+     {
+      "id": "JP2",
+      "dx_mm": 2,
+      "dy_mm": 2.4
+     }
+    ],
+    "pool_size": 63,
+    "evals": 1484,
+    "ms": 14344
+   },
+   "docking_lite": {
+    "robust_p": 0.415,
+    "center_p": 0.415,
+    "delta_robust": 0.127,
+    "calibrated": true,
+    "moves": [
+     {
+      "id": "JP2",
+      "dx_mm": 2,
+      "dy_mm": 3.2
+     }
+    ],
+    "pool_size": 38,
+    "evals": 636,
+    "ms": 5503
+   }
+  },
+  {
+   "board": "oasis",
+   "p_before": 0.33,
+   "greedy": {
+    "robust_p": 0.33,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 97,
+    "ms": 1948,
+    "moves": []
+   },
+   "docking_v2": {
+    "robust_p": 0.33,
+    "center_p": 0.33,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R12",
+      "dx_mm": -0.47,
+      "dy_mm": -5
+     }
+    ],
+    "pool_size": 47,
+    "evals": 1166,
+    "ms": 23788
+   },
+   "docking_lite": {
+    "robust_p": 0.33,
+    "center_p": 0.33,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R12",
+      "dx_mm": -0.47,
+      "dy_mm": -5
+     }
+    ],
+    "pool_size": 22,
+    "evals": 432,
+    "ms": 8466
+   }
+  },
+  {
+   "board": "sample",
+   "p_before": 0.333,
+   "greedy": {
+    "robust_p": 0.333,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 142,
+    "ms": 2030,
+    "moves": []
+   },
+   "docking_v2": {
+    "robust_p": 0.333,
+    "center_p": 0.333,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "U7",
+      "dx_mm": -5.31,
+      "dy_mm": 0
+     }
+    ],
+    "pool_size": 51,
+    "evals": 1260,
+    "ms": 11262
+   },
+   "docking_lite": {
+    "robust_p": 0.333,
+    "center_p": 0.333,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "U7",
+      "dx_mm": -5.31,
+      "dy_mm": 0
+     }
+    ],
+    "pool_size": 25,
+    "evals": 471,
+    "ms": 4130
+   }
+  },
+  {
+   "board": "loracat",
+   "p_before": 0.586,
+   "greedy": {
+    "robust_p": 0.586,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 109,
+    "ms": 518,
+    "moves": []
+   },
+   "docking_v2": {
+    "robust_p": 0.586,
+    "center_p": 0.586,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R8",
+      "dx_mm": -1,
+      "dy_mm": 2
+     }
+    ],
+    "pool_size": 41,
+    "evals": 1061,
+    "ms": 10690
+   },
+   "docking_lite": {
+    "robust_p": 0.586,
+    "center_p": 0.586,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "R8",
+      "dx_mm": -1,
+      "dy_mm": 2
+     }
+    ],
+    "pool_size": 20,
+    "evals": 387,
+    "ms": 3678
+   }
+  },
+  {
+   "board": "usbc",
+   "p_before": 0.065,
+   "greedy": {
+    "robust_p": 0.065,
+    "delta_robust": 0,
+    "calibrated": false,
+    "evals": 133,
+    "ms": 1198,
+    "moves": []
+   },
+   "docking_v2": {
+    "robust_p": 0.065,
+    "center_p": 0.065,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "Y301",
+      "dx_mm": 2,
+      "dy_mm": -5
+     }
+    ],
+    "pool_size": 49,
+    "evals": 1235,
+    "ms": 11605
+   },
+   "docking_lite": {
+    "robust_p": 0.065,
+    "center_p": 0.065,
+    "delta_robust": 0,
+    "calibrated": false,
+    "moves": [
+     {
+      "id": "Y301",
+      "dx_mm": 2,
+      "dy_mm": -5
+     }
+    ],
+    "pool_size": 22,
+    "evals": 440,
+    "ms": 4022
+   }
+  },
+  {
+   "board": "starfish",
+   "p_before": 0.084,
+   "greedy": {
+    "robust_p": 0.069,
+    "delta_robust": -0.015,
+    "calibrated": false,
+    "evals": 198,
+    "ms": 3897,
+    "moves": []
+   },
+   "docking_v2": {
+    "robust_p": 0.097,
+    "center_p": 0.123,
+    "delta_robust": 0.013,
+    "calibrated": true,
+    "moves": [
+     {
+      "id": "U4",
+      "dx_mm": 1,
+      "dy_mm": 3.6
+     }
+    ],
+    "pool_size": 58,
+    "evals": 1317,
+    "ms": 36213
+   },
+   "docking_lite": {
+    "robust_p": 0.097,
+    "center_p": 0.123,
+    "delta_robust": 0.013,
+    "calibrated": true,
+    "moves": [
+     {
+      "id": "U4",
+      "dx_mm": 1,
+      "dy_mm": 3.6
+     }
+    ],
+    "pool_size": 29,
+    "evals": 504,
+    "ms": 13192
+   }
+  }
+ ]
+}
