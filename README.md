@@ -2,6 +2,23 @@
 
 #嘉立创EDA AI生态热身赛
 
+**一键演示** (不用装 EDA、不用账号): `cd delivery && python3 demo.py`
+三态实机记录 + 现场样本板预测 + 证据报告导出 (md/html/json)。
+
+| 证据 | 数 |
+|---|---|
+| 千板 test231 AUC | 0.851 [0.790, 0.904], A 档 0.828 |
+| 校准覆盖 | 0.883 (名义 0.90, 未达照实报), 弃权 26.4% |
+| triage 省算力 | 22.8% [16.0%, 31.3%] (OOF921, 含删失成本) |
+| 实机三态 | denbit p=0.870 {1} / USB-C p=0.138 {0} / LoRaCatKitty p=0.613 {0,1} 弃权 |
+| 多厂商 | 严口径同一样例实测通过 13 家 (单板演示, 见下文限定) |
+| 插件 | v0.3.10 嘉立创 EDA 实机验通, 本地预测不填 key, AI 改板单独配置 |
+
+CI 门禁: `python3 jlc_entry.py board.dsn --ci` 退出码 {1}=0 / {0}=1 / {0,1}=2;
+`qc_agent.py annotate|recheck --ci` pass/accept=0, revise/reject=1, abstain/hold=2。
+预览门禁: AI 改版 p 变差 reject 不保留, 不变 hold 交人工。
+报告导出: `jlc_entry.py board.dsn --report DIR` 出 md/html/json。
+
 > **数字口径更正（2026-12-29）**：2026-12-28 发现 DSN 解析漏读 rotate 子列表中的焊盘，千板管线特征焊盘数少计。已修复解析（`delivery/struct_features.py`、`experiments/dsn_features.py`）并整套重算：580/957 板特征变化，标签不变、未重跑布线，拆分口径不变。下文千板数字为重算后现行口径，报告见 `experiments/expand1000_2026-12-25/千板重算-rotate修复-2026-12-29.md`。
 
 表观性能里有多少是规模捷径？在冻结 1000 块真实板上，我们用双标签、谱系分组、

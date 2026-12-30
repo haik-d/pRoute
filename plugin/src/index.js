@@ -212,6 +212,8 @@ async function runAiRevise(edaObj, predictFn, model, qc, deps) {
     `疏散: 主热点 ${plan.primary_hotspot_mm}mm 朝${plan.emptiest_quadrant} ${plan.evacuation_direction}, 只移候选器件`,
     ...lines, '',
     `p ${ann.p_fast_success.toFixed(3)} -> 预览 ${preview.p_fast_success.toFixed(3)} (模拟, 写回后实读复检为准)`,
+    preview.p_fast_success < ann.p_fast_success
+      ? '预览门禁: p 变差, 建议取消, 不保留这版改动。' : '预览门禁: p 未变差。',
     ann.verdict === 'abstain' ? '当前判定弃权, p 只作参考。' : '',
     '应用前建议先保存工程。应用后可在 EDA 里撤销。',
   ].filter(Boolean).join('\n');
@@ -219,7 +221,7 @@ async function runAiRevise(edaObj, predictFn, model, qc, deps) {
   const confirmed = deps && typeof deps.confirm === 'function'
     ? await deps.confirm(confirmText) : await confirmDialog(edaObj, confirmText, 'pRoute AI 改布局');
   if (!confirmed) return { status: 'cancelled', before: ann, plan, applied, rejected,
-                            p_preview: preview.p_fast_success, model: reply.model, usage: reply.usage };
+                            p_preview: preview.p_fast_success, preview_gate: preview.p_fast_success < ann.p_fast_success ? 'reject' : 'accept', model: reply.model, usage: reply.usage };
   await progress('applying');
   await applyMovesInEda(edaObj, applied);
   await progress('rechecking');

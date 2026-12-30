@@ -11,7 +11,7 @@ mode: model=GBM+共形(默认, p 已校准); rule=三特征手写规则分数(�
 非概率, 无共形集, 轻量兜底); both=模型判定 + 规则分数对照与一致性标记。
 输出契约见 contract 字段: p 定义/verdict 枚举/findings 必备字段/
 已校准与未校准字段/abstain 语义, 调用方按契约解析, 不要猜字段含义。
-画板 AI 读 findings[].action 修改布局, 改完调 recheck; verdict=pass 放行,
+画板 AI 读 findings[].action 修改布局, 改完调 recheck; --ci 退出码: pass/accept=0, revise/reject=1, abstain/hold=2。verdict=pass 放行,
 revise 继续改, abstain(OOD/不确定) 交人工或直接高努力布线, 不硬判。
 
 findings 来源全部确定性: 共形预测集、OOD、规则失明/规则 pitch、
@@ -21,7 +21,7 @@ findings 来源全部确定性: 共形预测集、OOD、规则失明/规则 pitc
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-Q = 0.6734
+Q = 0.6879
 SCHEMA = "proute-qc/1"
 MODES = ("model", "rule", "both")
 HAND_FEATURES = ["pindens_smooth_peak", "cut19_ratio_mean", "rudy_overflow_frac_pos"]
@@ -39,8 +39,8 @@ def contract(mode, producer):
         "abstain_semantics": "verdict=abstain 时 p/rule_score 仅供参考, 调用方不得据此放行或否决",
         "null_semantics": "mode=rule 时 p_fast_success/conformal_set 为 null(规则分数不是概率)",
         "model": {"kind": "gbm_struct44", "train_n": 462, "cal_n": 228, "test_n": 231,
-                  "test_auc": 0.839, "a_tier_auc": 0.805, "q": Q,
-                  "coverage_test": 0.870, "coverage_median20": 0.903,
+                  "test_auc": 0.851, "a_tier_auc": 0.828, "q": Q,
+                  "coverage_test": 0.883, "coverage_median20": 0.897,
                   "ood_reference_n": 247},
         "rule": {"kind": "hand3_rankavg", "features": HAND_FEATURES,
                  "test231_auc": 0.807, "calibrated": False,
@@ -173,7 +173,7 @@ def annotate_board(board, fmt="board", path="<board>", mode="model"):
     if mode == "rule":
         verdict = "abstain" if ood["ood"] else rule_band(score)
     else:
-        verdict = "abstain" if ood["ood"] else ("pass" if pset == "{1}" else "revise")
+        verdict = "abstain" if ood["ood"] else ("pass" if pset == "{1}" else ("revise" if pset == "{0}" else "abstain"))
     return {"schema": SCHEMA, "contract": contract(mode, "pRoute qc_agent.py"),
             "mode": mode, "abstain": verdict == "abstain",
             "input": path, "format": fmt,
@@ -182,12 +182,12 @@ def annotate_board(board, fmt="board", path="<board>", mode="model"):
             "p_fast_success": None if mode == "rule" else round(p, 3),
             "conformal_set": None if mode == "rule" else pset, "q": Q,
             "rule_score": score, "rule_agreement": agreement,
-            "coverage_test": 0.870, "coverage_median20": 0.903,
+            "coverage_test": 0.883, "coverage_median20": 0.897,
             "ood": ood, "rule_features": rules, "findings": findings,
             "verdict": verdict,
             "next": {"pass": "放行快速档布线", "revise": "画板 AI 按 findings 修改后调 recheck",
                      "abstain": "交人工或直接高努力, p 仅供参考"}[verdict],
-            "caliber": "p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.839), "
+            "caliber": "p=FreeRouting 快速档布通概率(千板版 train462, test AUC 0.851), "
                        "非嘉立创布通保证; 热点未校准只标位置"}
 
 def recheck(prev, path, mode=None):
@@ -198,7 +198,11 @@ def recheck(prev, path, mode=None):
                if cur["p_fast_success"] is not None and prev.get("p_fast_success") is not None else None)
     score_delta = (round(cur["rule_score"] - prev["rule_score"], 3)
                    if cur.get("rule_score") is not None and prev.get("rule_score") is not None else None)
+    gate = ("reject" if (p_delta is not None and p_delta < 0) else
+            "accept" if (p_delta is not None and p_delta > 0) else "hold")
     return {"schema": SCHEMA, "contract": cur["contract"], "mode": cur["mode"],
+            "preview_gate": gate,
+            "gate_note": "预览门禁: p 变差 reject 不保留改版, p 上涨 accept, 不变/无 p hold 交人工",
             "recheck": True, "abstain": cur["abstain"],
             "p_before": prev.get("p_fast_success"), "p_after": cur["p_fast_success"],
             "p_delta": p_delta,
@@ -217,12 +221,17 @@ def main():
         i = args.index("--mode"); mode = args[i + 1]; del args[i:i + 2]
     if mode not in MODES:
         print(f"--mode 必须是 {MODES}"); return 2
+    ci = "--ci" in args
+    if ci: args.remove("--ci")
     if len(args) >= 2 and args[0] == "annotate":
-        print(json.dumps(annotate(args[1], mode), ensure_ascii=False, indent=1))
+        r = annotate(args[1], mode)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        if ci: return {"pass": 0, "revise": 1, "abstain": 2}[r["verdict"]]
     elif len(args) >= 3 and args[0] == "recheck":
         prev = json.load(open(args[1]))
-        print(json.dumps(recheck(prev, args[2], mode if "--mode" in sys.argv else None),
-                         ensure_ascii=False, indent=1))
+        r = recheck(prev, args[2], mode if "--mode" in sys.argv else None)
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        if ci: return {"accept": 0, "reject": 1, "hold": 2}[r["preview_gate"]]
     else:
         print(__doc__); return 2
     return 0
