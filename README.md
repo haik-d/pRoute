@@ -2,6 +2,8 @@
 
 #嘉立创EDA AI生态热身赛
 
+**一句话安装 skill**: 把「从 https://github.com/haik-d/pRoute 安装 pRoute skill，装好跑一遍演示给我看」发给你的 AI 编程助手。见 `skill/`。
+
 **一键演示** (不用装 EDA、不用账号): `cd delivery && python3 demo.py`
 三态实机记录 + 现场样本板预测 + 证据报告导出 (md/html/json)。
 
@@ -17,6 +19,8 @@
 CI 门禁: `python3 jlc_entry.py board.dsn --ci` 退出码 {1}=0 / {0}=1 / {0,1}=2;
 `qc_agent.py annotate|recheck --ci` pass/accept=0, revise/reject=1, abstain/hold=2。
 预览门禁: AI 改版 p 变差 reject 不保留, 不变 hold 交人工。
+事务留痕: AI 改布局写回前快照原坐标, 复检 p 变差自动回滚, snapshot/preview/applied/recheck/rollback 全程记录。
+弃权大白话: {0,1} 就是拿不准, 先跑快速档实测, 别把返工一周押在猜上。
 报告导出: `jlc_entry.py board.dsn --report DIR` 出 md/html/json。
 
 > **数字口径更正（2026-12-29）**：2026-12-28 发现 DSN 解析漏读 rotate 子列表中的焊盘，千板管线特征焊盘数少计。已修复解析（`delivery/struct_features.py`、`experiments/dsn_features.py`）并整套重算：580/957 板特征变化，标签不变、未重跑布线，拆分口径不变。下文千板数字为重算后现行口径，报告见 `experiments/expand1000_2026-12-25/千板重算-rotate修复-2026-12-29.md`。

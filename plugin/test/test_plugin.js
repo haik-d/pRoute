@@ -350,11 +350,12 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
     const beforeX = comps[0]._x;
     const r = await runAiRevise(eda, predict, model, { qcAnnotate, qcRecheck },
       { confirm: async text => { assert(text.includes('U1')); return true; } });
-    assert.strictEqual(r.status, 'applied', JSON.stringify(r));
-    assert.strictEqual(state.modifies.length, 2);
-    assert(Math.abs(comps[0]._x - beforeX + 2000 / 25.4) < 1e-4, 'U1 dx -2mm 写回 mil diff=' + (comps[0]._x - beforeX));
+    assert(['applied','rolled_back'].includes(r.status), JSON.stringify(r.status)); assert(r.trace[0].stage==='snapshot');
+    assert.strictEqual(state.modifies.length, r.status==='rolled_back' ? 4 : 2);
+    if (r.status==='rolled_back') assert(Math.abs(comps[0]._x - beforeX) < 1e-4, '回滚恢复原坐标');
+    else assert(Math.abs(comps[0]._x - beforeX + 2000 / 25.4) < 1e-4);
     assert.strictEqual(typeof r.recheck.p_delta, 'number');
-    assert(formatAiResult(r).includes('复检 p'));
+    assert(formatAiResult(r).includes('复检 p') || formatAiResult(r).includes('回滚'));
     assert(!JSON.stringify(state.stored).includes('test-key-123'), '存储摘要不带 key');
     console.log('ai revise mock ok p', r.recheck.p_before, '->', r.recheck.p_after);
   }
@@ -486,7 +487,7 @@ const { collectBoard, runPredict, polygonPoints } = require('../src/index.js');
       confirm: async () => true,
       onProgress: async s => stages.push(s),
     });
-    assert.strictEqual(r.status, 'applied');
+    assert(['applied','rolled_back'].includes(r.status)); assert(r.trace && r.trace[0].stage==='snapshot');
     assert.deepStrictEqual(stages,
       ['reading', 'annotating', 'calibrating', 'requesting', 'validating', 'confirming', 'applying', 'rechecking']);
   }

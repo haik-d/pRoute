@@ -97,7 +97,7 @@ function formatResult(r) {
     `拥塞热点约 (${(r.hotspot.x / 1000).toFixed(1)}mm, ${(r.hotspot.y / 1000).toFixed(1)}mm), RUDY ${r.hotspot.rudy.toFixed(2)} / 容量 ${r.cap.toFixed(2)}`,
     '',
     '口径: 44 结构特征 GBM, 千板版 train462 拟合, test231 AUC 0.851 (A档0.828)。器件级着色未校准, 只标热点。',
-    '预测不准时系统弃权 ({0,1}), 不硬报。',
+    '弃权 ({0,1}) 就是拿不准: 这项我没把握, 你自己留个心。先跑快速档实测, 别把返工一周押在猜上。',
   ].join('\n');
 }
 
@@ -214,7 +214,7 @@ async function runAiRevise(edaObj, predictFn, model, qc, deps) {
     `p ${ann.p_fast_success.toFixed(3)} -> 预览 ${preview.p_fast_success.toFixed(3)} (模拟, 写回后实读复检为准)`,
     preview.p_fast_success < ann.p_fast_success
       ? '预览门禁: p 变差, 建议取消, 不保留这版改动。' : '预览门禁: p 未变差。',
-    ann.verdict === 'abstain' ? '当前判定弃权, p 只作参考。' : '',
+    ann.verdict === 'abstain' ? '当前判定弃权: 拿不准, p 只作参考, 先实测再下单。' : '',
     '应用前建议先保存工程。应用后可在 EDA 里撤销。',
   ].filter(Boolean).join('\n');
   await progress('confirming');
@@ -223,19 +223,36 @@ async function runAiRevise(edaObj, predictFn, model, qc, deps) {
   if (!confirmed) return { status: 'cancelled', before: ann, plan, applied, rejected,
                             p_preview: preview.p_fast_success, preview_gate: preview.p_fast_success < ann.p_fast_success ? 'reject' : 'accept', model: reply.model, usage: reply.usage };
   await progress('applying');
+  // 事务快照: 写回前留原坐标, 复检变差自动回滚, 全程留痕
+  const snapshot = applied.map(m => ({ id: m.id, designator: m.designator || '', from_mm: m.from_mm, to_mm: m.to_mm }));
+  const trace = [{ stage: 'snapshot', at: new Date().toISOString(), moves: snapshot },
+                 { stage: 'preview', p_before: ann.p_fast_success, p_preview: preview.p_fast_success }];
   await applyMovesInEda(edaObj, applied);
+  trace.push({ stage: 'applied', at: new Date().toISOString(), count: applied.length });
   await progress('rechecking');
   const boardAfter = await collectBoard(edaObj);
   const after = predictFn(boardAfter, model);
   const recheck = qc.qcRecheck(ann, boardAfter, after);
-  const result = { status: 'applied', before: ann, plan, applied, rejected,
-                   p_preview: preview.p_fast_success, recheck,
+  trace.push({ stage: 'recheck', p_before: recheck.p_before, p_after: recheck.p_after, p_delta: recheck.p_delta });
+  let rolledBack = false, rollbackFailed = [];
+  if (recheck.p_delta < 0) {
+    // 复检变差不保留: 回滚到快照
+    for (const m of snapshot) {
+      try { await edaObj.pcb_PrimitiveComponent.modify(m.id, { x: m.from_mm[0] * 1000 / MIL, y: m.from_mm[1] * 1000 / MIL }); }
+      catch (e) { rollbackFailed.push(m.designator || m.id); }
+    }
+    rolledBack = rollbackFailed.length === 0;
+    trace.push({ stage: 'rollback', ok: rolledBack, failed: rollbackFailed });
+  }
+  const result = { status: rolledBack ? 'rolled_back' : 'applied', before: ann, plan, applied, rejected,
+                   p_preview: preview.p_fast_success, recheck, snapshot, trace, rolled_back: rolledBack,
+                   rollback_failed: rollbackFailed,
                    model: reply.model, usage: reply.usage };
   try {
     await edaObj.sys_Storage.setExtensionUserConfig('proute_last_ai_result', JSON.stringify({
       status: result.status, model: result.model, applied, rejected_count: rejected.length,
       p_before: recheck.p_before, p_after: recheck.p_after, p_delta: recheck.p_delta,
-      verdict_before: recheck.verdict_before, verdict_after: recheck.verdict_after }));
+      verdict_before: recheck.verdict_before, verdict_after: recheck.verdict_after, trace }));
   } catch (e) { /* 存摘要失败不挡结果 */ }
   return result;
 }
@@ -246,6 +263,8 @@ function formatAiResult(r) {
     return `模型 ${r.model} 提了 ${r.proposed} 个移位, 全被校验拦下, 板子没动。\n` +
       r.rejected.map(x => '- ' + x.why).join('\n');
   if (r.status === 'cancelled') return '已取消, 板子没动。';
+  if (r.status === 'rolled_back')
+    return `复检 p ${r.recheck.p_before.toFixed(3)} -> ${r.recheck.p_after.toFixed(3)} 变差, 已回滚到改前快照, 这版不保留。记录已留痕。`;
   const rc = r.recheck;
   return [
     `已应用 ${r.applied.length} 个移位${r.rejected.length ? `, 拦下 ${r.rejected.length} 个` : ''} (模型 ${r.model})`,
