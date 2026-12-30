@@ -267,6 +267,16 @@ AI 按标注改布局前，先在本地模拟校准候选移位集，再把收�
 
 所以现行预览校准保留贪心：平移空间里够用，评估便宜，稳健口径下对接式
 不产生新涨法。以后扩旋转自由度或换更平滑的打分，再测对接式采样。
+
+补测模型实跑（DeepSeek 直连 deepseek-flash 关思考，15 次调用）：
+HiFi 上贪心校准集 3/3 通过 p 0.258→0.379，对接 v2 稳健集同为 JP2
+单移 2/2 同数，模型这一环不区分搜索方法；对接 v1 尖峰集模型照单
+全收，中心 p 涨到 0.500 比稳健集还高，但 ±0.4mm 稳健分只有 0.275
+低于改前，只看中心 p 会选错集。oasis/sample 两边都校准不出，
+DeepSeek 宽范围 0/4、对接集 0/4（oasis 移位因 dx 范围被板边钳成
+单点 -0.47mm、模型给 -0.5mm 被校验拦；sample 移位落进板边裕量
+被 apply 拦）。选贪心结论不变。报告与原始记录：
+`delivery/deepseek-calibrated-20261230/`。
 报告、脚本与原始结果：`delivery/docking-pose-20261230/`
 （对比报告、results.json、results2.json、run_docking.js、run_docking2.js、
 export_boards.py）。boards.json 为本地板数据导出，逐板许可未核，不入仓，
