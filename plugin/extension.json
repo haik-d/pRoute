@@ -3,7 +3,7 @@
   "bugs": "",
   "categories": "Other",
   "dependentExtensions": {},
-  "description": "布线前预测 PCB 可布通性, 给校准置信度与 triage 建议, 不准时弃权。纯本地计算, 不联网, 不改板。",
+  "description": "布线前预测 PCB 可布通性, 给校准置信度与 triage 建议, 不准时弃权。预测纯本地不联网; 可选填自己的 API key 调模型按标注改布局, 确认后写回并复检。",
   "displayName": "pRoute 布线前预测",
   "engines": {
     "eda": "^3.2.0"
@@ -14,6 +14,11 @@
       {
         "id": "prouteMenuHome",
         "menuItems": [
+          {
+            "id": "prouteApiSettingsHome",
+            "registerFn": "prouteApiSettings",
+            "title": "API 设置"
+          },
           {
             "id": "prouteAboutHome",
             "registerFn": "about",
@@ -31,6 +36,16 @@
             "id": "proutePredict",
             "registerFn": "proutePredict",
             "title": "布线前预测"
+          },
+          {
+            "id": "prouteAiRevise",
+            "registerFn": "prouteAiRevise",
+            "title": "AI 按标注改布局"
+          },
+          {
+            "id": "prouteApiSettings",
+            "registerFn": "prouteApiSettings",
+            "title": "API 设置"
           },
           {
             "id": "prouteAbout",
@@ -59,5 +74,5 @@
     "url": ""
   },
   "uuid": "3b5e7f2a8c4d4a1e9f6b2d7c5a8e1b40",
-  "version": "0.2.0"
+  "version": "0.3.10"
 }

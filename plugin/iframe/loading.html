@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>pRoute AI 改布局</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; padding: 26px 28px; color: #f5f5f7; background: #101014;
+         font-variant-numeric: tabular-nums; }
+  .spin { width: 34px; height: 34px; border-radius: 50%;
+          border: 3px solid #2c2c34; border-top-color: #30d158;
+          animation: r 0.9s linear infinite; margin-bottom: 16px; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  h1 { font-size: 19px; margin: 0 0 6px; }
+  #stage { font-size: 14px; line-height: 1.55; }
+  #meta { color: #98989f; font-size: 12.5px; line-height: 1.6; margin-top: 8px;
+          white-space: pre-wrap; word-break: break-all; }
+  .bar { height: 4px; border-radius: 2px; background: #2c2c34; margin-top: 18px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 38%; border-radius: 2px; background: #30d158;
+           animation: slide 1.4s ease-in-out infinite alternate; }
+  @keyframes slide { from { margin-left: 0; } to { margin-left: 62%; } }
+</style>
+</head>
+<body>
+<div class="spin"></div>
+<h1>AI 按标注改布局</h1>
+<div id="stage">正在准备…</div>
+<div id="meta"></div>
+<div class="bar"><i></i></div>
+<script>
+const STAGES = {
+  starting: '正在准备…',
+  reading: '正在读当前板…',
+  annotating: 'pRoute 正在标注最可能有问题处…',
+  calibrating: '本地模拟校准移位范围, 可能要一会儿…',
+  requesting: '已把标注发给模型，等它回移位。推理模型可能要等几十秒。',
+  retrying: '模型上一轮没回内容，关了思考再试一次…',
+  validating: '模型回了，正在校验移位…',
+  applying: '正在把确认的移位写回板子…',
+  rechecking: '写完了，正在复检…',
+};
+let startedAt = Date.now(), model = '', stage = 'starting';
+function render() {
+  const sec = Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+  document.getElementById('stage').textContent = STAGES[stage] || STAGES.starting;
+  document.getElementById('meta').textContent =
+    (model ? '模型 ' + model + ' · ' : '') + '已等 ' + sec + ' 秒\n' +
+    '确认弹窗出现前板子不会动。关掉这个窗口不会取消请求，结果回来还会弹窗。';
+}
+async function poll() {
+  try {
+    const raw = await eda.sys_Storage.getExtensionUserConfig('proute_ai_progress');
+    const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (p) {
+      if (p.stage) stage = p.stage;
+      if (p.model) model = p.model;
+      if (p.startedAt) startedAt = p.startedAt;
+    }
+  } catch (e) { /* 读不到就按本地计时显示 */ }
+  render();
+}
+poll();
+setInterval(poll, 600);
+setInterval(render, 1000);
+</script>
+</body>
+</html>

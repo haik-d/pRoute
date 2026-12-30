@@ -1,5 +1,7 @@
 // pRoute 嘉立创EDA专业版扩展入口. PCB 页菜单「pRoute 布线前预测」点开跑.
-// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 纯本地计算, 不联网不写板.
+// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 预测纯本地计算,
+// 不联网不写板. 可选 AI 改布局 (src/ai.js): 用户自填 key 才联网调模型,
+// 移位经校验和用户确认后才写回, 写后复检; 没填 key 原功能不变.
 // API 依据 prodocs.lceda.cn 扩展 API (BETA): pcb_PrimitiveComponent.getAll /
 // getAllPinsByPrimitiveId, pcb_PrimitivePolyline.getAll('',11),
 // getState_Polygon().getSource(), sys_Dialog.showInformationMessage,
@@ -35,6 +37,7 @@ async function collectBoard(eda) {
     const id = String(state(c, 'PrimitiveId'));
     components.push({ id, x: (state(c, 'X') || 0) * MIL, y: (state(c, 'Y') || 0) * MIL,
                       rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1,
+                      locked: !!state(c, 'PrimitiveLock'),
                       designator: String(state(c, 'Designator') || state(c, 'Name') || '') });
     let pads = [];
     try { pads = (typeof c.getAllPins === 'function' ? await c.getAllPins()
@@ -126,6 +129,199 @@ async function runPredict(eda, predictFn, model) {
   return r;
 }
 
+// ---- 可选 AI 改布局: 自填 key -> 模型提移位 -> 校验 -> 用户确认 -> 写回 -> 复检 ----
+function aiModule() {
+  // 打包后 ai.js 与本文件同脚本 (全局函数); Node 测试时 require
+  if (typeof normalizeAiConfig !== 'undefined') return {
+    AI_CONFIG_KEY, normalizeAiConfig, aiConfigProblems, buildEvacuationPlan, buildAiPrompt,
+    parseAiMoves, validateAiMoves, applyMovesToBoard, callAiModel };
+  return require('./ai.js');
+}
+async function loadAiConfig(edaObj, ai) {
+  let raw = null;
+  try { raw = await edaObj.sys_Storage.getExtensionUserConfig(ai.AI_CONFIG_KEY); } catch (e) { raw = null; }
+  return ai.normalizeAiConfig(raw);
+}
+function confirmDialog(edaObj, content, title) {
+  return new Promise(resolve => {
+    const dlg = edaObj && edaObj.sys_Dialog;
+    if (!dlg || typeof dlg.showConfirmationMessage !== 'function') return resolve(false);
+    let settled = false;
+    try {
+      dlg.showConfirmationMessage(content, title, '应用移位', '取消', clicked => {
+        if (!settled) { settled = true; resolve(!!clicked); }
+      });
+    } catch (e) { resolve(false); }
+  });
+}
+async function applyMovesInEda(edaObj, applied) {
+  const api = edaObj && edaObj.pcb_PrimitiveComponent;
+  if (!api || typeof api.modify !== 'function')
+    throw new Error('当前 EDA 版本没有 pcb_PrimitiveComponent.modify, 没法写回移位');
+  const done = [];
+  try {
+    for (const m of applied) {
+      const ret = await api.modify(m.id, { x: m.to_mm[0] * 1000 / MIL, y: m.to_mm[1] * 1000 / MIL });
+      if (ret === undefined || ret === null) throw new Error('modify 没返回器件: ' + (m.designator || m.id));
+      done.push(m);
+    }
+  } catch (e) {
+    // 中途失败尽力回滚已移器件, 回滚结果如实报
+    const rollbackFailed = [];
+    for (const m of done) {
+      try { await api.modify(m.id, { x: m.from_mm[0] * 1000 / MIL, y: m.from_mm[1] * 1000 / MIL }); }
+      catch (e2) { rollbackFailed.push(m.designator || m.id); }
+    }
+    throw new Error(String(e && e.message || e) +
+      (done.length ? `; 已回滚 ${done.length - rollbackFailed.length}/${done.length} 个` +
+        (rollbackFailed.length ? `, 回滚失败: ${rollbackFailed.join(',')}` : '') : ''));
+  }
+  return done;
+}
+async function runAiRevise(edaObj, predictFn, model, qc, deps) {
+  const ai = (deps && deps.ai) || aiModule();
+  const progress = async stage => {
+    if (deps && typeof deps.onProgress === 'function') {
+      try { await deps.onProgress(stage); } catch (e) { /* 进度显示失败不挡主流程 */ }
+    }
+  };
+  const cfg = (deps && deps.config) ? ai.normalizeAiConfig(deps.config) : await loadAiConfig(edaObj, ai);
+  const problems = ai.aiConfigProblems(cfg);
+  if (problems.length) return { status: 'no_config', problems };
+  await progress('reading');
+  const board = await collectBoard(edaObj);
+  await progress('annotating');
+  const before = predictFn(board, model);
+  const ann = qc.qcAnnotate(board, before);
+  await progress('calibrating');
+  const plan = ai.buildEvacuationPlan(board, ann, predictFn, model);
+  const prompt = ai.buildAiPrompt(board, ann, plan);
+  await progress('requesting');
+  const reply = await ai.callAiModel(edaObj, cfg, prompt,
+    { ...(deps || {}), onProgress: progress });
+  await progress('validating');
+  const proposed = ai.parseAiMoves(reply.content);
+  const { applied, rejected } = ai.validateAiMoves(board, proposed, plan);
+  if (!applied.length) return { status: 'no_moves', before: ann, plan, proposed: proposed.length, rejected,
+                                 model: reply.model, usage: reply.usage };
+  const preview = predictFn(ai.applyMovesToBoard(board, applied), model);
+  const lines = applied.map(m =>
+    `${m.designator || m.id}: dx ${m.dx_mm}mm, dy ${m.dy_mm}mm` + (m.clamped ? ' (已钳制)' : ''));
+  const confirmText = [
+    `模型 ${reply.model} 提了 ${applied.length} 个移位${rejected.length ? `, ${rejected.length} 个被校验拦下` : ''}:`,
+    `疏散: 主热点 ${plan.primary_hotspot_mm}mm 朝${plan.emptiest_quadrant} ${plan.evacuation_direction}, 只移候选器件`,
+    ...lines, '',
+    `p ${ann.p_fast_success.toFixed(3)} -> 预览 ${preview.p_fast_success.toFixed(3)} (模拟, 写回后实读复检为准)`,
+    ann.verdict === 'abstain' ? '当前判定弃权, p 只作参考。' : '',
+    '应用前建议先保存工程。应用后可在 EDA 里撤销。',
+  ].filter(Boolean).join('\n');
+  await progress('confirming');
+  const confirmed = deps && typeof deps.confirm === 'function'
+    ? await deps.confirm(confirmText) : await confirmDialog(edaObj, confirmText, 'pRoute AI 改布局');
+  if (!confirmed) return { status: 'cancelled', before: ann, plan, applied, rejected,
+                            p_preview: preview.p_fast_success, model: reply.model, usage: reply.usage };
+  await progress('applying');
+  await applyMovesInEda(edaObj, applied);
+  await progress('rechecking');
+  const boardAfter = await collectBoard(edaObj);
+  const after = predictFn(boardAfter, model);
+  const recheck = qc.qcRecheck(ann, boardAfter, after);
+  const result = { status: 'applied', before: ann, plan, applied, rejected,
+                   p_preview: preview.p_fast_success, recheck,
+                   model: reply.model, usage: reply.usage };
+  try {
+    await edaObj.sys_Storage.setExtensionUserConfig('proute_last_ai_result', JSON.stringify({
+      status: result.status, model: result.model, applied, rejected_count: rejected.length,
+      p_before: recheck.p_before, p_after: recheck.p_after, p_delta: recheck.p_delta,
+      verdict_before: recheck.verdict_before, verdict_after: recheck.verdict_after }));
+  } catch (e) { /* 存摘要失败不挡结果 */ }
+  return result;
+}
+function formatAiResult(r) {
+  if (r.status === 'no_config')
+    return '还没配 API: ' + r.problems.join('；') + '。\n在菜单「pRoute -> API 设置」填自己的 key 后再跑。没配 key 时预测功能照常, 不联网。';
+  if (r.status === 'no_moves')
+    return `模型 ${r.model} 提了 ${r.proposed} 个移位, 全被校验拦下, 板子没动。\n` +
+      r.rejected.map(x => '- ' + x.why).join('\n');
+  if (r.status === 'cancelled') return '已取消, 板子没动。';
+  const rc = r.recheck;
+  return [
+    `已应用 ${r.applied.length} 个移位${r.rejected.length ? `, 拦下 ${r.rejected.length} 个` : ''} (模型 ${r.model})`,
+    ...r.applied.map(m => `${m.designator || m.id}: dx ${m.dx_mm}mm, dy ${m.dy_mm}mm`),
+    `复检 p ${rc.p_before.toFixed(3)} -> ${rc.p_after.toFixed(3)} (${rc.p_delta >= 0 ? '+' : ''}${rc.p_delta.toFixed(3)}), ` +
+    `判定 ${rc.verdict_before} -> ${rc.verdict_after}`,
+    rc.findings_resolved.length ? '已消除: ' + rc.findings_resolved.join(', ') : '',
+    rc.findings_new.length ? '新出现: ' + rc.findings_new.join(', ') : '',
+    'p 是快速档布通概率估计, 不是布通保证。改动可在 EDA 里撤销。',
+  ].filter(Boolean).join('\n');
+}
+// 加载弹窗: 点菜单立刻打开, 阶段经 sys_Storage 传给 iframe/loading.html 轮询显示.
+// 确认弹窗前关掉加载窗 (免得挡确认), 确认后写回/复检再打开. 全程失败都不挡主流程.
+function makeAiProgressUi(edaObj) {
+  const ID = 'proute-ai-loading';
+  const startedAt = Date.now();
+  let open = false, modelName = '';
+  const writeStage = async stage => {
+    try {
+      await edaObj.sys_Storage.setExtensionUserConfig('proute_ai_progress',
+        JSON.stringify({ stage, model: modelName, startedAt, updatedAt: Date.now() }));
+    } catch (e) { /* 写不进去弹窗按本地计时显示 */ }
+  };
+  const openWin = async () => {
+    if (open) return;
+    try {
+      const ok = await edaObj.sys_IFrame.openIFrame('/iframe/loading.html', 420, 300, ID,
+        { title: 'pRoute AI 改布局' });
+      open = ok !== false;
+    } catch (e) { open = false; }
+  };
+  const closeWin = async () => {
+    if (!open) return;
+    open = false;
+    try { await edaObj.sys_IFrame.closeIFrame(ID); } catch (e) { /* 用户已手动关 */ }
+  };
+  return {
+    async start(model) { modelName = model || ''; await writeStage('starting'); await openWin(); },
+    async onProgress(stage) {
+      if (stage === 'confirming') { await closeWin(); return; }
+      await writeStage(stage);
+      await openWin();
+    },
+    close: closeWin,
+  };
+}
+async function prouteAiRevise() {
+  const ui = makeAiProgressUi(eda);
+  try {
+    const qc = (typeof qcAnnotate !== 'undefined') ? { qcAnnotate, qcRecheck } : require('./qc.js');
+    // 先读配置拿模型名给弹窗显示; 没配 key 也先出弹窗再转设置页, 不再点了没反应
+    let modelName = '';
+    try { modelName = (await loadAiConfig(eda, aiModule())).model; } catch (e) { /* 配置坏 runAiRevise 会报 */ }
+    await ui.start(modelName);
+    const r = await runAiRevise(eda, predict, MODEL, qc, { onProgress: ui.onProgress });
+    await ui.close();
+    if (r.status === 'no_config') {
+      eda.sys_Dialog.showInformationMessage(formatAiResult(r), 'pRoute AI 改布局');
+      await prouteApiSettings();
+      return;
+    }
+    eda.sys_Dialog.showInformationMessage(formatAiResult(r), 'pRoute AI 改布局');
+    if (r.status === 'applied') { try { await runPredict(eda, predict, MODEL); } catch (e) {} }
+  } catch (e) {
+    await ui.close();
+    eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute AI 改布局');
+  }
+}
+async function prouteApiSettings() {
+  try {
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/settings.html', 480, 720, 'proute-api-settings',
+      { title: 'pRoute API 设置' });
+    if (!opened) throw new Error('设置窗口没打开');
+  } catch (e) {
+    eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute API 设置');
+  }
+}
+
 async function proutePredict() {
   try { await runPredict(eda, predict, MODEL); }
   catch (e) { eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute 布线前预测'); }
@@ -134,6 +330,7 @@ function about() {
   eda.sys_Dialog.showInformationMessage(
     'pRoute: 布线前预测 PCB 可布通性, 给校准置信度, 不准时弃权。\n' +
     '在 PCB 页点菜单「pRoute 布线前预测」运行, 纯本地计算, 不联网, 不改板。\n' +
+    '可选: 「API 设置」填自己的 key 后, 「AI 按标注改布局」调模型提移位, 确认后写回并复检。\n' +
     '仓库: github.com/haik-d/pRoute (#嘉立创EDA AI生态热身赛)', 'pRoute');
 }
 // 质检层 ExternalApi: 画板 AI/其他扩展/runApi 调用
@@ -163,4 +360,5 @@ try { // 扩展主线程加载即注册; Node 测试环境无 eda/qc 全局则�
   if (typeof eda !== 'undefined' && typeof qcAnnotate !== 'undefined')
     registerQcApi(eda, predict, MODEL, { qcAnnotate, qcRecheck });
 } catch (e) { /* 注册失败不挡菜单预测 */ }
-if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi };
+if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi,
+  loadAiConfig, applyMovesInEda, runAiRevise, formatAiResult, makeAiProgressUi };

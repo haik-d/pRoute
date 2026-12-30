@@ -278,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q
 const QC_MODES = ['model', 'rule', 'both'];
 const HAND_FEATURES = ['pindens_smooth_peak', 'cut19_ratio_mean', 'rudy_overflow_frac_pos'];
 function qcContract(mode) {
-  return { schema: 'proute-qc/1', contract_version: 1, producer: 'pRoute plugin v0.2.0', mode,
+  return { schema: 'proute-qc/1', contract_version: 1, producer: 'pRoute plugin v0.3.0', mode,
     p_definition: 'p_fast_success = P(FreeRouting 快速档 max_passes=3/180s 完整布通 | 布局/网表/规则/路由器/努力/种子); 非嘉立创布通保证',
     verdict_enum: ['pass', 'revise', 'abstain'],
     finding_required_fields: ['id', 'severity', 'kind', 'detail', 'action'],
@@ -307,9 +307,17 @@ function qcRuleScore(features) {
 }
 function qcRuleBand(score) { return score >= 0.66 ? 'pass' : (score <= 0.33 ? 'revise' : 'abstain'); }
 
+function qcBoardExtentUm(board) {
+  // 实机重建板可能读不到板框: 与 predict 一样退到引脚包围盒, 不许算出 NaN 热点
+  const boundary = (board.boundary || []).filter(q => q && Number.isFinite(q[0]) && Number.isFinite(q[1]));
+  const pts = boundary.length >= 2 ? boundary
+    : (board.pins || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => [p.x, p.y]);
+  if (!pts.length) return { x0: 0, x1: 0, y0: 0, y1: 0 };
+  const bx = pts.map(q => q[0]), by = pts.map(q => q[1]);
+  return { x0: Math.min(...bx), x1: Math.max(...bx), y0: Math.min(...by), y1: Math.max(...by) };
+}
 function qcHotspots(board, topk = 5, grid = 16) {
-  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
-  const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+  const { x0, x1, y0, y1 } = qcBoardExtentUm(board);
   const cw = (x1 - x0) / grid, ch = (y1 - y0) / grid, cells = {};
   for (const pin of board.pins) {
     const i = cw ? Math.min(grid - 1, Math.max(0, Math.floor((pin.x - x0) / cw))) : 0;
@@ -386,12 +394,12 @@ function qcAnnotate(board, r, opts) {
   });
   const verdict = (r.ood && r.ood.ood) ? 'abstain'
     : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : (pset === '{0}' ? 'revise' : 'abstain')));
-  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const ext = qcBoardExtentUm(board);
   return {
     schema: 'proute-qc/1', contract: qcContract(mode), mode, abstain: verdict === 'abstain',
     format: 'eda-plugin',
-    board_mm: [+((Math.max(...bx) - Math.min(...bx)) / 1000).toFixed(1),
-               +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
+    board_mm: [+((ext.x1 - ext.x0) / 1000).toFixed(1),
+               +((ext.y1 - ext.y0) / 1000).toFixed(1)],
     components: r.components, pins: r.pins,
     p_fast_success: mode === 'rule' ? null : +p.toFixed(3),
     conformal_set: mode === 'rule' ? null : pset, q: 0.6879,
@@ -424,10 +432,558 @@ function qcRecheck(prev, board, r, opts) {
     current: cur };
 }
 
-if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots, qcContract, qcRuleScore, qcRuleBand };
+if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots, qcBoardExtentUm, qcContract, qcRuleScore, qcRuleBand };
+
+// pRoute 可选 AI 改布局: 用户自填 OpenAI 兼容 API, 模型只提移位 JSON,
+// pRoute 确定性校验/钳制移位, 用户确认后才写回 EDA, 写后复检.
+// 没填 key 时本模块不联网、不改板, 原预测功能不变.
+// 网络走 eda.sys_ClientUrl.request (官方外部请求 API, 需用户开启扩展
+// 外部交互权限, 且服务端须允许 CORS); Node 测试注入同形状 mock.
+'use strict';
+const AI_CONFIG_KEY = 'proute_api_config';
+const AI_MAX_MOVES = 8;
+const AI_MAX_SHIFT_MM = 10;
+const AI_PLAN_MAX_MOVES = 6;
+const AI_PLAN_MAX_SHIFT_MM = 6;
+
+function normalizeAiConfig(raw) {
+  let cfg = raw;
+  if (typeof raw === 'string') { try { cfg = JSON.parse(raw); } catch (e) { cfg = null; } }
+  if (!cfg || typeof cfg !== 'object') cfg = {};
+  let extra = cfg.extraBody;
+  if (typeof extra === 'string') {
+    if (!extra.trim()) extra = null;
+    else { try { extra = JSON.parse(extra); } catch (e) { throw new Error('高级参数不是合法 JSON 对象'); } }
+  }
+  if (extra != null && (typeof extra !== 'object' || Array.isArray(extra)))
+    throw new Error('高级参数须是 JSON 对象');
+  return {
+    baseUrl: String(cfg.baseUrl || '').replace(/\s+/g, '').replace(/\/+$/, ''),
+    // 输入法会把模型名里的连字符吃成空格 (实机 claude-sonnet-5-6 变
+    // claude-sonnet 5 6), 模型 id 本身不含空格, 空格一律还原成连字符
+    model: String(cfg.model || '').trim().replace(/\s+/g, '-').replace(/-+/g, '-'),
+    apiKey: String(cfg.apiKey || '').trim(),
+    extraBody: extra || null,
+  };
+}
+function aiConfigProblems(cfg) {
+  const problems = [];
+  if (!cfg.apiKey) problems.push('没填 API Key');
+  if (!cfg.model) problems.push('没填模型名');
+  if (!cfg.baseUrl) problems.push('没填 API 地址');
+  else if (!/^https:\/\//i.test(cfg.baseUrl) &&
+           !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(cfg.baseUrl))
+    problems.push('API 地址须是 https:// 开头 (本机 localhost 可用 http)');
+  return problems;
+}
+function chatCompletionsUrl(baseUrl) {
+  const base = String(baseUrl || '').trim().replace(/\/+$/, '');
+  return /\/chat\/completions$/i.test(base) ? base : base + '/chat/completions';
+}
+function redactSecret(text, secret) {
+  let s = String(text == null ? '' : text);
+  if (secret) s = s.split(secret).join('***');
+  return s;
+}
+
+function boardExtentMm(board) {
+  const boundary = (board.boundary || []).filter(q => q && Number.isFinite(q[0]) && Number.isFinite(q[1]));
+  const pts = boundary.length >= 2 ? boundary
+    : (board.pins || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => [p.x, p.y]);
+  if (!pts.length) return { x0: 0, x1: 0, y0: 0, y1: 0 };
+  const xs = pts.map(q => q[0] / 1000), ys = pts.map(q => q[1] / 1000);
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+}
+function buildEvacuationPlan(board, annotation, predictFn, model) {
+  const ext = boardExtentMm(board);
+  const width = Math.max(ext.x1 - ext.x0, 0.001), height = Math.max(ext.y1 - ext.y0, 0.001);
+  const cx = (ext.x0 + ext.x1) / 2, cy = (ext.y0 + ext.y1) / 2;
+  const quadrants = [
+    { name: '左下', center_mm: [ext.x0 + width / 4, ext.y0 + height / 4], pins: 0 },
+    { name: '右下', center_mm: [ext.x0 + width * 3 / 4, ext.y0 + height / 4], pins: 0 },
+    { name: '左上', center_mm: [ext.x0 + width / 4, ext.y0 + height * 3 / 4], pins: 0 },
+    { name: '右上', center_mm: [ext.x0 + width * 3 / 4, ext.y0 + height * 3 / 4], pins: 0 },
+  ];
+  for (const pin of board.pins || []) {
+    const q = (pin.x / 1000 >= cx ? 1 : 0) + (pin.y / 1000 >= cy ? 2 : 0);
+    quadrants[q].pins++;
+  }
+  const hotspots = (annotation.findings || [])
+    .filter(f => Array.isArray(f.cell_mm) && f.cell_mm.length >= 2 &&
+      Number.isFinite(+f.cell_mm[0]) && Number.isFinite(+f.cell_mm[1]))
+    .map(f => ({ id: f.id, cell_mm: [+f.cell_mm[0], +f.cell_mm[1]],
+                 pins_in_cell: f.pins_in_cell || null }));
+  const primary = hotspots[0] ? hotspots[0].cell_mm : [cx, cy];
+  const cells = [];
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++)
+    cells.push({ center_mm: [ext.x0 + width * (i + .5) / 4, ext.y0 + height * (j + .5) / 4], pins: 0 });
+  for (const pin of board.pins || []) {
+    const i = Math.min(3, Math.max(0, Math.floor((pin.x / 1000 - ext.x0) / width * 4)));
+    const j = Math.min(3, Math.max(0, Math.floor((pin.y / 1000 - ext.y0) / height * 4)));
+    cells[j * 4 + i].pins++;
+  }
+  const targetCell = [...cells].sort((a, b) => a.pins - b.pins ||
+    Math.hypot(b.center_mm[0] - primary[0], b.center_mm[1] - primary[1]) -
+    Math.hypot(a.center_mm[0] - primary[0], a.center_mm[1] - primary[1]))[0];
+  const target = { name: (targetCell.center_mm[1] >= cy ? '上' : '下') +
+      (targetCell.center_mm[0] >= cx ? '右' : '左') + '空区',
+    center_mm: targetCell.center_mm, pins: targetCell.pins };
+  const vx = target.center_mm[0] - primary[0], vy = target.center_mm[1] - primary[1];
+  const sign = (v, span) => Math.abs(v) < span * 0.08 ? 0 : Math.sign(v);
+  const sx = sign(vx, width), sy = sign(vy, height);
+  const direction = [
+    sx > 0 ? '向右' : (sx < 0 ? '向左' : '横向少动'),
+    sy > 0 ? '向上' : (sy < 0 ? '向下' : '纵向少动'),
+  ].join('、');
+  const forbiddenRadius = Math.max(2, Math.min(width, height) / 8);
+  // B 版结构 (2026-12-29 Grok 多版对比最优): 主方向幅度 2-6mm、次方向 0-5mm 的
+  // 明文宽范围, 模型在范围内自己定具体移位. 之前 F 版逐器件窄范围 (±1.25 围错开
+  // 距离) 实测只勉强涨/仍降, 不再收窄; 同向量堆叠仍由校验拦.
+  const axisRange = (pos, lo, hi, s, isMain) => {
+    if (!s) return [-1, 1];
+    const room = s > 0 ? hi - pos - 0.5 : pos - lo - 0.5;
+    const cap = Math.max(0, Math.min(AI_PLAN_MAX_SHIFT_MM, room));
+    if (!cap) return [0, 0];
+    const min = isMain ? Math.min(2, cap) : 0;
+    const max = isMain ? cap : Math.min(5, cap);
+    const a = +(s * min).toFixed(2), b = +(s * Math.max(min, max)).toFixed(2);
+    return [Math.min(a, b), Math.max(a, b)];
+  };
+  const candidates = board.components
+    .filter(c => !c.locked && Number.isFinite(c.x) && Number.isFinite(c.y))
+    .map(c => ({ c, d: Math.hypot(c.x / 1000 - primary[0], c.y / 1000 - primary[1]) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, AI_PLAN_MAX_MOVES)
+    .map(({ c, d }, i) => {
+      const px = c.x / 1000, py = c.y / 1000;
+      const radial = d > 0.01 ? [(px - primary[0]) / d, (py - primary[1]) / d] : [sx || 1, sy || 1];
+      const tLen = Math.hypot(vx, vy) || 1;
+      // 径向离热点为主, 朝空区为辅: 热点另一侧的器件不能跟热点处同方向移, 那会撞回热点
+      const blend = [radial[0] + 0.45 * vx / tLen, radial[1] + 0.45 * vy / tLen];
+      const csx = Math.abs(blend[0]) < 0.18 ? 0 : Math.sign(blend[0]);
+      const csy = Math.abs(blend[1]) < 0.18 ? 0 : Math.sign(blend[1]);
+      const stagger = Math.min(AI_PLAN_MAX_SHIFT_MM,
+        Math.max([2, 3, 4, 5, 6, 3][i], Math.ceil(forbiddenRadius - d + 1)));
+      const bLen = Math.hypot(blend[0], blend[1]) || 1;
+      return {
+        id: String(c.id), designator: c.designator || '',
+        from_mm: [+px.toFixed(2), +py.toFixed(2)],
+        distance_to_hotspot_mm: +d.toFixed(2),
+        direction_sign: { dx: csx, dy: csy },
+        dx_mm_range: axisRange(px, ext.x0, ext.x1, csx, Math.abs(blend[0]) >= Math.abs(blend[1])),
+        dy_mm_range: axisRange(py, ext.y0, ext.y1, csy, Math.abs(blend[1]) > Math.abs(blend[0])),
+        stagger_hint_mm: stagger,
+      };
+    });
+  const plan = {
+    note: '确定性疏散计划, 未校准。只约束移位方向和范围, 不保证 p 上涨, 改完以复检为准。',
+    primary_hotspot_mm: primary.map(v => +v.toFixed(2)),
+    hotspots,
+    quadrant_pin_counts: quadrants.map(q => ({ name: q.name,
+      center_mm: q.center_mm.map(v => +v.toFixed(2)), pins: q.pins })),
+    emptiest_quadrant: target.name,
+    target_cell_pins: target.pins,
+    target_center_mm: target.center_mm.map(v => +v.toFixed(2)),
+    evacuation_direction: direction,
+    direction_sign: { dx: sx, dy: sy },
+    max_moves: AI_PLAN_MAX_MOVES,
+    max_axis_shift_mm: AI_PLAN_MAX_SHIFT_MM,
+    forbidden_radius_mm: +forbiddenRadius.toFixed(2),
+    candidates,
+    forbidden: [
+      '只移 candidates 里的器件, 其余器件一律不动',
+      `最多移 ${AI_PLAN_MAX_MOVES} 个, 单轴不超过 ${AI_PLAN_MAX_SHIFT_MM}mm`,
+      '每个移位必须让器件离主热点更远, 不许朝热点或横穿热点',
+      `移后不许落进任一热点格 ${forbiddenRadius.toFixed(1)}mm 半径内`,
+      '不许所有器件用同一个移位向量堆到一处, 按 stagger_hint_mm 错开距离',
+      '不许移 locked 器件, 不许移出板, 不许反着 evacuation_direction 大移',
+    ],
+  };
+  // 预览校准 (2026-12-30 反复测: 宽范围让模型自由选, Grok/qwen 在多块板上
+  // p 越改越低; 本地贪心模拟在候选范围内选 p 涨的移位集, 再把范围收窄到
+  // 模拟最优附近让模型定具体值。模拟用同一 predict, 不是布通保证。)
+  if (typeof predictFn === 'function' && candidates.length) {
+    try {
+      const pBefore = predictFn(board, model).p_fast_success;
+      const fracs = (board.pins || []).length > 2000 ? [0, 1] : [0, 0.5, 1];
+      const options = candidates.map(c => {
+        const vals = new Map();
+        for (const fx of fracs) for (const fy of fracs) {
+          const dx = +(c.dx_mm_range[0] + fx * (c.dx_mm_range[1] - c.dx_mm_range[0])).toFixed(2);
+          const dy = +(c.dy_mm_range[0] + fy * (c.dy_mm_range[1] - c.dy_mm_range[0])).toFixed(2);
+          vals.set(dx + ',' + dy, { id: c.id, dx_mm: dx, dy_mm: dy });
+        }
+        vals.set('0,0', { id: c.id, dx_mm: 0, dy_mm: 0 });
+        return [...vals.values()];
+      });
+      const cache = new Map();
+      const evaluatedSets = []; // 中心分涨过的移位集, 供稳健验收挑终选
+      const centerScore = moves => {
+        const nz = moves.filter(m => m.dx_mm || m.dy_mm);
+        if (!nz.length) return pBefore;
+        const key = nz.map(m => m.id + ':' + m.dx_mm + ',' + m.dy_mm).join('|');
+        if (cache.has(key)) return cache.get(key);
+        const val = validateAiMoves(board, nz, plan);
+        let p = -1;
+        if (val.applied.length === nz.length)
+          p = predictFn(applyMovesToBoard(board, val.applied), model).p_fast_success;
+        cache.set(key, p);
+        if (p > pBefore) evaluatedSets.push({ moves: nz, p });
+        return p;
+      };
+      // 稳健分: 树桩阈值尖, 模拟最优点挪 0.2mm p 就掉 (HiFi 实测 0.400->0.204)。
+      // 模型在范围内自选具体值, 计划须在邻域扰动下仍涨才算校准成功。
+      const score = moves => {
+        let worst = centerScore(moves);
+        if (worst < 0) return worst;
+        for (let i = 0; i < moves.length; i++) {
+          if (!moves[i].dx_mm && !moves[i].dy_mm) continue;
+          for (const [ddx, ddy] of [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]]) {
+            const trial = moves.slice();
+            trial[i] = { ...moves[i], dx_mm: +(moves[i].dx_mm + ddx).toFixed(2),
+                         dy_mm: +(moves[i].dy_mm + ddy).toFixed(2) };
+            const p = centerScore(trial);
+            if (p >= 0 && p < worst) worst = p;
+          }
+        }
+        return worst;
+      };
+      const starts = [
+        candidates.map(c => ({ id: c.id,
+          dx_mm: +((c.dx_mm_range[0] + c.dx_mm_range[1]) / 2).toFixed(2),
+          dy_mm: +((c.dy_mm_range[0] + c.dy_mm_range[1]) / 2).toFixed(2) })),
+        candidates.map(c => ({ id: c.id, dx_mm: 0, dy_mm: 0 })),
+      ];
+      // 单移扫描: 贪心路径未必经过好的单移集 (HiFi JP2 单移即涨)
+      for (let i = 0; i < candidates.length; i++)
+        for (const opt of options[i]) centerScore([opt]);
+      let best = null;
+      for (const start of starts) {
+        if (cache.size > 500) break; // 模拟预算: 防大板搜索冻结 EDA
+        let cur = start.map(m => ({ ...m })), curP = centerScore(cur);
+        for (let pass = 0; pass < 2 && cache.size <= 500; pass++) {
+          let improved = false;
+          for (let i = 0; i < cur.length; i++) {
+            for (const opt of options[i]) {
+              const trial = cur.slice(); trial[i] = opt;
+              const p = centerScore(trial);
+              if (p > curP + 1e-9) { cur = trial; curP = p; improved = true; }
+            }
+          }
+          if (!improved) break;
+        }
+        if (!best || curP > best.p) best = { moves: cur, p: curP };
+      }
+      // 稳健验收终选: 全集 + 各单移子集, 取扰动下仍涨的最好者
+      // 中心分贪心会爬到尖峰 (扰动即掉), 终选从所有涨过的集合里挑:
+      // 按中心分排序, 同器件集只留最好一个, 最多验 15 个的稳健分。
+      const seen = new Set(); const finalists = [];
+      for (const e of evaluatedSets.slice().sort((a, b) => b.p - a.p)) {
+        const k = e.moves.map(m => m.id).sort().join(',');
+        if (seen.has(k)) continue;
+        seen.add(k); finalists.push(e.moves);
+        if (finalists.length >= 15) break;
+      }
+      if (!finalists.length) finalists.push(best.moves);
+      let robustBest = null;
+      for (const f of finalists) {
+        const rp = score(f);
+        if (!robustBest || rp > robustBest.p) robustBest = { moves: f, p: rp };
+      }
+      best = robustBest;
+      plan.preview_search = { p_before: +pBefore.toFixed(3),
+        p_best_simulated: +best.p.toFixed(3), evaluated: cache.size, robust: true };
+      if (best.p > pBefore + 0.005) {
+        const chosen = best.moves.filter(m => m.dx_mm || m.dy_mm);
+        const byId = new Map(chosen.map(m => [m.id, m]));
+        plan.candidates = candidates.filter(c => byId.has(c.id)).map(c => {
+          const m = byId.get(c.id);
+          const narrow = (v, r) => [+Math.max(r[0], v - 0.4).toFixed(2),
+                                     +Math.min(r[1], v + 0.4).toFixed(2)];
+          return { ...c, dx_mm_range: narrow(m.dx_mm, c.dx_mm_range),
+                   dy_mm_range: narrow(m.dy_mm, c.dy_mm_range),
+                   stagger_hint_mm: +Math.hypot(m.dx_mm, m.dy_mm).toFixed(1),
+                   simulated_move_mm: [m.dx_mm, m.dy_mm] };
+        });
+        plan.max_moves = plan.candidates.length;
+        plan.preview = { p_before: +pBefore.toFixed(3), p_after_simulated: +best.p.toFixed(3),
+          moves: chosen };
+        plan.note = '疏散范围经本地模拟校准: 按下面范围移, 模拟 p 上涨; 仍以写回后复检为准。';
+      }
+    } catch (e) { plan.preview_error = String(e && e.message || e); }
+  }
+  return plan;
+}
+function buildAiPrompt(board, annotation, givenPlan) {
+  // B 版结构 (Grok 多版对比最优, HiFi p 0.258->0.379): 明文点名候选器件 +
+  // 明确方向幅度 + 禁区, 方向按本板疏散计划算; 不加输出前自检清单 (C 版实测
+  // 两模型都改差). 之前整包 JSON 疏散计划的 F 版只勉强涨, 改明文分段.
+  const ext = boardExtentMm(board);
+  const compNets = {};
+  for (const pin of board.pins || [])
+    if (pin.net) (compNets[String(pin.comp)] = compNets[String(pin.comp)] || new Set()).add(pin.net);
+  const components = {};
+  for (const c of board.components) components[c.designator || String(c.id)] = {
+    id: String(c.id),
+    xy_mm: [+(c.x / 1000).toFixed(1), +(c.y / 1000).toFixed(1)],
+    nets: [...(compNets[String(c.id)] || [])].sort(),
+    ...(c.locked ? { locked: true } : {}),
+  };
+  const findings = (annotation.findings || []).map(f => ({
+    id: f.id, severity: f.severity, kind: f.kind, detail: f.detail, action: f.action,
+    ...(f.cell_mm ? { cell_mm: f.cell_mm, components: f.components, nets: f.nets } : {}),
+  }));
+  const plan = givenPlan || buildEvacuationPlan(board, annotation);
+  const fmt = v => (+v).toFixed(1);
+  const rangeText = r => `${fmt(r[0])}..${fmt(r[1])}`;
+  const candidateLines = plan.candidates.map(c =>
+    `- ${c.designator || c.id} (id ${c.id}, 现 ${c.from_mm}mm, 离热点 ${c.distance_to_hotspot_mm}mm): ` +
+    `dx ${rangeText(c.dx_mm_range)}mm, dy ${rangeText(c.dy_mm_range)}mm, 错开参考 ${c.stagger_hint_mm}mm`);
+  const quadrantText = plan.quadrant_pin_counts
+    .map(q => `${q.name} ${q.pins} 焊盘`).join(', ');
+  return [
+    '你是画板 AI, 正在和 pRoute 质检层闭环改一块 PCB: pRoute 标注, 你移位, pRoute 复检布通概率 p。只提器件移位。',
+    `板框 mm: x ${fmt(ext.x0)}..${fmt(ext.x1)}, y ${fmt(ext.y0)}..${fmt(ext.y1)}, ` +
+    `${board.components.length} 器件, ${board.layers || 2} 铜层。坐标 +x 向右, +y 向上, locked 器件不许移。`,
+    '当前质检标注: ' + JSON.stringify({
+      p_fast_success: annotation.p_fast_success, conformal_set: annotation.conformal_set,
+      verdict: annotation.verdict, findings }),
+    `各象限焊盘数 (越少越空): ${quadrantText}。`,
+    '器件表 (位号: id/当前坐标/所连网络): ' + JSON.stringify(components),
+    `pRoute 具体疏散指令 (方向按本板热点和空区算): 主热点 [${plan.primary_hotspot_mm}]mm。` +
+    `只移热点邻近 ${plan.candidates.length} 个器件 ` +
+    plan.candidates.map(c => c.designator || c.id).join('/') +
+    `, 朝${plan.emptiest_quadrant}中心 [${plan.target_center_mm}]mm 方向摊开 (${plan.evacuation_direction}), ` +
+    (plan.preview ? `下面范围经本地模拟校准 (模拟 p ${plan.preview.p_before} -> ${plan.preview.p_after_simulated}), ` +
+    '每个器件的 dx/dy 必须落在范围内并靠近范围中心, 不要贴边, ' :
+    '每个器件的 dx/dy 必须落在下面给它的范围内, 主方向幅度 2-6mm、次方向 0-5mm, ') +
+    '几个器件彼此摊开不要同向同量, 按错开参考拉开距离。\n' + candidateLines.join('\n'),
+    '其余器件不要动。禁止: 移指令外器件、移 ' + (plan.max_moves + 1) + ' 个以上、' +
+    `反着疏散方向大移、单轴超过 ${plan.max_axis_shift_mm}mm、全板摊开、` +
+    `移后落进任一热点 ${plan.forbidden_radius_mm}mm 半径内、移后离主热点不更远、` +
+    '所有器件用同一个移位向量堆到一处。',
+    '改法要求: 疏散热点, 相连器件别拉太远, 拥挤区往空旷处摊开, 不推到板边, 不互相重叠。目标复检 p 上涨。',
+    `只输出 JSON 数组, 最多 ${plan.max_moves} 个元素, ` +
+    '元素 {"id":"器件id","dx_mm":1.5,"dy_mm":-2.0}, 移后器件中心仍在板内。不要解释, 不要 markdown。',
+  ].join('\n');
+}
+function parseAiMoves(text) {
+  const s = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  let parsed = null;
+  try { parsed = JSON.parse(s); } catch (e) { /* 下面从正文里抠数组/对象 */ }
+  if (parsed == null) {
+    const m = s.match(/\[[\s\S]*\]/) || s.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('模型没返回可解析的移位 JSON');
+    try { parsed = JSON.parse(m[0]); } catch (e) { throw new Error('模型返回的移位 JSON 解析失败'); }
+  }
+  const moves = Array.isArray(parsed) ? parsed : parsed.moves;
+  if (!Array.isArray(moves)) throw new Error('模型返回里没有移位数组');
+  return moves;
+}
+function validateAiMoves(board, moves, plan) {
+  const ext = boardExtentMm(board);
+  const byId = new Map(board.components.map(c => [String(c.id), c]));
+  const byDesignator = new Map();
+  for (const c of board.components) {
+    if (!c.designator) continue;
+    if (!byDesignator.has(c.designator)) byDesignator.set(c.designator, []);
+    byDesignator.get(c.designator).push(c);
+  }
+  const applied = [], rejected = [], seen = new Set();
+  const candidateIds = plan && Array.isArray(plan.candidates)
+    ? new Set(plan.candidates.map(c => String(c.id))) : null;
+  const maxMoves = plan ? Math.min(AI_MAX_MOVES, plan.max_moves || AI_PLAN_MAX_MOVES) : AI_MAX_MOVES;
+  const maxShift = plan ? Math.min(AI_MAX_SHIFT_MM, plan.max_axis_shift_mm || AI_PLAN_MAX_SHIFT_MM)
+    : AI_MAX_SHIFT_MM;
+  const clamp = v => Math.max(-maxShift, Math.min(maxShift, v));
+  for (const m of (Array.isArray(moves) ? moves : []).slice(0, AI_MAX_MOVES * 2)) {
+    if (applied.length >= maxMoves) { rejected.push({ move: m, why: `超过最多 ${maxMoves} 个` }); continue; }
+    const key = String((m && (m.id ?? m.comp ?? m.designator)) || '');
+    let comp = byId.get(key);
+    if (!comp && byDesignator.has(key)) {
+      const list = byDesignator.get(key);
+      if (list.length === 1) comp = list[0];
+      else { rejected.push({ move: m, why: '位号不唯一: ' + key }); continue; }
+    }
+    if (!comp) { rejected.push({ move: m, why: '未知器件: ' + key }); continue; }
+    if (seen.has(String(comp.id))) { rejected.push({ move: m, why: '重复移同一器件' }); continue; }
+    if (comp.locked) { rejected.push({ move: m, why: '器件已锁定' }); continue; }
+    const dx = Number(m.dx_mm), dy = Number(m.dy_mm);
+    if (!Number.isFinite(dx) || !Number.isFinite(dy)) { rejected.push({ move: m, why: 'dx_mm/dy_mm 不是数字' }); continue; }
+    const cdx = clamp(dx), cdy = clamp(dy);
+    if (cdx === 0 && cdy === 0) { rejected.push({ move: m, why: '移位为零' }); continue; }
+    const nx = comp.x / 1000 + cdx, ny = comp.y / 1000 + cdy;
+    if (nx < ext.x0 || nx > ext.x1 || ny < ext.y0 || ny > ext.y1) {
+      rejected.push({ move: m, why: '移后出板' }); continue;
+    }
+    if (plan) {
+      if (candidateIds && !candidateIds.has(String(comp.id))) {
+        rejected.push({ move: m, why: '不在疏散候选里: ' + (comp.designator || comp.id) }); continue;
+      }
+      const cand = (plan.candidates || []).find(c => String(c.id) === String(comp.id));
+      if (cand && (cdx < cand.dx_mm_range[0] - 1e-9 || cdx > cand.dx_mm_range[1] + 1e-9 ||
+                   cdy < cand.dy_mm_range[0] - 1e-9 || cdy > cand.dy_mm_range[1] + 1e-9)) {
+        rejected.push({ move: m, why: '移位超出疏散方向范围: ' + (comp.designator || comp.id) }); continue;
+      }
+      const hp = plan.primary_hotspot_mm || [];
+      if (!(hp.length >= 2 && Number.isFinite(+hp[0]) && Number.isFinite(+hp[1]))) {
+        rejected.push({ move: m, why: '疏散计划主热点坐标无效' }); continue;
+      }
+      if (hp.length >= 2) {
+        const beforeD = Math.hypot(comp.x / 1000 - hp[0], comp.y / 1000 - hp[1]);
+        const afterD = Math.hypot(nx - hp[0], ny - hp[1]);
+        if (afterD <= beforeD + 0.25) {
+          rejected.push({ move: m, why: '没离主热点更远: ' + (comp.designator || comp.id) }); continue;
+        }
+      }
+      const inForbidden = (plan.hotspots || []).some(h => h.cell_mm &&
+        Number.isFinite(+h.cell_mm[0]) && Number.isFinite(+h.cell_mm[1]) &&
+        Math.hypot(nx - h.cell_mm[0], ny - h.cell_mm[1]) < (plan.forbidden_radius_mm || 0));
+      if (inForbidden) {
+        rejected.push({ move: m, why: '移后落进热点禁区: ' + (comp.designator || comp.id) }); continue;
+      }
+      if (applied.some(a => Math.abs(a.dx_mm - cdx) < 0.25 && Math.abs(a.dy_mm - cdy) < 0.25)) {
+        rejected.push({ move: m, why: '移位向量与已接受移位相同, 没错开: ' + (comp.designator || comp.id) }); continue;
+      }
+    }
+    seen.add(String(comp.id));
+    applied.push({ id: String(comp.id), designator: comp.designator || '',
+      dx_mm: +cdx.toFixed(3), dy_mm: +cdy.toFixed(3),
+      from_mm: [+(comp.x / 1000).toFixed(6), +(comp.y / 1000).toFixed(6)],
+      to_mm: [+nx.toFixed(6), +ny.toFixed(6)],
+      clamped: cdx !== dx || cdy !== dy });
+  }
+  return { applied, rejected };
+}
+function applyMovesToBoard(board, applied) {
+  const shift = new Map(applied.map(m => [m.id, [m.dx_mm * 1000, m.dy_mm * 1000]]));
+  const components = board.components.map(c => {
+    const d = shift.get(String(c.id));
+    return d ? { ...c, x: c.x + d[0], y: c.y + d[1] } : { ...c };
+  });
+  const pins = board.pins.map(p => {
+    const d = shift.get(String(p.comp));
+    return d ? { ...p, x: p.x + d[0], y: p.y + d[1] } : { ...p };
+  });
+  // nets 成员坐标同步平移: 按原焊盘坐标逐个消费匹配, 保住一焊盘多网的成员表
+  let nets = board.nets;
+  if (nets) {
+    const pool = board.pins.map((p, i) => ({ x: p.x, y: p.y, d: shift.get(String(p.comp)), used: false, i }));
+    nets = {};
+    for (const [name, members] of Object.entries(board.nets)) {
+      nets[name] = members.map(([x, y]) => {
+        const hit = pool.find(q => !q.used && Math.abs(q.x - x) < 1e-6 && Math.abs(q.y - y) < 1e-6);
+        if (!hit) return [x, y];
+        hit.used = true;
+        return hit.d ? [x + hit.d[0], y + hit.d[1]] : [x, y];
+      });
+    }
+  }
+  return { ...board, components, pins, nets };
+}
+
+// thinking 参数各家写法不一: DeepSeek/腾讯/小米认 {"type":"disabled"},
+// 用户在高级参数里写 "disabled" 或 false 也统一成这个形状再发.
+function normalizeThinking(extra) {
+  if (!extra || !('thinking' in extra)) return extra;
+  const out = { ...extra };
+  const t = out.thinking;
+  if (typeof t === 'string') out.thinking = { type: t };
+  else if (t === false) out.thinking = { type: 'disabled' };
+  else if (t === true) out.thinking = { type: 'enabled' };
+  return out;
+}
+function thinkingDisabled(extra) {
+  const t = extra && extra.thinking;
+  return t === 'disabled' || t === false || !!(t && t.type === 'disabled');
+}
+function buildChatPayload(cfg, prompt, opts) {
+  const extra = normalizeThinking({ ...(cfg.extraBody || {}) });
+  if (opts && opts.disableThinking) extra.thinking = { type: 'disabled' };
+  const payload = {
+    model: cfg.model,
+    messages: [
+      { role: 'system', content: '你只输出 JSON 数组，不解释。' },
+      { role: 'user', content: prompt },
+    ],
+    // 推理模型思考也算进 max_tokens, 2000 容易全耗在思考上没正文; 上限不等于实际计费
+    temperature: 0.2, max_tokens: 8000,
+    ...extra,
+  };
+  if (opts && opts.disableThinking && !(payload.max_tokens >= 8000)) payload.max_tokens = 8000;
+  // extraBody 不许覆盖模型与消息, 防误配把 key/提示词换掉
+  payload.model = cfg.model;
+  payload.messages = [
+    { role: 'system', content: '你只输出 JSON 数组，不解释。' },
+    { role: 'user', content: prompt },
+  ];
+  return payload;
+}
+async function postChat(edaObj, cfg, payload, deps) {
+  const url = chatCompletionsUrl(cfg.baseUrl);
+  const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.apiKey };
+  let response;
+  try {
+    if (deps && typeof deps.request === 'function')
+      response = await deps.request(url, 'POST', JSON.stringify(payload), { headers });
+    else if (edaObj && edaObj.sys_ClientUrl && typeof edaObj.sys_ClientUrl.request === 'function')
+      response = await edaObj.sys_ClientUrl.request(url, 'POST', JSON.stringify(payload), { headers });
+    else if (typeof fetch === 'function')
+      response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
+    else throw new Error('当前环境没有可用的外部请求 API (sys_ClientUrl)');
+  } catch (e) {
+    throw new Error('调用模型失败: ' + redactSecret(e && e.message || e, cfg.apiKey) +
+      '。查 API 地址、扩展外部交互权限是否开启、服务端是否允许 CORS。');
+  }
+  const text = typeof response.text === 'function' ? await response.text() : String(response || '');
+  const status = response.status || 200;
+  if (status < 200 || status >= 300)
+    throw new Error(`模型接口 HTTP ${status}: ` + redactSecret(text.slice(0, 300), cfg.apiKey));
+  let data;
+  try { data = JSON.parse(text); } catch (e) { throw new Error('模型接口返回的不是 JSON'); }
+  const choice = data.choices && data.choices[0];
+  const msg = (choice && choice.message) || {};
+  return {
+    content: typeof msg.content === 'string' ? msg.content : '',
+    reasoning: typeof msg.reasoning_content === 'string' ? msg.reasoning_content : '',
+    finishReason: choice && choice.finish_reason || '',
+    usage: data.usage || null, model: data.model || cfg.model,
+  };
+}
+async function callAiModel(edaObj, config, prompt, deps) {
+  const cfg = normalizeAiConfig(config);
+  const problems = aiConfigProblems(cfg);
+  if (problems.length) throw new Error(problems.join('；'));
+  const first = await postChat(edaObj, cfg, buildChatPayload(cfg, prompt), deps);
+  if (first.content.trim())
+    return { content: first.content, usage: first.usage, model: first.model, attempts: 1 };
+  // 正文为空: 多半推理把额度耗在思考上 (实机 DeepSeek 经中转即如此).
+  // 没关过思考就自动关了重试一次, 不用用户自己去填高级参数.
+  if (thinkingDisabled(cfg.extraBody))
+    throw new Error('模型没返回文本内容 (已关思考, finish_reason=' + (first.finishReason || '?') +
+      ')。换个模型再试。');
+  if (deps && typeof deps.onProgress === 'function') {
+    try { await deps.onProgress('retrying'); } catch (e) { /* 进度显示失败不挡重试 */ }
+  }
+  const second = await postChat(edaObj, cfg, buildChatPayload(cfg, prompt, { disableThinking: true }), deps);
+  if (!second.content.trim())
+    throw new Error('模型没返回文本内容 (关思考重试后仍为空, finish_reason=' +
+      (second.finishReason || first.finishReason || '?') + ')。换个模型再试。');
+  return { content: second.content, usage: second.usage, model: second.model,
+           attempts: 2, thinkingDisabledRetry: true };
+}
+
+if (typeof module !== 'undefined') module.exports = {
+  AI_CONFIG_KEY, AI_MAX_MOVES, AI_MAX_SHIFT_MM, AI_PLAN_MAX_MOVES, AI_PLAN_MAX_SHIFT_MM,
+  normalizeAiConfig, aiConfigProblems, chatCompletionsUrl, redactSecret,
+  buildEvacuationPlan, buildAiPrompt, parseAiMoves, validateAiMoves, applyMovesToBoard, callAiModel,
+  normalizeThinking, thinkingDisabled, buildChatPayload,
+};
 
 // pRoute 嘉立创EDA专业版扩展入口. PCB 页菜单「pRoute 布线前预测」点开跑.
-// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 纯本地计算, 不联网不写板.
+// 读当前 PCB: 器件/焊盘(坐标+网络)/板框(layer 11)/铜层数, 预测纯本地计算,
+// 不联网不写板. 可选 AI 改布局 (src/ai.js): 用户自填 key 才联网调模型,
+// 移位经校验和用户确认后才写回, 写后复检; 没填 key 原功能不变.
 // API 依据 prodocs.lceda.cn 扩展 API (BETA): pcb_PrimitiveComponent.getAll /
 // getAllPinsByPrimitiveId, pcb_PrimitivePolyline.getAll('',11),
 // getState_Polygon().getSource(), sys_Dialog.showInformationMessage,
@@ -463,6 +1019,7 @@ async function collectBoard(eda) {
     const id = String(state(c, 'PrimitiveId'));
     components.push({ id, x: (state(c, 'X') || 0) * MIL, y: (state(c, 'Y') || 0) * MIL,
                       rot: state(c, 'Rotation') || 0, layer: state(c, 'Layer') || 1,
+                      locked: !!state(c, 'PrimitiveLock'),
                       designator: String(state(c, 'Designator') || state(c, 'Name') || '') });
     let pads = [];
     try { pads = (typeof c.getAllPins === 'function' ? await c.getAllPins()
@@ -554,6 +1111,199 @@ async function runPredict(eda, predictFn, model) {
   return r;
 }
 
+// ---- 可选 AI 改布局: 自填 key -> 模型提移位 -> 校验 -> 用户确认 -> 写回 -> 复检 ----
+function aiModule() {
+  // 打包后 ai.js 与本文件同脚本 (全局函数); Node 测试时 require
+  if (typeof normalizeAiConfig !== 'undefined') return {
+    AI_CONFIG_KEY, normalizeAiConfig, aiConfigProblems, buildEvacuationPlan, buildAiPrompt,
+    parseAiMoves, validateAiMoves, applyMovesToBoard, callAiModel };
+  return require('./ai.js');
+}
+async function loadAiConfig(edaObj, ai) {
+  let raw = null;
+  try { raw = await edaObj.sys_Storage.getExtensionUserConfig(ai.AI_CONFIG_KEY); } catch (e) { raw = null; }
+  return ai.normalizeAiConfig(raw);
+}
+function confirmDialog(edaObj, content, title) {
+  return new Promise(resolve => {
+    const dlg = edaObj && edaObj.sys_Dialog;
+    if (!dlg || typeof dlg.showConfirmationMessage !== 'function') return resolve(false);
+    let settled = false;
+    try {
+      dlg.showConfirmationMessage(content, title, '应用移位', '取消', clicked => {
+        if (!settled) { settled = true; resolve(!!clicked); }
+      });
+    } catch (e) { resolve(false); }
+  });
+}
+async function applyMovesInEda(edaObj, applied) {
+  const api = edaObj && edaObj.pcb_PrimitiveComponent;
+  if (!api || typeof api.modify !== 'function')
+    throw new Error('当前 EDA 版本没有 pcb_PrimitiveComponent.modify, 没法写回移位');
+  const done = [];
+  try {
+    for (const m of applied) {
+      const ret = await api.modify(m.id, { x: m.to_mm[0] * 1000 / MIL, y: m.to_mm[1] * 1000 / MIL });
+      if (ret === undefined || ret === null) throw new Error('modify 没返回器件: ' + (m.designator || m.id));
+      done.push(m);
+    }
+  } catch (e) {
+    // 中途失败尽力回滚已移器件, 回滚结果如实报
+    const rollbackFailed = [];
+    for (const m of done) {
+      try { await api.modify(m.id, { x: m.from_mm[0] * 1000 / MIL, y: m.from_mm[1] * 1000 / MIL }); }
+      catch (e2) { rollbackFailed.push(m.designator || m.id); }
+    }
+    throw new Error(String(e && e.message || e) +
+      (done.length ? `; 已回滚 ${done.length - rollbackFailed.length}/${done.length} 个` +
+        (rollbackFailed.length ? `, 回滚失败: ${rollbackFailed.join(',')}` : '') : ''));
+  }
+  return done;
+}
+async function runAiRevise(edaObj, predictFn, model, qc, deps) {
+  const ai = (deps && deps.ai) || aiModule();
+  const progress = async stage => {
+    if (deps && typeof deps.onProgress === 'function') {
+      try { await deps.onProgress(stage); } catch (e) { /* 进度显示失败不挡主流程 */ }
+    }
+  };
+  const cfg = (deps && deps.config) ? ai.normalizeAiConfig(deps.config) : await loadAiConfig(edaObj, ai);
+  const problems = ai.aiConfigProblems(cfg);
+  if (problems.length) return { status: 'no_config', problems };
+  await progress('reading');
+  const board = await collectBoard(edaObj);
+  await progress('annotating');
+  const before = predictFn(board, model);
+  const ann = qc.qcAnnotate(board, before);
+  await progress('calibrating');
+  const plan = ai.buildEvacuationPlan(board, ann, predictFn, model);
+  const prompt = ai.buildAiPrompt(board, ann, plan);
+  await progress('requesting');
+  const reply = await ai.callAiModel(edaObj, cfg, prompt,
+    { ...(deps || {}), onProgress: progress });
+  await progress('validating');
+  const proposed = ai.parseAiMoves(reply.content);
+  const { applied, rejected } = ai.validateAiMoves(board, proposed, plan);
+  if (!applied.length) return { status: 'no_moves', before: ann, plan, proposed: proposed.length, rejected,
+                                 model: reply.model, usage: reply.usage };
+  const preview = predictFn(ai.applyMovesToBoard(board, applied), model);
+  const lines = applied.map(m =>
+    `${m.designator || m.id}: dx ${m.dx_mm}mm, dy ${m.dy_mm}mm` + (m.clamped ? ' (已钳制)' : ''));
+  const confirmText = [
+    `模型 ${reply.model} 提了 ${applied.length} 个移位${rejected.length ? `, ${rejected.length} 个被校验拦下` : ''}:`,
+    `疏散: 主热点 ${plan.primary_hotspot_mm}mm 朝${plan.emptiest_quadrant} ${plan.evacuation_direction}, 只移候选器件`,
+    ...lines, '',
+    `p ${ann.p_fast_success.toFixed(3)} -> 预览 ${preview.p_fast_success.toFixed(3)} (模拟, 写回后实读复检为准)`,
+    ann.verdict === 'abstain' ? '当前判定弃权, p 只作参考。' : '',
+    '应用前建议先保存工程。应用后可在 EDA 里撤销。',
+  ].filter(Boolean).join('\n');
+  await progress('confirming');
+  const confirmed = deps && typeof deps.confirm === 'function'
+    ? await deps.confirm(confirmText) : await confirmDialog(edaObj, confirmText, 'pRoute AI 改布局');
+  if (!confirmed) return { status: 'cancelled', before: ann, plan, applied, rejected,
+                            p_preview: preview.p_fast_success, model: reply.model, usage: reply.usage };
+  await progress('applying');
+  await applyMovesInEda(edaObj, applied);
+  await progress('rechecking');
+  const boardAfter = await collectBoard(edaObj);
+  const after = predictFn(boardAfter, model);
+  const recheck = qc.qcRecheck(ann, boardAfter, after);
+  const result = { status: 'applied', before: ann, plan, applied, rejected,
+                   p_preview: preview.p_fast_success, recheck,
+                   model: reply.model, usage: reply.usage };
+  try {
+    await edaObj.sys_Storage.setExtensionUserConfig('proute_last_ai_result', JSON.stringify({
+      status: result.status, model: result.model, applied, rejected_count: rejected.length,
+      p_before: recheck.p_before, p_after: recheck.p_after, p_delta: recheck.p_delta,
+      verdict_before: recheck.verdict_before, verdict_after: recheck.verdict_after }));
+  } catch (e) { /* 存摘要失败不挡结果 */ }
+  return result;
+}
+function formatAiResult(r) {
+  if (r.status === 'no_config')
+    return '还没配 API: ' + r.problems.join('；') + '。\n在菜单「pRoute -> API 设置」填自己的 key 后再跑。没配 key 时预测功能照常, 不联网。';
+  if (r.status === 'no_moves')
+    return `模型 ${r.model} 提了 ${r.proposed} 个移位, 全被校验拦下, 板子没动。\n` +
+      r.rejected.map(x => '- ' + x.why).join('\n');
+  if (r.status === 'cancelled') return '已取消, 板子没动。';
+  const rc = r.recheck;
+  return [
+    `已应用 ${r.applied.length} 个移位${r.rejected.length ? `, 拦下 ${r.rejected.length} 个` : ''} (模型 ${r.model})`,
+    ...r.applied.map(m => `${m.designator || m.id}: dx ${m.dx_mm}mm, dy ${m.dy_mm}mm`),
+    `复检 p ${rc.p_before.toFixed(3)} -> ${rc.p_after.toFixed(3)} (${rc.p_delta >= 0 ? '+' : ''}${rc.p_delta.toFixed(3)}), ` +
+    `判定 ${rc.verdict_before} -> ${rc.verdict_after}`,
+    rc.findings_resolved.length ? '已消除: ' + rc.findings_resolved.join(', ') : '',
+    rc.findings_new.length ? '新出现: ' + rc.findings_new.join(', ') : '',
+    'p 是快速档布通概率估计, 不是布通保证。改动可在 EDA 里撤销。',
+  ].filter(Boolean).join('\n');
+}
+// 加载弹窗: 点菜单立刻打开, 阶段经 sys_Storage 传给 iframe/loading.html 轮询显示.
+// 确认弹窗前关掉加载窗 (免得挡确认), 确认后写回/复检再打开. 全程失败都不挡主流程.
+function makeAiProgressUi(edaObj) {
+  const ID = 'proute-ai-loading';
+  const startedAt = Date.now();
+  let open = false, modelName = '';
+  const writeStage = async stage => {
+    try {
+      await edaObj.sys_Storage.setExtensionUserConfig('proute_ai_progress',
+        JSON.stringify({ stage, model: modelName, startedAt, updatedAt: Date.now() }));
+    } catch (e) { /* 写不进去弹窗按本地计时显示 */ }
+  };
+  const openWin = async () => {
+    if (open) return;
+    try {
+      const ok = await edaObj.sys_IFrame.openIFrame('/iframe/loading.html', 420, 300, ID,
+        { title: 'pRoute AI 改布局' });
+      open = ok !== false;
+    } catch (e) { open = false; }
+  };
+  const closeWin = async () => {
+    if (!open) return;
+    open = false;
+    try { await edaObj.sys_IFrame.closeIFrame(ID); } catch (e) { /* 用户已手动关 */ }
+  };
+  return {
+    async start(model) { modelName = model || ''; await writeStage('starting'); await openWin(); },
+    async onProgress(stage) {
+      if (stage === 'confirming') { await closeWin(); return; }
+      await writeStage(stage);
+      await openWin();
+    },
+    close: closeWin,
+  };
+}
+async function prouteAiRevise() {
+  const ui = makeAiProgressUi(eda);
+  try {
+    const qc = (typeof qcAnnotate !== 'undefined') ? { qcAnnotate, qcRecheck } : require('./qc.js');
+    // 先读配置拿模型名给弹窗显示; 没配 key 也先出弹窗再转设置页, 不再点了没反应
+    let modelName = '';
+    try { modelName = (await loadAiConfig(eda, aiModule())).model; } catch (e) { /* 配置坏 runAiRevise 会报 */ }
+    await ui.start(modelName);
+    const r = await runAiRevise(eda, predict, MODEL, qc, { onProgress: ui.onProgress });
+    await ui.close();
+    if (r.status === 'no_config') {
+      eda.sys_Dialog.showInformationMessage(formatAiResult(r), 'pRoute AI 改布局');
+      await prouteApiSettings();
+      return;
+    }
+    eda.sys_Dialog.showInformationMessage(formatAiResult(r), 'pRoute AI 改布局');
+    if (r.status === 'applied') { try { await runPredict(eda, predict, MODEL); } catch (e) {} }
+  } catch (e) {
+    await ui.close();
+    eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute AI 改布局');
+  }
+}
+async function prouteApiSettings() {
+  try {
+    const opened = await eda.sys_IFrame.openIFrame('/iframe/settings.html', 480, 720, 'proute-api-settings',
+      { title: 'pRoute API 设置' });
+    if (!opened) throw new Error('设置窗口没打开');
+  } catch (e) {
+    eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute API 设置');
+  }
+}
+
 async function proutePredict() {
   try { await runPredict(eda, predict, MODEL); }
   catch (e) { eda.sys_Dialog.showInformationMessage(String(e && e.message || e), 'pRoute 布线前预测'); }
@@ -562,6 +1312,7 @@ function about() {
   eda.sys_Dialog.showInformationMessage(
     'pRoute: 布线前预测 PCB 可布通性, 给校准置信度, 不准时弃权。\n' +
     '在 PCB 页点菜单「pRoute 布线前预测」运行, 纯本地计算, 不联网, 不改板。\n' +
+    '可选: 「API 设置」填自己的 key 后, 「AI 按标注改布局」调模型提移位, 确认后写回并复检。\n' +
     '仓库: github.com/haik-d/pRoute (#嘉立创EDA AI生态热身赛)', 'pRoute');
 }
 // 质检层 ExternalApi: 画板 AI/其他扩展/runApi 调用
@@ -591,4 +1342,5 @@ try { // 扩展主线程加载即注册; Node 测试环境无 eda/qc 全局则�
   if (typeof eda !== 'undefined' && typeof qcAnnotate !== 'undefined')
     registerQcApi(eda, predict, MODEL, { qcAnnotate, qcRecheck });
 } catch (e) { /* 注册失败不挡菜单预测 */ }
-if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi };
+if (typeof module !== 'undefined') module.exports = { collectBoard, formatResult, runPredict, polygonPoints, registerQcApi,
+  loadAiConfig, applyMovesInEda, runAiRevise, formatAiResult, makeAiProgressUi };

@@ -8,7 +8,7 @@
 const QC_MODES = ['model', 'rule', 'both'];
 const HAND_FEATURES = ['pindens_smooth_peak', 'cut19_ratio_mean', 'rudy_overflow_frac_pos'];
 function qcContract(mode) {
-  return { schema: 'proute-qc/1', contract_version: 1, producer: 'pRoute plugin v0.2.0', mode,
+  return { schema: 'proute-qc/1', contract_version: 1, producer: 'pRoute plugin v0.3.0', mode,
     p_definition: 'p_fast_success = P(FreeRouting 快速档 max_passes=3/180s 完整布通 | 布局/网表/规则/路由器/努力/种子); 非嘉立创布通保证',
     verdict_enum: ['pass', 'revise', 'abstain'],
     finding_required_fields: ['id', 'severity', 'kind', 'detail', 'action'],
@@ -37,9 +37,17 @@ function qcRuleScore(features) {
 }
 function qcRuleBand(score) { return score >= 0.66 ? 'pass' : (score <= 0.33 ? 'revise' : 'abstain'); }
 
+function qcBoardExtentUm(board) {
+  // 实机重建板可能读不到板框: 与 predict 一样退到引脚包围盒, 不许算出 NaN 热点
+  const boundary = (board.boundary || []).filter(q => q && Number.isFinite(q[0]) && Number.isFinite(q[1]));
+  const pts = boundary.length >= 2 ? boundary
+    : (board.pins || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => [p.x, p.y]);
+  if (!pts.length) return { x0: 0, x1: 0, y0: 0, y1: 0 };
+  const bx = pts.map(q => q[0]), by = pts.map(q => q[1]);
+  return { x0: Math.min(...bx), x1: Math.max(...bx), y0: Math.min(...by), y1: Math.max(...by) };
+}
 function qcHotspots(board, topk = 5, grid = 16) {
-  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
-  const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+  const { x0, x1, y0, y1 } = qcBoardExtentUm(board);
   const cw = (x1 - x0) / grid, ch = (y1 - y0) / grid, cells = {};
   for (const pin of board.pins) {
     const i = cw ? Math.min(grid - 1, Math.max(0, Math.floor((pin.x - x0) / cw))) : 0;
@@ -116,12 +124,12 @@ function qcAnnotate(board, r, opts) {
   });
   const verdict = (r.ood && r.ood.ood) ? 'abstain'
     : (mode === 'rule' ? qcRuleBand(score) : (pset === '{1}' ? 'pass' : (pset === '{0}' ? 'revise' : 'abstain')));
-  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const ext = qcBoardExtentUm(board);
   return {
     schema: 'proute-qc/1', contract: qcContract(mode), mode, abstain: verdict === 'abstain',
     format: 'eda-plugin',
-    board_mm: [+((Math.max(...bx) - Math.min(...bx)) / 1000).toFixed(1),
-               +((Math.max(...by) - Math.min(...by)) / 1000).toFixed(1)],
+    board_mm: [+((ext.x1 - ext.x0) / 1000).toFixed(1),
+               +((ext.y1 - ext.y0) / 1000).toFixed(1)],
     components: r.components, pins: r.pins,
     p_fast_success: mode === 'rule' ? null : +p.toFixed(3),
     conformal_set: mode === 'rule' ? null : pset, q: 0.6879,
@@ -154,4 +162,4 @@ function qcRecheck(prev, board, r, opts) {
     current: cur };
 }
 
-if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots, qcContract, qcRuleScore, qcRuleBand };
+if (typeof module !== 'undefined') module.exports = { qcAnnotate, qcRecheck, qcHotspots, qcBoardExtentUm, qcContract, qcRuleScore, qcRuleBand };

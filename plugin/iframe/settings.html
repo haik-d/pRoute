@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>pRoute API 设置</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; padding: 14px 22px; color: #f5f5f7; background: #101014;
+         font-variant-numeric: tabular-nums; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #98989f; font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 9px 0 4px; }
+  input, textarea { width: 100%; padding: 9px 11px; border-radius: 10px;
+    border: 0.6px solid #38383f; background: #1c1c22; color: #f5f5f7;
+    font-size: 13.5px; font-family: inherit; }
+  textarea { min-height: 40px; resize: vertical; }
+  .hint { color: #98989f; font-size: 11.5px; line-height: 1.55; margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  button { flex: 1; padding: 10px 0; border-radius: 999px; border: none;
+    font-size: 14px; font-weight: 600; cursor: pointer; }
+  #save { background: #30d158; color: #062b12; }
+  #test { background: #2c2c34; color: #f5f5f7; }
+  #close { background: #2c2c34; color: #f5f5f7; }
+  #clear { background: transparent; color: #ff453a; border: 0.6px solid #48484f; }
+  #status { margin-top: 12px; min-height: 20px; font-size: 13px; line-height: 1.55;
+    color: #30d158; white-space: pre-wrap; word-break: break-all; }
+  .foot { margin-top: 16px; color: #98989f; font-size: 11.5px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h1>API 设置</h1>
+<div class="sub">可选。填自己的 key，pRoute 才能调模型按标注改布局。不填，预测照常，纯本地，不联网。</div>
+
+<label for="baseUrl">API 地址 (OpenAI 兼容)</label>
+<input id="baseUrl" type="url" placeholder="https://api.openai.com/v1" autocomplete="off">
+<div class="hint">填到 /v1 这一级就行，插件自己拼 /chat/completions。本机模型可用 http://localhost:端口/v1。</div>
+
+<label for="model">模型名</label>
+<input id="model" type="text" placeholder="服务商给的模型名" autocomplete="off">
+
+<label for="apiKey">API Key</label>
+<input id="apiKey" type="password" placeholder="sk-…" autocomplete="off">
+<div class="hint">存在这台电脑的 EDA 扩展用户配置里，只发给你上面填的地址。清空按钮随时删。</div>
+
+<label for="extraBody">高级参数 (可选，JSON 对象)</label>
+<textarea id="extraBody" placeholder='{"thinking":{"type":"disabled"}}'></textarea>
+<div class="hint">合并进请求体，一般不用填。模型没回正文时插件会自动关思考重试一次。模型名和消息改不了。</div>
+
+<div id="status"></div>
+<div class="row">
+  <button id="save" type="button">完成（保存并关闭）</button>
+  <button id="test" type="button">测试连接</button>
+  <button id="close" type="button">关闭（不保存）</button>
+  <button id="clear" type="button">清空</button>
+</div>
+<p class="foot">还要在扩展管理器里给 pRoute 开「外部交互」权限，服务端也要允许 CORS，不然请求发不出去。调模型会把器件坐标和标注发给你填的地址，费用走你自己的 key。</p>
+
+<script>
+const KEY = 'proute_api_config';
+const $ = id => document.getElementById(id);
+const status = msg => { $('status').textContent = msg; };
+async function closeSettings() {
+  try { await eda.sys_IFrame.closeIFrame('proute-api-settings'); return true; }
+  catch (e) { try { window.close(); } catch (e2) {} return false; }
+}
+function readForm() {
+  return { baseUrl: $('baseUrl').value.replace(/\s+/g, '').replace(/\/+$/, ''),
+           model: $('model').value.trim().replace(/\s+/g, '-').replace(/-+/g, '-'), apiKey: $('apiKey').value.trim(),
+           extraBody: $('extraBody').value.trim() || null };
+}
+function problems(cfg) {
+  const p = [];
+  if (!cfg.apiKey) p.push('没填 API Key');
+  if (!cfg.model) p.push('没填模型名');
+  if (!cfg.baseUrl) p.push('没填 API 地址');
+  else if (!/^https:\/\//i.test(cfg.baseUrl) &&
+           !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(cfg.baseUrl))
+    p.push('API 地址须是 https:// 开头 (本机 localhost 可用 http)');
+  if (cfg.extraBody) {
+    try { const v = JSON.parse(cfg.extraBody);
+      if (!v || typeof v !== 'object' || Array.isArray(v)) p.push('高级参数须是 JSON 对象');
+    } catch (e) { p.push('高级参数不是合法 JSON'); }
+  }
+  return p;
+}
+(async () => {
+  try {
+    const raw = await eda.sys_Storage.getExtensionUserConfig(KEY);
+    const cfg = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (cfg) {
+      $('baseUrl').value = cfg.baseUrl || '';
+      $('model').value = String(cfg.model || '').trim().replace(/\s+/g, '-').replace(/-+/g, '-');
+      $('apiKey').value = cfg.apiKey || '';
+      $('extraBody').value = cfg.extraBody
+        ? (typeof cfg.extraBody === 'string' ? cfg.extraBody : JSON.stringify(cfg.extraBody)) : '';
+      if (cfg.apiKey) status('已保存过一份配置。改完点「完成」保存并关闭。');
+    }
+  } catch (e) { /* 没存过就空白 */ }
+})();
+$('close').onclick = () => { closeSettings(); };
+$('save').onclick = async () => {
+  const cfg = readForm(), p = problems(cfg);
+  if (p.length) { status(p.join('；') + '。'); return; }
+  const btn = $('save'); btn.disabled = true; btn.textContent = '保存中…';
+  status('保存中…');
+  try {
+    const ok = await eda.sys_Storage.setExtensionUserConfig(KEY, JSON.stringify(cfg));
+    const raw = await eda.sys_Storage.getExtensionUserConfig(KEY);
+    const back = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (ok === false || !back || back.model !== cfg.model || !back.apiKey)
+      throw new Error('写完回读对不上');
+    btn.textContent = '已保存 ✓';
+    status('已保存 ✓ 正在关闭。回 PCB 页点「pRoute -> AI 按标注改布局」。');
+    setTimeout(async () => {
+      if (!await closeSettings()) {
+        btn.textContent = '完成（保存并关闭）';
+        status('已保存 ✓ 自动关闭没成功，点「关闭（不保存）」退出。');
+      }
+    }, 700);
+  } catch (e) { btn.textContent = '完成（保存并关闭）'; status('保存失败: ' + (e && e.message || e)); }
+  btn.disabled = false;
+};
+$('clear').onclick = async () => {
+  try {
+    await eda.sys_Storage.deleteExtensionUserConfig(KEY);
+    $('baseUrl').value = $('model').value = $('apiKey').value = $('extraBody').value = '';
+    status('已清空。预测功能不受影响。');
+  } catch (e) { status('清空失败: ' + (e && e.message || e)); }
+};
+$('test').onclick = async () => {
+  const cfg = readForm(), p = problems(cfg);
+  if (p.length) { status(p.join('；') + '。'); return; }
+  status('测试中…');
+  const base = cfg.baseUrl.replace(/\/chat\/completions$/i, '');
+  try {
+    const resp = await eda.sys_ClientUrl.request(base + '/models', 'GET', undefined,
+      { headers: { Authorization: 'Bearer ' + cfg.apiKey } });
+    const text = await resp.text();
+    if (resp.status >= 200 && resp.status < 300) {
+      let has = '';
+      try { const ids = (JSON.parse(text).data || []).map(m => m.id);
+        has = ids.includes(cfg.model) ? '，模型名在列表里' : '，列表里没找到这个模型名，核对一下'; } catch (e) {}
+      status('连接通，HTTP ' + resp.status + has + '。');
+    } else {
+      status('HTTP ' + resp.status + ': ' + text.slice(0, 200).split(cfg.apiKey).join('***'));
+    }
+  } catch (e) {
+    status('连不上: ' + String(e && e.message || e).split(cfg.apiKey).join('***') +
+      '。查外部交互权限和 CORS。有些服务商不提供 /models，那样这里会失败，正式调用未必失败。');
+  }
+};
+</script>
+</body>
+</html>
