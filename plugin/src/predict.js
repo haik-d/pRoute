@@ -70,6 +70,7 @@ function structFeatures(board) {
   const pinsByComp = {};
   for (const p of board.pins) (pinsByComp[p.comp] = pinsByComp[p.comp] || []).push(p);
   for (const c of board.components) {
+    if (c.bbox) { grid.rectAdd(dev, c.bbox[0], c.bbox[1], c.bbox[2], c.bbox[3], 1); continue; }
     const ps = pinsByComp[c.id] || [];
     if (!ps.length) { grid.pointAdd(dev, c.x, c.y); continue; }
     const xs = ps.map(p => p.x), ys = ps.map(p => p.y);

@@ -29,6 +29,23 @@ footer{color:#8e8e93;margin-top:48px;line-height:1.7}
 <div class="axis"><div class="dot" id="dot"></div></div><div class="labels"><span>0 布不通</span><span>拿不准</span><span>1 布通</span></div>
 <p class="note" id="set"></p></div><img id="shot" alt="嘉立创 EDA 实机截图"></section>
 
+<!--UPLOAD-START-->
+<h2>上传你的板子试试</h2>
+<p class="sub">选一个 Specctra DSN 文件, 在你浏览器里本地算, 不上传服务器。嘉立创 EDA 导出 DSN, KiCad 导出 Specctra DSN 都行。</p>
+<style>#up-drop{border:2px dashed #48484f;border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;color:#c7c7cc;margin:18px 0}
+#up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none}#up-heat{width:100%;aspect-ratio:1;border-radius:14px;background:#000}
+#up-err{color:#ff453a;min-height:24px}</style>
+<div id="up-drop">把 .dsn 文件拖到这里, 或点这里选文件<input type="file" id="up-file" accept=".dsn" hidden></div>
+<p id="up-err"></p>
+<section class="panel" id="up-result"><div>
+<div class="note" id="up-name"></div>
+<div class="p" id="up-p"></div><div class="verdict" id="up-verdict"></div>
+<p class="note" id="up-meta"></p><p class="note" id="up-advice"></p>
+<div class="axis"><div class="dot" id="up-dot"></div></div>
+<div class="labels"><span>0 布不通</span><span>拿不准</span><span>1 布通</span></div>
+</div><div><canvas id="up-heat" width="512" height="512"></canvas>
+<p class="note">拥塞热图, 越亮越挤。p 是给定努力档下自动布线完成的估计, 不是无条件保证。</p></div></section>
+<!--UPLOAD-END-->
 <h2>AI 改完，再验一遍</h2>
 <p class="sub">AI 画完板，pRoute 标出最可能有问题处，让 AI 改，改完复检。改坏了不保留。</p>
 <div class="flip">
@@ -62,4 +79,383 @@ p.textContent=d.p.toFixed(3);p.style.color=d.color;verdict.textContent=d.v;note.
 dot.style.left=(d.p*100)+'%';shot.src=d.img}
 function flip(el,n,t,noteText){document.getElementById('flipnote').textContent=n+'：'+t+'。'+noteText}
 show(0);
-</script></body></html>
+</script><!--UPLOAD-JS-START--><script>
+// 由 delivery/data/gbm_struct_model.json 生成, 勿手改. 千板版 train462, test231 AUC 0.851
+const MODEL={"features":["cut19_cross_per_mm_max","cut19_frac_over08","cut19_ratio_max","cut19_ratio_mean","cut19_ratio_p90","cut19_ratio_std","cut19_top2_mean","devdens_p95","devdens_p99","devdens_peak","devdens_smooth_peak","pin_edge_frac_lt05","pin_edge_frac_lt2","pin_in_overflow_frac","pin_nn_frac_lt0.3","pin_nn_frac_lt0.5","pin_nn_frac_lt0.8","pin_nn_frac_lt1.27","pin_nn_p25","pin_rudy_at_pin_p90","pindens_p95","pindens_p99","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"log_features":["cut19_cross_per_mm_max","devdens_peak","devdens_smooth_peak","pin_rudy_at_pin_p90","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"init":0.04329671913282874,"lr":0.1,"stumps":[{"j":0,"thr":0.3005960593496595,"lv":0.9202015613589278,"rv":-0.9520695818043707},{"j":40,"thr":0.8408638396945352,"lv":0.6379314839583419,"rv":-1.1871862880469215},{"j":23,"thr":0.1582923456198289,"lv":1.034092076706296,"rv":-0.6707117610428459},{"j":23,"thr":0.22636102119918877,"lv":0.6294756222680814,"rv":-0.9725799238341525},{"j":40,"thr":0.8408638396945352,"lv":0.5564130344416202,"rv":-1.037563472698878},{"j":21,"thr":0.28125,"lv":0.3743035865894818,"rv":-1.4071644061915192},{"j":0,"thr":0.3005960593496595,"lv":0.688106674904697,"rv":-0.7121940542633051},{"j":23,"thr":0.2805457316348789,"lv":0.39226695140012,"rv":-1.108671514408609},{"j":38,"thr":0.23931258162712843,"lv":0.8315221722783925,"rv":-0.5088526990923746},{"j":39,"thr":0.750314907930665,"lv":0.3624016138925485,"rv":-1.0713580190240404},{"j":23,"thr":0.1582923456198289,"lv":0.7611585373433216,"rv":-0.49036065274897195},{"j":21,"thr":0.28125,"lv":0.2937240499332816,"rv":-1.161491421829759},{"j":37,"thr":0.07601581737109342,"lv":0.5879178984046852,"rv":-0.5634663893302793},{"j":40,"thr":0.8408638396945352,"lv":0.4040254007938853,"rv":-0.7815523613481451},{"j":22,"thr":0.4258761053682919,"lv":0.3084841576615348,"rv":-0.9254337092146239},{"j":38,"thr":0.39138450961272964,"lv":0.3518580544061613,"rv":-0.7767720814991862},{"j":23,"thr":0.1582923456198289,"lv":0.6282616607146833,"rv":-0.40314191470398103},{"j":39,"thr":0.750314907930665,"lv":0.2738183562676064,"rv":-0.8676703418044303},{"j":21,"thr":0.28125,"lv":0.2345833582479821,"rv":-1.0033178258527153},{"j":37,"thr":0.07601581737109342,"lv":0.47684787509496585,"rv":-0.4634773524293764},{"j":40,"thr":0.8408638396945352,"lv":0.315287070299148,"rv":-0.6387237881352454},{"j":22,"thr":0.4258761053682919,"lv":0.25460719693964706,"rv":-0.7998403332216059},{"j":38,"thr":0.23304094478317455,"lv":0.5784078019264275,"rv":-0.3289374149037906},{"j":42,"thr":1.652821666873863,"lv":0.21693175985692398,"rv":-0.8272240829499216},{"j":21,"thr":0.28125,"lv":0.19339907468351952,"rv":-0.8919543253947277},{"j":21,"thr":0.2243750000000091,"lv":0.617912369950739,"rv":-0.2746273855969889},{"j":4,"thr":0.06020264241650627,"lv":0.36528151635142225,"rv":-0.44067439687809984},{"j":23,"thr":0.349569623878059,"lv":0.16178700333710527,"rv":-0.9040345570291652},{"j":31,"thr":0.022570500212265428,"lv":0.1595465950525582,"rv":-0.8929746850720797},{"j":3,"thr":0.04674544135549413,"lv":0.19228457558548295,"rv":-0.7092719090280831},{"j":22,"thr":0.4258761053682919,"lv":0.20024682459957388,"rv":-0.6679385867711295},{"j":42,"thr":1.652821666873863,"lv":0.17755744704307794,"rv":-0.7233316962590829},{"j":37,"thr":0.073226080180579,"lv":0.3698377868322252,"rv":-0.34412684401315885},{"j":23,"thr":0.09982521861922661,"lv":0.6959671173158375,"rv":-0.17585003775610142},{"j":31,"thr":0.022570500212265428,"lv":0.1385363370241078,"rv":-0.8118691637133524},{"j":23,"thr":0.349569623878059,"lv":0.13649144343504163,"rv":-0.8071375869865117},{"j":38,"thr":0.39138450961272964,"lv":0.21288577869043687,"rv":-0.5105153105975321},{"j":23,"thr":0.26736565416055363,"lv":0.2005290194861103,"rv":-0.5096210080835676},{"j":39,"thr":0.750314907930665,"lv":0.16405101827693677,"rv":-0.59949253032044},{"j":21,"thr":0.2243750000000091,"lv":0.47034517740359866,"rv":-0.20529678458882453},{"j":3,"thr":0.05242034335559036,"lv":0.12328058918614004,"rv":-0.7391705604308849},{"j":42,"thr":1.652821666873863,"lv":0.1431738353332705,"rv":-0.6260997295112691},{"j":23,"thr":0.349569623878059,"lv":0.11754688347539244,"rv":-0.7302132048451494},{"j":38,"thr":0.23304094478317455,"lv":0.3955692928679507,"rv":-0.22425607118165172},{"j":31,"thr":0.022570500212265428,"lv":0.11394305840192188,"rv":-0.7147212687158198},{"j":23,"thr":0.09982521861922661,"lv":0.5866540951222311,"rv":-0.14344661562583125},{"j":21,"thr":0.28125,"lv":0.11815230515493169,"rv":-0.6459071713000389},{"j":9,"thr":1.242453324894,"lv":0.365502185356391,"rv":-0.20389035562965066},{"j":31,"thr":0.022570500212265428,"lv":0.1052078692230363,"rv":-0.6737573015676482},{"j":37,"thr":0.073226080180579,"lv":0.2810030686230007,"rv":-0.26056344075211313},{"j":23,"thr":0.349569623878059,"lv":0.10191814220156,"rv":-0.6574783936222295},{"j":3,"thr":0.05242034335559036,"lv":0.10101073240613122,"rv":-0.6417918346086943},{"j":42,"thr":1.652821666873863,"lv":0.11621503049596084,"rv":-0.5428008294536618},{"j":23,"thr":0.09982521861922661,"lv":0.5205895006974051,"rv":-0.12467213672271694},{"j":31,"thr":0.022570500212265428,"lv":0.09233814236061945,"rv":-0.6179372782859603},{"j":26,"thr":0.37422073532698646,"lv":-0.07260547904404009,"rv":0.8835349483225807},{"j":22,"thr":0.4258761053682919,"lv":0.1286492248924337,"rv":-0.4543418941725794},{"j":3,"thr":0.05242034335559036,"lv":0.09289156606314326,"rv":-0.6009042772098843},{"j":9,"thr":1.242453324894,"lv":0.3168761872552112,"rv":-0.17697114401403222},{"j":38,"thr":0.23304094478317455,"lv":0.3111484135584354,"rv":-0.17178620626671195},{"j":26,"thr":0.37422073532698646,"lv":-0.06768244663947744,"rv":0.8287201935910086},{"j":31,"thr":0.022570500212265428,"lv":0.08914364351141058,"rv":-0.5946908027090169},{"j":23,"thr":0.4821189507226624,"lv":0.06443702677081993,"rv":-0.8199954694082537},{"j":39,"thr":0.750314907930665,"lv":0.11228451649619546,"rv":-0.44645132122127634},{"j":26,"thr":0.37422073532698646,"lv":-0.06648809459775339,"rv":0.7952720518175527},{"j":42,"thr":1.652821666873863,"lv":0.10071073687335753,"rv":-0.47823602233492735},{"j":23,"thr":0.4821189507226624,"lv":0.05942072759779287,"rv":-0.7825681375676877},{"j":38,"thr":0.39138450961272964,"lv":0.1367067446352411,"rv":-0.34378067339070456},{"j":26,"thr":0.37422073532698646,"lv":-0.06411741997722098,"rv":0.7603213130423889},{"j":3,"thr":0.05242034335559036,"lv":0.0819828496329599,"rv":-0.5442350008408401},{"j":23,"thr":0.26736565416055363,"lv":0.13136830341200217,"rv":-0.3416564632754768},{"j":27,"thr":0.051962280194537344,"lv":-0.5124330202554498,"rv":0.08442401866652958},{"j":20,"thr":0.045312499999965894,"lv":0.5050917552646461,"rv":-0.09079006296403432},{"j":31,"thr":0.022570500212265428,"lv":0.07912616653401579,"rv":-0.5549387320432008},{"j":28,"thr":0.1347520175449072,"lv":-0.4567661171476983,"rv":0.0889203375614254},{"j":9,"thr":1.242453324894,"lv":0.2741037120218639,"rv":-0.1534202647917769},{"j":41,"thr":1.1230607191554993,"lv":0.13904873121207031,"rv":-0.29702134523478274},{"j":26,"thr":0.37422073532698646,"lv":-0.06014470504338624,"rv":0.7157550984783924},{"j":23,"thr":0.4821189507226624,"lv":0.054752161153603714,"rv":-0.731351339078966},{"j":38,"thr":0.39138450961272964,"lv":0.1273518397528284,"rv":-0.31920109929006124}],"meta":{"version":"1000board-train462","trained_on":"train split 462 of 957 labeled (921 usable), seed 20261226","conformal_q":0.6879,"cal_n":228,"nominal_coverage":0.9,"test_n":231,"test_auc":0.851,"test_auc_ci":[0.79,0.904],"test_coverage_main_split":0.883,"coverage_median_20repeats":0.897,"abstain_median_20repeats":0.289,"tierA_test_auc":0.828,"tierB_test_auc":0.89,"rotate_pin_fix":"2026-12-29 DSN (rotate) sublist pins; 580/957 boards feature-changed; supersedes AUC0.839 caliber"}};
+if(typeof module!=="undefined")module.exports=MODEL;
+
+// 由 delivery/data/ood_reference.json 生成, 勿手改
+const OOD_REF={"n_train":247,"features":["cut19_cross_per_mm_max","cut19_frac_over08","cut19_ratio_max","cut19_ratio_mean","cut19_ratio_p90","cut19_ratio_std","cut19_top2_mean","devdens_p95","devdens_p99","devdens_peak","devdens_smooth_peak","pin_edge_frac_lt05","pin_edge_frac_lt2","pin_in_overflow_frac","pin_nn_frac_lt0.3","pin_nn_frac_lt0.5","pin_nn_frac_lt0.8","pin_nn_frac_lt1.27","pin_nn_p25","pin_rudy_at_pin_p90","pindens_p95","pindens_p99","pindens_peak","pindens_smooth_peak","pinrudy_p50","pinrudy_p75","pinrudy_p90","pinrudy_p95","pinrudy_p99","pinrudy_peak","pinrudy_top1pct_mean","rudy_over_0.5cap_frac","rudy_over_0.8cap_frac","rudy_over_1.0cap_frac","rudy_over_1.5cap_frac","rudy_overflow_frac_pos","rudy_overflow_p95","rudy_p50","rudy_p75","rudy_p90","rudy_p95","rudy_p99","rudy_peak","rudy_top1pct_mean"],"stats":{"cut19_cross_per_mm_max":{"median":0.26021025178758256,"scale":0.14049644663532213,"lo":0,"hi":1.1878434223960523,"log":true},"cut19_frac_over08":{"median":0,"scale":1e-9,"lo":0,"hi":0,"log":false},"cut19_ratio_max":{"median":0.06687062937062938,"scale":0.041339883414968415,"lo":0,"hi":0.513,"log":false},"cut19_ratio_mean":{"median":0.02688959252377263,"scale":0.018396365121960558,"lo":0,"hi":0.12335526315789476,"log":false},"cut19_ratio_p90":{"median":0.05220000000000003,"scale":0.03532788486064508,"lo":0,"hi":0.38790000000000024,"log":false},"cut19_ratio_std":{"median":0.01843721150243902,"scale":0.012746902868363335,"lo":0,"hi":0.14989750480239283,"log":false},"cut19_top2_mean":{"median":0.0642857142857143,"scale":0.040046903507605175,"lo":0,"hi":0.49275,"log":false},"devdens_p95":{"median":2,"scale":0.7412898443291327,"lo":1,"hi":4,"log":false},"devdens_p99":{"median":2,"scale":0.7412898443291327,"lo":1,"hi":5,"log":false},"devdens_peak":{"median":1.3862943611198906,"scale":0.37866984712082336,"lo":0.6931471805599453,"hi":2.0794415416798357,"log":true},"devdens_smooth_peak":{"median":1.1714173290414156,"scale":0.20158170161871156,"lo":0.6306898256261987,"hi":1.7865375252469033,"log":true},"pin_edge_frac_lt05":{"median":0,"scale":0.0390625,"lo":0,"hi":0.15625,"log":false},"pin_edge_frac_lt2":{"median":0.023715415019762844,"scale":0.07613405166861482,"lo":0,"hi":0.7272727272727273,"log":false},"pin_in_overflow_frac":{"median":0,"scale":0.06349206349206349,"lo":0,"hi":0.25396825396825395,"log":false},"pin_nn_frac_lt0.3":{"median":0,"scale":0.10948905109489052,"lo":0,"hi":0.43795620437956206,"log":false},"pin_nn_frac_lt0.5":{"median":0,"scale":0.10948905109489052,"lo":0,"hi":0.43795620437956206,"log":false},"pin_nn_frac_lt0.8":{"median":0,"scale":0.15384615384615385,"lo":0,"hi":0.6153846153846154,"log":false},"pin_nn_frac_lt1.27":{"median":0,"scale":0.028262684696644492,"lo":0,"hi":0.7692307692307693,"log":false},"pin_nn_p25":{"median":2.8,"scale":1.571355064029394,"lo":0.005,"hi":19.887936041731432,"log":false},"pin_rudy_at_pin_p90":{"median":0.9192789630097744,"scale":0.3277177782899814,"lo":0,"hi":2.0670844642708746,"log":true},"pindens_p95":{"median":0.125,"scale":0.046330615270570794,"lo":0,"hi":0.625,"log":false},"pindens_p99":{"median":0.25,"scale":0.09266123054114159,"lo":0.0625,"hi":1.0625,"log":false},"pindens_peak":{"median":0.4054651081081644,"scale":0.19448796476463381,"lo":0.22314355131420976,"hi":1.1192315758708453,"log":true},"pindens_smooth_peak":{"median":0.19058807602968936,"scale":0.12379140396686672,"lo":0.09317722485418328,"hi":0.8249375565410277,"log":true},"pinrudy_p50":{"median":0.0027575704721549263,"scale":0.009359911321083356,"lo":0,"hi":0.13702450813010983,"log":true},"pinrudy_p75":{"median":0.024749457983332914,"scale":0.027285996933054314,"lo":0,"hi":0.33985735615480983,"log":true},"pinrudy_p90":{"median":0.06728541313979673,"scale":0.0663087870906092,"lo":0,"hi":0.7141612182582597,"log":true},"pinrudy_p95":{"median":0.11435960965685209,"scale":0.11032805877675095,"lo":0,"hi":0.8791878357040986,"log":true},"pinrudy_p99":{"median":0.3030099907572333,"scale":0.3023564201217275,"lo":0,"hi":1.8769735277514767,"log":true},"pinrudy_peak":{"median":0.6195202515186856,"scale":0.5009425022709336,"lo":0,"hi":3.2455726964303135,"log":true},"pinrudy_top1pct_mean":{"median":0.4279455202800917,"scale":0.3844689733921147,"lo":0,"hi":2.0973121574962064,"log":true},"rudy_over_0.5cap_frac":{"median":0.0017075257228423724,"scale":0.008189137161752891,"lo":0,"hi":0.11037720786338273,"log":true},"rudy_over_0.8cap_frac":{"median":0,"scale":0.00045230387861200843,"lo":0,"hi":0.05486357350554107,"log":true},"rudy_over_1.0cap_frac":{"median":0,"scale":0.007752093267982627,"lo":0,"hi":0.03100837307193051,"log":true},"rudy_over_1.5cap_frac":{"median":0,"scale":0.0023086433805924646,"lo":0,"hi":0.009234573522369859,"log":true},"rudy_overflow_frac_pos":{"median":0,"scale":0.007752093267982627,"lo":0,"hi":0.03100837307193051,"log":true},"rudy_overflow_p95":{"median":0,"scale":1e-9,"lo":0,"hi":0,"log":true},"rudy_p50":{"median":0.052906585753127115,"scale":0.09630703421689202,"lo":0,"hi":0.6536658315433059,"log":true},"rudy_p75":{"median":0.2455002694175268,"scale":0.19328660570324552,"lo":0,"hi":0.8853958334156882,"log":true},"rudy_p90":{"median":0.44922314383492534,"scale":0.25473995112865866,"lo":0,"hi":1.2653762023355104,"log":true},"rudy_p95":{"median":0.6035709283642432,"scale":0.2827837966526129,"lo":0,"hi":1.5484425649003402,"log":true},"rudy_p99":{"median":0.9317913824682866,"scale":0.374028685625824,"lo":0,"hi":2.0033934820444106,"log":true},"rudy_peak":{"median":1.2917838117587943,"scale":0.4492457893457364,"lo":0,"hi":2.53842434040425,"log":true},"rudy_top1pct_mean":{"median":1.0704384517757546,"scale":0.3632642051053611,"lo":0,"hi":2.202658564462138,"log":true}},"score_p50":0.893,"score_p95":2.1634999999999995,"exceed_p95":0,"threshold_score":2.1634999999999995,"threshold_exceed":1,"train_flag_rate":0.05263157894736842};
+if(typeof module!=="undefined")module.exports=OOD_REF;
+
+// pRoute 预测核心: 44 结构特征 + GBM, 与 delivery/struct_features.py 同口径移植.
+// 输入 board: {layers, boundary:[[x,y]...](um), components:[{id,x,y,rot,side}],
+//              pins:[{comp,num,x,y,net}]}
+// 器件密度 bbox 由该器件焊盘包围盒近似 (Python .eprj3 路径同此; DSN 路径用
+// footprint outline, 两者 devdens 略有差, 见 plugin/README.md).
+'use strict';
+const G = 128, PITCH = 0.45;
+const POWER_RE = /(GND|VCC|VDD|VSS|VBAT|VBUS|VIN|VOUT|PWR|EARTH|3V3|5V|12V|1V8|2V5|V33|V18|V3V3|\+\d+V)/i;
+
+function percentile(sorted, q) { // numpy linear
+  if (!sorted.length) return 0;
+  const pos = (sorted.length - 1) * q / 100, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+function pctOf(arr, q) { return percentile([...arr].sort((a, b) => a - b), q); }
+function mean(a) { return a.reduce((s, v) => s + v, 0) / Math.max(a.length, 1); }
+
+class Grid {
+  constructor(pts) {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    this.x0 = Math.min(...xs); this.x1 = Math.max(...xs);
+    this.y0 = Math.min(...ys); this.y1 = Math.max(...ys);
+    const w = Math.max(this.x1 - this.x0, 1), h = Math.max(this.y1 - this.y0, 1);
+    this.scale = (G - 4) / Math.max(w, h); this.cell = 1 / this.scale;
+    this.ox = (G - w * this.scale) / 2; this.oy = (G - h * this.scale) / 2;
+  }
+  xy(x, y) { return [this.ox + (x - this.x0) * this.scale, G - 1 - (this.oy + (y - this.y0) * this.scale)]; }
+  rectAdd(img, xa, ya, xb, yb, val) {
+    const [ca, ra] = this.xy(xa, ya), [cb, rb] = this.xy(xb, yb);
+    const c0 = Math.max(Math.floor(Math.min(ca, cb)), 0), c1 = Math.min(Math.ceil(Math.max(ca, cb)), G);
+    const r0 = Math.max(Math.floor(Math.min(ra, rb)), 0), r1 = Math.min(Math.ceil(Math.max(ra, rb)), G);
+    for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) img[r * G + c] += val;
+  }
+  pointAdd(img, x, y, val = 1) {
+    const [c, r] = this.xy(x, y), ci = Math.round(c), ri = Math.round(r);
+    if (ci >= 0 && ci < G && ri >= 0 && ri < G) img[ri * G + ci] += val;
+  }
+}
+function blur3(img) {
+  const k = [0.25, 0.5, 0.25], tmp = new Float64Array(G * G), out = new Float64Array(G * G);
+  const at = (a, r, c) => a[Math.min(Math.max(r, 0), G - 1) * G + Math.min(Math.max(c, 0), G - 1)];
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++)
+    tmp[r * G + c] = k[0] * at(img, r, c - 1) + k[1] * at(img, r, c) + k[2] * at(img, r, c + 1);
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++)
+    out[r * G + c] = k[0] * at(tmp, r - 1, c) + k[1] * at(tmp, r, c) + k[2] * at(tmp, r + 1, c);
+  return out;
+}
+function boardMask(grid, boundary) {
+  const mask = new Uint8Array(G * G);
+  if (boundary.length < 3) { const t = new Float64Array(G * G); grid.rectAdd(t, grid.x0, grid.y0, grid.x1, grid.y1, 1); t.forEach((v, i) => mask[i] = v > 0 ? 1 : 0); return mask; }
+  const poly = boundary.map(p => grid.xy(p[0], p[1]));
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
+    const cc = c + 0.5, rr = r + 0.5; let inside = false;
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
+      if (y1 === y2) continue;
+      if (((y1 > rr) !== (y2 > rr)) && cc < (x2 - x1) * (rr - y1) / (y2 - y1) + x1) inside = !inside;
+    }
+    mask[r * G + c] = inside ? 1 : 0;
+  }
+  return mask;
+}
+
+function structFeatures(board) {
+  const boundary = board.boundary && board.boundary.length >= 2 ? board.boundary
+    : (() => { const xs = board.pins.map(p => p.x), ys = board.pins.map(p => p.y);
+        return [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]]; })();
+  const grid = new Grid(boundary), mask = boardMask(grid, boundary);
+  const dev = new Float64Array(G * G), pin = new Float64Array(G * G);
+  const pinsByComp = {};
+  for (const p of board.pins) (pinsByComp[p.comp] = pinsByComp[p.comp] || []).push(p);
+  for (const c of board.components) {
+    if (c.bbox) { grid.rectAdd(dev, c.bbox[0], c.bbox[1], c.bbox[2], c.bbox[3], 1); continue; }
+    const ps = pinsByComp[c.id] || [];
+    if (!ps.length) { grid.pointAdd(dev, c.x, c.y); continue; }
+    const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+    grid.rectAdd(dev, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), 1);
+  }
+  for (const p of board.pins) grid.pointAdd(pin, p.x, p.y);
+  const pinBlur = blur3(pin);
+  const layers = Math.max(board.layers || 2, 1), cap = layers / PITCH;
+  const nets = {};
+  if (board.nets) for (const [n, ps] of Object.entries(board.nets)) nets[n] = ps.map(q => ({ x: q[0], y: q[1] }));
+  else for (const p of board.pins) if (p.net) (nets[p.net] = nets[p.net] || []).push(p);
+  const sig = Object.entries(nets).filter(([n, ps]) => ps.length >= 2 && !POWER_RE.test(n)).map(([, ps]) => ps);
+  const bx = boundary.map(p => p[0]), by = boundary.map(p => p[1]);
+  const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+  const wMm = (x1 - x0) / 1000, hMm = (y1 - y0) / 1000, GG = 64;
+  const rudy = new Float64Array(GG * GG), pinrudy = new Float64Array(GG * GG);
+  const cw = (x1 - x0) / GG, chh = (y1 - y0) / GG;
+  const clip = (v, hi) => Math.min(Math.max(v, 0), hi);
+  for (const ps of sig) {
+    const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+    const bw = Math.max(Math.max(...xs) - Math.min(...xs), cw), bh = Math.max(Math.max(...ys) - Math.min(...ys), chh);
+    const demand = ((bw + bh) / 1000) / ((bw / 1000) * (bh / 1000));
+    const c0 = clip(Math.floor((Math.min(...xs) - x0) / cw), GG - 1), c1 = clip(Math.floor((Math.max(...xs) - x0) / cw), GG - 1);
+    const r0 = clip(Math.floor((Math.min(...ys) - y0) / chh), GG - 1), r1 = clip(Math.floor((Math.max(...ys) - y0) / chh), GG - 1);
+    const pr = demand * ps.length / Math.max((bw + bh) / 1000, 1e-9);
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { rudy[r * GG + c] += demand; pinrudy[r * GG + c] += pr; }
+  }
+  const f = {};
+  for (const [nm, m] of [['rudy', rudy], ['pinrudy', pinrudy]]) {
+    const flat = [...m], sorted = [...flat].sort((a, b) => a - b);
+    for (const q of [50, 75, 90, 95, 99]) f[`${nm}_p${q}`] = percentile(sorted, q);
+    f[`${nm}_peak`] = sorted[sorted.length - 1];
+    const k = Math.max(Math.floor(0.01 * flat.length), 1);
+    f[`${nm}_top1pct_mean`] = mean(sorted.slice(-k));
+  }
+  for (const t of [0.5, 0.8, 1.0, 1.5]) f[`rudy_over_${t}cap_frac`] = mean([...rudy].map(v => v > t * cap ? 1 : 0));
+  const ov = [...rudy].map(v => Math.max(v - cap, 0));
+  f.rudy_overflow_p95 = pctOf(ov, 95);
+  f.rudy_overflow_frac_pos = mean(ov.map(v => v > 0 ? 1 : 0));
+  for (const [nm, img] of [['devdens', dev], ['pindens', pinBlur]]) {
+    const m = []; for (let i = 0; i < G * G; i++) if (mask[i]) m.push(img[i]);
+    const vals = m.length ? m : [...img];
+    f[`${nm}_p95`] = pctOf(vals, 95); f[`${nm}_p99`] = pctOf(vals, 99);
+    f[`${nm}_peak`] = Math.max(...vals);
+    const sm = blur3(blur3(img)); let peak = -Infinity;
+    for (let i = 0; i < G * G; i++) if (!m.length || mask[i]) peak = Math.max(peak, sm[i]);
+    f[`${nm}_smooth_peak`] = peak;
+  }
+  const ratios = [], crossd = [];
+  for (const [axis, lo, hi, lenMm] of [[0, x0, x1, hMm], [1, y0, y1, wMm]]) {
+    for (let i = 0; i < 19; i++) {
+      const q = 0.05 + i * (0.9 / 18), c = lo + q * (hi - lo); let cc = 0;
+      for (const ps of sig) {
+        const k = ps.filter(p => (axis === 0 ? p.x : p.y) < c).length;
+        if (k > 0 && k < ps.length) cc += Math.min(k, ps.length - k);
+      }
+      ratios.push(lenMm > 0 ? cc / (lenMm / PITCH * layers) : 0);
+      crossd.push(lenMm > 0 ? cc / lenMm : 0);
+    }
+  }
+  f.cut19_ratio_max = Math.max(...ratios); f.cut19_ratio_p90 = pctOf(ratios, 90);
+  f.cut19_ratio_mean = mean(ratios);
+  f.cut19_ratio_std = Math.sqrt(mean(ratios.map(v => (v - f.cut19_ratio_mean) ** 2)));
+  f.cut19_top2_mean = mean([...ratios].sort((a, b) => a - b).slice(-2));
+  f.cut19_cross_per_mm_max = Math.max(...crossd);
+  f.cut19_frac_over08 = mean(ratios.map(v => v > 0.8 ? 1 : 0));
+  // 引脚可达性
+  const pins = board.pins, nnOther = [];
+  for (let i = 0; i < pins.length; i++) {
+    let best = Infinity;
+    for (let j = 0; j < pins.length; j++) {
+      if (i === j || pins[j].comp === pins[i].comp) continue;
+      const d = Math.hypot(pins[i].x - pins[j].x, pins[i].y - pins[j].y);
+      if (d < best) best = d;
+    }
+    nnOther.push(best / 1000);
+  }
+  const finite = nnOther.filter(Number.isFinite);
+  for (const t of [0.3, 0.5, 0.8, 1.27]) f[`pin_nn_frac_lt${t}`] = mean(nnOther.map(v => v < t ? 1 : 0));
+  f.pin_nn_p25 = pctOf(finite, 25);
+  const edge = pins.map(p => {
+    let best = Infinity;
+    for (let i = 0; i < boundary.length; i++) {
+      const a = boundary[i], b = boundary[(i + 1) % boundary.length];
+      const abx = b[0] - a[0], aby = b[1] - a[1], L2 = abx * abx + aby * aby;
+      const t = L2 === 0 ? 0 : Math.min(Math.max(((p.x - a[0]) * abx + (p.y - a[1]) * aby) / L2, 0), 1);
+      best = Math.min(best, Math.hypot(p.x - (a[0] + t * abx), p.y - (a[1] + t * aby)));
+    }
+    return best / 1000;
+  });
+  f.pin_edge_frac_lt05 = mean(edge.map(v => v < 0.5 ? 1 : 0));
+  f.pin_edge_frac_lt2 = mean(edge.map(v => v < 2 ? 1 : 0));
+  const atPin = pins.map(p => {
+    const c = clip(Math.floor((p.x - x0) / cw), GG - 1), r = clip(Math.floor((p.y - y0) / chh), GG - 1);
+    return rudy[r * GG + c];
+  });
+  f.pin_in_overflow_frac = mean(atPin.map(v => v > cap ? 1 : 0));
+  f.pin_rudy_at_pin_p90 = pctOf(atPin, 90);
+  // 拥塞热点: rudy 64x64 峰值格中心 (um)
+  let peakIdx = 0; rudy.forEach((v, i) => { if (v > rudy[peakIdx]) peakIdx = i; });
+  const hotspot = { x: x0 + ((peakIdx % GG) + 0.5) * cw, y: y0 + (Math.floor(peakIdx / GG) + 0.5) * chh, rudy: rudy[peakIdx], cap };
+  return { features: f, hotspot, rudy64: [...rudy], cap, extent: { x0, x1, y0, y1 }, boundary_effective: boundary };
+}
+
+const Q = 0.6879; // 千板版: train462拟合, cal228 split conformal, test231覆盖0.883(名义0.90), 20次重复中位0.897, 弃权26.4%
+const _OOD = (typeof OOD_REF !== 'undefined') ? OOD_REF
+  : (typeof require !== 'undefined' ? require('./ood.js') : null);
+function oodAssess(features, board) {
+  if (!_OOD) return { ood: false, score: null, exceed: null, reason: [], worst_features: [], geometry_reason: null };
+  let sum = 0, exceed = 0; const worst = [];
+  for (const n of _OOD.features) {
+    const st = _OOD.stats[n];
+    let v = features[n] ?? 0; if (st.log) v = Math.log1p(Math.max(v, 0));
+    const z = (v - st.median) / st.scale;
+    sum += Math.min(z * z, 25);
+    if (v < st.lo || v > st.hi) { exceed++; worst.push([Math.abs(z), n]); }
+  }
+  const score = Math.sqrt(sum / _OOD.features.length);
+  // reason 与判定同源: score 是 44 特征 z 分数 RMS, exceed=0 时合起来仍可超限
+  const reason = [];
+  if (score > _OOD.threshold_score) reason.push('score');
+  if (exceed > _OOD.threshold_exceed) reason.push('exceed');
+  let ood = reason.length > 0;
+  let geo = null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const wMm = (Math.max(...bx) - Math.min(...bx)) / 1000, hMm = (Math.max(...by) - Math.min(...by)) / 1000;
+  const aspect = Math.max(wMm, hMm) / Math.max(Math.min(wMm, hMm), 1e-9);
+  const cellUm = Math.max(wMm, hMm) * 1000 / 124;
+  if (aspect >= 4) { ood = true; geo = `长宽比 ${aspect.toFixed(1)}>=4 长条板`; reason.push('geometry'); }
+  else if (cellUm > 1000) { ood = true; geo = `网格格边长 ${cellUm.toFixed(0)}um>1000um`; reason.push('geometry'); }
+  worst.sort((a, b) => b[0] - a[0]);
+  return { ood, score: +score.toFixed(3), exceed, reason, threshold_score: +_OOD.threshold_score.toFixed(3),
+           threshold_exceed: _OOD.threshold_exceed, worst_features: worst.slice(0, 5).map(w => w[1]),
+           geometry_reason: geo };
+}
+function oodReasonText(ood) {
+  // OOD 原因一句说清, iframe/index/qc 共用口径 (iframe 独立页面内复制同逻辑)。
+  // 旧结果无 reason 时按 score/exceed/geometry_reason 现推, 不报「0 个越界」充原因。
+  if (!ood || !ood.ood) return '';
+  const reason = (Array.isArray(ood.reason) && ood.reason.length) ? ood.reason : [
+    ...(ood.score != null && ood.threshold_score != null && ood.score > ood.threshold_score ? ['score'] : []),
+    ...(ood.exceed != null && ood.threshold_exceed != null && ood.exceed > ood.threshold_exceed ? ['exceed'] : []),
+    ...(ood.geometry_reason ? ['geometry'] : []),
+  ];
+  const parts = [];
+  if (reason.includes('score')) parts.push(ood.exceed === 0
+    ? `单个特征都没越界，合起来的偏离分数 ${ood.score} 超过参考上限 ${ood.threshold_score}`
+    : `有 ${ood.exceed} 个特征越界，偏离分数 ${ood.score} 超过参考上限 ${ood.threshold_score}`);
+  else if (reason.includes('exceed')) parts.push(`有 ${ood.exceed} 个特征越界`);
+  if (reason.includes('geometry')) parts.push(ood.geometry_reason || '板子形状超出参考范围');
+  return parts.length ? parts.join('；') : '特征超出 OOD 参考分布(247板)';
+}
+function ruleFeatures(board) {
+  // 规则辅助量, 不进GBM: board.rules 由入口尽力读取, 缺失明标 unknown
+  const r = board.rules || {};
+  const pitchMm = (r.width_um && r.clearance_um) ? (r.width_um + r.clearance_um) / 1000 : null;
+  const bx = board.boundary.map(q => q[0]), by = board.boundary.map(q => q[1]);
+  const area = Math.max((Math.max(...bx) - Math.min(...bx)) * (Math.max(...by) - Math.min(...by)), 1);
+  let koArea = 0; const kos = board.keepouts || [];
+  for (const k of kos) koArea += Math.abs(k[2] - k[0]) * Math.abs(k[3] - k[1]);
+  return { rule_width_um: r.width_um ?? null, rule_clearance_um: r.clearance_um ?? null,
+    rule_via_diam_um: r.via_diam_um ?? null,
+    rule_pitch_mm: pitchMm ? +pitchMm.toFixed(3) : null,
+    rule_pitch_ratio_vs_model: pitchMm ? +(pitchMm / PITCH).toFixed(3) : null,
+    keepout_count: kos.length, keepout_area_frac: +Math.min(koArea / area, 1).toFixed(4),
+    rule_known: !!pitchMm,
+    rule_caution: pitchMm ? (pitchMm / PITCH >= 0.7 && pitchMm / PITCH <= 1.5 ? null
+      : '规则 pitch 与模型容量假设差 >1.5 倍, 概率仅供参考')
+      : '未读到设计规则, 模型对规则失明, 概率仅供参考' };
+}
+function predict(board, model) {
+  const { features, hotspot, rudy64, cap, extent, boundary_effective } = structFeatures(board);
+  let F = model.init;
+  for (const st of model.stumps) {
+    const c = model.features[st.j]; let v = features[c] ?? 0;
+    if (model.log_features.includes(c)) v = Math.log1p(Math.max(v, 0));
+    F += model.lr * (v <= st.thr ? st.lv : st.rv);
+  }
+  const p = 1 / (1 + Math.exp(-F));
+  const ood = oodAssess(features, board);
+  let set = (1 - Q < p && p < Q) ? '{0,1}' : (p >= Q ? '{1}' : '{0}');
+  let advice = { '{0,1}': '不确定: 快速档先跑, 失败优先升级高努力', '{1}': '快速档大概率成功', '{0}': '快速档大概率失败, 直接高努力或改布局' }[set];
+  if (ood.ood) { set = '{0,1}'; advice = 'OOD 弃权: 特征超出 OOD 参考分布(247板), p 仅供参考, 不做 triage 判定'; }
+  return { p_fast_success: p, confidence_0_100: p * 100, conformal_set: set, triage_advice: advice,
+           components: board.components.length, pins: board.pins.length, layers: board.layers || 2,
+           hotspot, rudy64, cap, extent, boundary_effective, features, ood, rule_features: ruleFeatures(board),
+           conformal_coverage_test: 0.883, conformal_coverage_median20: 0.897 };
+}
+if (typeof module !== 'undefined') module.exports = { structFeatures, predict, Q, oodAssess, oodReasonText, ruleFeatures };
+
+// 用户上传 DSN 本地预测: 文件只在浏览器里读, 不发服务器. 解析口径同 delivery/struct_features.py parse_board.
+function dsnTokenize(text){const toks=[];let i=0;const n=text.length;
+ while(i<n){const c=text[i];
+  if(' \t\r\n'.includes(c))i++;
+  else if(c==='('||c===')'){toks.push(c);i++;}
+  else if(c==='"'){const j=text.indexOf('"',i+1);if(j<0)throw new Error('引号没闭合');toks.push(text.slice(i+1,j));i=j+1;}
+  else{let j=i;while(j<n&&!' \t\r\n()'.includes(text[j]))j++;toks.push(text.slice(i,j));i=j;}}
+ return toks;}
+function dsnParse(text){const stack=[[]];
+ for(const t of dsnTokenize(text)){
+  if(t==='('){const node=[];stack[stack.length-1].push(node);stack.push(node);}
+  else if(t===')'){if(stack.length<2)throw new Error('括号对不上');stack.pop();}
+  else stack[stack.length-1].push(t);}
+ if(stack.length!==1||!stack[0].length)throw new Error('不是完整的 DSN 文件');
+ return stack[0][0];}
+const dsnChildren=(node,name)=>Array.isArray(node)?node.slice(1).filter(c=>Array.isArray(c)&&c[0]===name):[];
+const dsnChild=(node,name)=>dsnChildren(node,name)[0]||null;
+const dsnNums=(node,start)=>node.slice(start).filter(x=>!Array.isArray(x)).map(Number).filter(Number.isFinite);
+function parseDSN(text){
+ const root=dsnParse(text),struct=dsnChild(root,'structure');
+ const layers=struct?dsnChildren(struct,'layer').length:2;
+ let boundary=[];
+ if(struct){const b=dsnChild(struct,'boundary');
+  if(b){const p=dsnChild(b,'path'),r=dsnChild(b,'rect');
+   if(p){const v=dsnNums(p,3);for(let i=0;i+1<v.length;i+=2)boundary.push([v[i],v[i+1]]);}
+   else if(r){const v=dsnNums(r,2);if(v.length>=4)boundary=[[v[0],v[1]],[v[2],v[1]],[v[2],v[3]],[v[0],v[3]]];}}}
+ const images={},lib=dsnChild(root,'library');
+ if(lib)for(const img of dsnChildren(lib,'image')){
+  const pins={},xs=[],ys=[];
+  for(const pin of dsnChildren(img,'pin')){
+   const toks=pin.slice(2).filter(t=>!Array.isArray(t));
+   const v=[Number(toks[1]),Number(toks[2])];
+   if(toks.length>=3&&v.every(Number.isFinite)){pins[String(toks[0])]=v;xs.push(v[0]);ys.push(v[1]);}}
+  for(const ol of dsnChildren(img,'outline')){const p=dsnChild(ol,'path');
+   if(p){const v=dsnNums(p,3);xs.push(...v.filter((_,i)=>i%2===0));ys.push(...v.filter((_,i)=>i%2===1));}}
+  images[String(img[1])]={pins,bbox:xs.length?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[0,0,0,0]};}
+ const places={},pl=dsnChild(root,'placement');
+ if(pl)for(const comp of dsnChildren(pl,'component')){
+  const img=String(comp[1]);
+  for(const p of dsnChildren(comp,'place')){const v=dsnNums(p,2);
+   if(v.length>=2)places[String(p[1])]={img,x:v[0],y:v[1],
+    side:(p.length>4&&!Array.isArray(p[4]))?p[4]:'front',
+    rot:(p.length>5&&Number.isFinite(Number(p[5])))?Number(p[5]):0};}}
+ const pins=[],pinByKey={},components=[];
+ for(const[ref,pl2]of Object.entries(places)){
+  const im=images[pl2.img]||{pins:{},bbox:[0,0,0,0]};
+  const a=pl2.rot*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+  const hw=(Math.abs(im.bbox[2]-im.bbox[0])*Math.abs(ca)+Math.abs(im.bbox[3]-im.bbox[1])*Math.abs(sa))/2;
+  const hh=(Math.abs(im.bbox[2]-im.bbox[0])*Math.abs(sa)+Math.abs(im.bbox[3]-im.bbox[1])*Math.abs(ca))/2;
+  components.push({id:ref,x:pl2.x,y:pl2.y,bbox:[pl2.x-hw,pl2.y-hh,pl2.x+hw,pl2.y+hh]});
+  for(const[pid,xy]of Object.entries(im.pins)){
+   let px=xy[0];const py=xy[1];if(pl2.side==='back')px=-px;
+   const pin={comp:ref,num:pid,x:pl2.x+px*ca-py*sa,y:pl2.y+px*sa+py*ca,net:null};
+   pins.push(pin);pinByKey[ref+'-'+pid]=pin;}}
+ const netw=dsnChild(root,'network');let netCount=0;const nets={};
+ if(netw)for(const net of dsnChildren(netw,'net')){netCount++;nets[String(net[1])]=[];
+  const p=dsnChild(net,'pins');
+  if(p)for(const t of p.slice(1))if(!Array.isArray(t)&&pinByKey[String(t)]){
+   pinByKey[String(t)].net=String(net[1]);
+   nets[String(net[1])].push([pinByKey[String(t)].x,pinByKey[String(t)].y]);}}
+ if(!boundary.length&&pins.length){
+  const xs=pins.map(p=>p.x),ys=pins.map(p=>p.y);
+  boundary=[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]];}
+ if(components.length<1||pins.length<2)throw new Error('没读到器件和焊盘, 确认是 Specctra DSN 文件');
+ return{layers:Math.max(layers,1),boundary,components,pins,nets,netCount};}
+function drawHeat(canvas,rudy,cap){
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(64,64);
+ const mx=Math.max(...rudy,cap,1e-9);
+ const stops=[[0,0,4],[87,16,110],[188,55,84],[249,142,9],[252,255,164]];
+ for(let r=0;r<64;r++)for(let c=0;c<64;c++){
+  const t=Math.min(rudy[r*64+c]/mx,1),x=t*(stops.length-1),i=Math.min(Math.floor(x),stops.length-2),f=x-i;
+  const o=((63-r)*64+c)*4;
+  for(let k=0;k<3;k++)img.data[o+k]=stops[i][k]+(stops[i+1][k]-stops[i][k])*f;
+  img.data[o+3]=255;}
+ const tmp=document.createElement('canvas');tmp.width=tmp.height=64;
+ tmp.getContext('2d').putImageData(img,0,0);
+ ctx.imageSmoothingEnabled=true;ctx.drawImage(tmp,0,0,canvas.width,canvas.height);}
+function handleDSNFile(file){
+ const out=document.getElementById('up-result'),err=document.getElementById('up-err');
+ err.textContent='';out.style.display='none';
+ if(!file)return;
+ if(file.size>20*1024*1024){err.textContent='文件超过 20MB, 先压缩布局或用插件跑。';return;}
+ file.text().then(text=>{
+  const board=parseDSN(text),res=predict(board,MODEL);
+  const p=res.p_fast_success;
+  const verdict=res.ood.ood?'超出经验范围, 不给判定':res.conformal_set==='{1}'?'大概率布通':res.conformal_set==='{0}'?'大概率布不通':'拿不准, 弃权';
+  const color=res.ood.ood?'#8e8e93':res.conformal_set==='{1}'?'#30d158':res.conformal_set==='{0}'?'#ff453a':'#ff9f0a';
+  document.getElementById('up-name').textContent=file.name;
+  const pe=document.getElementById('up-p');pe.textContent=p.toFixed(3);pe.style.color=color;
+  document.getElementById('up-verdict').textContent=verdict;
+  document.getElementById('up-meta').textContent=
+   board.components.length+' 个器件 · '+board.pins.length+' 个焊盘 · '+board.netCount+' 个网络 · '+board.layers+' 层'+
+   ' · 预测集 '+res.conformal_set+
+   (res.ood.ood?' · '+oodReasonText(res.ood):'')+
+   ' · 热点峰值 '+res.hotspot.rudy.toFixed(2)+' / 容量 '+res.cap.toFixed(2);
+  document.getElementById('up-advice').textContent=res.triage_advice;
+  document.getElementById('up-dot').style.left=(p*100)+'%';
+  drawHeat(document.getElementById('up-heat'),res.rudy64,res.cap);
+  out.style.display='grid';
+ }).catch(e=>{err.textContent='读不了: '+e.message;});}
+const upInput=document.getElementById('up-file'),upDrop=document.getElementById('up-drop');
+upInput.addEventListener('change',()=>handleDSNFile(upInput.files[0]));
+upDrop.addEventListener('click',()=>upInput.click());
+['dragover','dragleave','drop'].forEach(ev=>upDrop.addEventListener(ev,e=>{
+ e.preventDefault();upDrop.classList.toggle('over',ev==='dragover');
+ if(ev==='drop')handleDSNFile(e.dataTransfer.files[0]);}));
+
+</script><!--UPLOAD-JS-END--></body></html>
