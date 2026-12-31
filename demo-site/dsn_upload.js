@@ -75,6 +75,46 @@ function drawHeat(canvas,rudy,cap){
  const tmp=document.createElement('canvas');tmp.width=tmp.height=64;
  tmp.getContext('2d').putImageData(img,0,0);
  ctx.imageSmoothingEnabled=true;ctx.drawImage(tmp,0,0,canvas.width,canvas.height);}
+function drawBoard(canvas,board){
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.fillStyle='#0a0a0e';ctx.fillRect(0,0,W,H);
+ const pts=[...board.boundary,...board.pins.map(p=>[p.x,p.y])];
+ board.components.forEach(c=>pts.push([c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]));
+ let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0]));
+ let y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+ if(x1-x0<1e-6){x0-=1;x1+=1;} if(y1-y0<1e-6){y0-=1;y1+=1;}
+ const pad=26,s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+ const ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+ const X=x=>ox+(x-x0)*s,Y=y=>H-oy-(y-y0)*s;
+ // 板框
+ if(board.boundary.length>2){ctx.beginPath();
+  board.boundary.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));
+  ctx.closePath();ctx.fillStyle='#0d2b1f';ctx.fill();
+  ctx.strokeStyle='#30d158';ctx.lineWidth=2;ctx.stroke();}
+ // 网络飞线: 同网络焊盘依次相连, 太多时抽样
+ const segs=[];
+ for(const[name,ps]of Object.entries(board.nets))
+  for(let i=1;i<ps.length;i++)segs.push([name,ps[i-1],ps[i]]);
+ const stride=Math.max(1,Math.ceil(segs.length/3000));
+ ctx.lineWidth=1;
+ segs.forEach((sg,i)=>{if(i%stride)return;
+  let h=0;for(const ch of sg[0])h=(h*31+ch.charCodeAt(0))%360;
+  ctx.strokeStyle='hsla('+h+',85%,65%,0.38)';ctx.beginPath();
+  ctx.moveTo(X(sg[1][0]),Y(sg[1][1]));ctx.lineTo(X(sg[2][0]),Y(sg[2][1]));ctx.stroke();});
+ // 器件框 + 位号
+ ctx.font='11px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';
+ for(const c of board.components){
+  const bx=X(c.bbox[0]),by=Y(c.bbox[3]),bw=Math.max((c.bbox[2]-c.bbox[0])*s,3),bh=Math.max((c.bbox[3]-c.bbox[1])*s,3);
+  ctx.fillStyle='rgba(10,10,14,0.82)';ctx.fillRect(bx,by,bw,bh);
+  ctx.strokeStyle='#e8e8ed';ctx.lineWidth=1.2;ctx.strokeRect(bx,by,bw,bh);
+  if(bw>26&&bh>14){ctx.fillStyle='#fff';ctx.fillText(c.id,bx+bw/2,by+bh/2+4,bw-2);}}
+ // 焊盘
+ ctx.fillStyle='#ffd60a';
+ const pr=board.pins.length>800?1.2:2;
+ for(const p of board.pins){ctx.beginPath();ctx.arc(X(p.x),Y(p.y),pr,0,7);ctx.fill();}
+ // 尺寸标注
+ ctx.fillStyle='#c7c7cc';ctx.textAlign='left';ctx.font='12px -apple-system,"PingFang SC",sans-serif';
+ ctx.fillText(((x1-x0)/1000).toFixed(1)+' × '+((y1-y0)/1000).toFixed(1)+' mm',10,H-10);}
 function handleDSNFile(file){
  const out=document.getElementById('up-result'),err=document.getElementById('up-err');
  err.textContent='';out.style.display='none';
@@ -95,6 +135,7 @@ function handleDSNFile(file){
    ' · 热点峰值 '+res.hotspot.rudy.toFixed(2)+' / 容量 '+res.cap.toFixed(2);
   document.getElementById('up-advice').textContent=res.triage_advice;
   document.getElementById('up-dot').style.left=(p*100)+'%';
+  drawBoard(document.getElementById('up-board'),board);
   drawHeat(document.getElementById('up-heat'),res.rudy64,res.cap);
   out.style.display='grid';
  }).catch(e=>{err.textContent='读不了: '+e.message;});}

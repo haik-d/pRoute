@@ -7,7 +7,10 @@ section = '''<!--UPLOAD-START-->
 <h2>上传你的板子试试</h2>
 <p class="sub">选一个 Specctra DSN 文件, 在你浏览器里本地算, 不上传服务器。嘉立创 EDA 导出 DSN, KiCad 导出 Specctra DSN 都行。</p>
 <style>#up-drop{border:2px dashed #48484f;border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;color:#c7c7cc;margin:18px 0}
-#up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none}#up-heat{width:100%;aspect-ratio:1;border-radius:14px;background:#000}
+#up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none;grid-template-columns:.75fr 1.7fr}
+@media(max-width:760px){#up-result{grid-template-columns:1fr}}#up-heat,#up-board{width:100%;aspect-ratio:1;border-radius:14px;background:#000;display:block}
+.up-figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.up-figs figure{margin:0}.up-figs figcaption{color:#c7c7cc;font-size:14px;margin-top:8px;line-height:1.6}
+@media(max-width:760px){.up-figs{grid-template-columns:1fr}}
 #up-err{color:#ff453a;min-height:24px}</style>
 <div id="up-drop">把 .dsn 文件拖到这里, 或点这里选文件<input type="file" id="up-file" accept=".dsn" hidden></div>
 <p class="note">手边没板子? 先拿示例练手: 三块合成演示板, 不是真实产品, 器件都用 SOIC-8 占位, 密度故意拉开。下载后拖回来, 或直接点「跑一遍」。</p>
@@ -36,8 +39,12 @@ section = '''<!--UPLOAD-START-->
 <p class="note" id="up-meta"></p><p class="note" id="up-advice"></p>
 <div class="axis"><div class="dot" id="up-dot"></div></div>
 <div class="labels"><span>0 布不通</span><span>拿不准</span><span>1 布通</span></div>
-</div><div><canvas id="up-heat" width="512" height="512"></canvas>
-<p class="note">拥塞热图, 越亮越挤。p 是给定努力档下自动布线完成的估计, 不是无条件保证。</p></div></section>
+</div><div class="up-figs">
+<figure><canvas id="up-board" width="512" height="512"></canvas>
+<figcaption>板子布局: 白框器件 (带位号), 黄点焊盘, 彩线同网络飞线, 绿框板框。</figcaption></figure>
+<figure><canvas id="up-heat" width="512" height="512"></canvas>
+<figcaption>拥塞热图, 越亮越挤。p 是给定努力档下自动布线完成的估计, 不是无条件保证。</figcaption></figure>
+</div></section>
 <!--UPLOAD-END-->
 '''
 js = "\n".join((root / f).read_text() for f in
