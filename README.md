@@ -4,6 +4,10 @@
 
 **一句话安装 skill**: 把「从 https://github.com/haik-d/pRoute 安装 pRoute skill，装好跑一遍演示给我看」发给你的 AI 编程助手。见 `skill/`。
 
+**插件商城**: [嘉立创 EDA 扩展广场 pRoute 布线前预测](https://jlc-ext.com/item/haikun/proute-predict)，在 EDA 里直接装。
+
+**在线演示**: https://haik-d.github.io/pRoute/ （可上传自己的 DSN 本地试，不上传服务器）
+
 **一键演示** (不用装 EDA、不用账号): `cd delivery && python3 demo.py`
 三态实机记录 + 现场样本板预测 + 证据报告导出 (md/html/json)。
 

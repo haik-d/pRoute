@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pRoute 演示 · 布线之前，先测量</title><meta name="description" content="pRoute 布线前可布通性预测：点一块板，看判定、弃权与超出范围。嘉立创EDA AI生态热身赛">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101014;color:#f5f5f7;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}h1{font-size:44px;margin:8px 0}h2{margin-top:44px}
+.sub{color:#a1a1a6;font-size:18px;line-height:1.6}.tag{color:#ff9f0a;font-weight:600}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+button{background:#1c1c22;color:#fff;border:1px solid #333;border-radius:16px;padding:16px;text-align:left;cursor:pointer;font-size:16px}
+button.active{border-color:#fff;background:#26262e}button b{display:block;font-size:20px;margin-bottom:6px}
+.panel{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;background:#17171d;border:1px solid #2c2c34;border-radius:24px;padding:24px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}h1{font-size:34px}}
+.p{font-size:76px;font-weight:800;line-height:1}.verdict{font-size:24px;font-weight:700;margin:12px 0}
+.note{color:#c7c7cc;line-height:1.7}.panel img{width:100%;border-radius:14px;display:block}
+.axis{height:10px;border-radius:99px;background:linear-gradient(90deg,#ff453a,#ff9f0a,#30d158);position:relative;margin:28px 0 8px}
+.dot{position:absolute;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #101014;transform:translateX(-50%);transition:left .5s}
+.labels{display:flex;justify-content:space-between;color:#8e8e93;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.card{background:#17171d;border:1px solid #2c2c34;border-radius:18px;padding:18px}
+.card b{font-size:30px;display:block}.card span{color:#a1a1a6;line-height:1.5}
+code{background:#26262e;padding:3px 7px;border-radius:6px;word-break:break-all}a{color:#64d2ff}
+.flip{display:flex;gap:12px;flex-wrap:wrap}.flip button{flex:1;min-width:220px}
+footer{color:#8e8e93;margin-top:48px;line-height:1.7}
+</style></head><body><div class="wrap">
+<div class="tag">#嘉立创EDA AI生态热身赛</div>
+<h1>pRoute</h1><p class="sub">摆完器件，先别点自动布线。pRoute 在布线前估计能不能布通，并报有多可信。拿不准就弃权，超出经验范围就不给判定。</p>
+<p class="sub">点一块板看看。这是嘉立创 EDA 实机记录，插件 v0.3.10。</p>
+<div class="boards" id="boards"></div>
+<section class="panel"><div>
+<div class="p" id="p"></div><div class="verdict" id="verdict"></div><p class="note" id="note"></p>
+<div class="axis"><div class="dot" id="dot"></div></div><div class="labels"><span>0 布不通</span><span>拿不准</span><span>1 布通</span></div>
+<p class="note" id="set"></p></div><img id="shot" alt="嘉立创 EDA 实机截图"></section>
+
+<h2>AI 改完，再验一遍</h2>
+<p class="sub">AI 画完板，pRoute 标出最可能有问题处，让 AI 改，改完复检。改坏了不保留。</p>
+<div class="flip">
+<button onclick="flip(this,'HiFi 板','0.215 → 0.305','AI 提 6 个移位，应用后复检 p 涨了，还没到布通判定。实机记录。')"><b>HiFi</b>p 0.215 → 0.305</button>
+<button onclick="flip(this,'kelvin 构造拥塞版','0.135 → 0.882','把好板器件挤到一起故意做难。预览 0.682 还没跨线，应用后复检 0.882，判定翻成能布通。构造演示。')"><b>kelvin 构造拥塞版</b>p 0.135 → 0.882，跨判定</button>
+</div><p class="note" id="flipnote">点上面任一案例。这几块是演示，不是说任何板改完都涨。</p>
+
+<h2>数字</h2><div class="grid">
+<div class="card"><b>0.851</b><span>千板 test231 AUC，A 档 0.828</span></div>
+<div class="card"><b>0.883</b><span>校准覆盖，名义 0.90，未达照实报</span></div>
+<div class="card"><b>26.4%</b><span>弃权。拿不准，先跑快速档实测</span></div>
+<div class="card"><b>22.8%</b><span>triage 省算力，只把拿不准的升级多跑</span></div>
+<div class="card"><b>13 家</b><span>同一块经敏感性扫描挑的样例板，严口径实测通过。单板演示，失败和重试都留档</span></div>
+<div class="card"><b>本地跑</b><span>预测不填 key 照常跑，AI 改板单独配置</span></div>
+</div>
+
+<h2>自己跑</h2>
+<p class="note">一键演示，不用装 EDA、不用账号：<br><code>git clone https://github.com/haik-d/pRoute && cd pRoute/delivery && python3 demo.py</code></p>
+<p class="note">仓库：<a href="https://github.com/haik-d/pRoute">github.com/haik-d/pRoute</a></p>
+<p class="note">插件商城：<a href="https://jlc-ext.com/item/haikun/proute-predict">嘉立创 EDA 扩展广场 pRoute 布线前预测</a></p>
+<footer>布线之前，先测量。报数字之前，先审计。<br>演示板为重建板，画面与原板有差。p 是给定努力档下自动布线完成的估计，不是无条件保证。</footer>
+</div><script>
+const D=[
+{name:'denbit',p:.870,color:'#30d158',v:'大概率布通',set:'预测集 {1}',note:'判定能布通。直接布，省一轮试错。',img:'img/denbit.jpg'},
+{name:'USB-C',p:.138,color:'#ff453a',v:'大概率布不通',set:'预测集 {0}',note:'快速档大概率布不通。先改布局，别硬跑一晚上。',img:'img/usbc.jpg'},
+{name:'LoRaCatKitty',p:.613,color:'#ff9f0a',v:'弃权',set:'预测集 {0,1}',note:'拿不准，你自己留个心。先跑快速档实测，别把返工一周押在猜上。',img:'img/lora.jpg'},
+{name:'starfish',p:.142,color:'#8e8e93',v:'超出经验范围，不给判定',set:'OOD · p 只作参考',note:'单个特征都没越界，合起来的偏离分数超过参考上限。这种板模型没见过，明说。',img:'img/starfish.jpg'}];
+const box=document.getElementById('boards');
+D.forEach((d,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+d.name+'</b>p '+d.p.toFixed(3)+' · '+d.v;b.onclick=()=>show(i);box.appendChild(b)});
+function show(i){let d=D[i];[...box.children].forEach((b,j)=>b.classList.toggle('active',i===j));
+p.textContent=d.p.toFixed(3);p.style.color=d.color;verdict.textContent=d.v;note.textContent=d.note;set.textContent=d.set;
+dot.style.left=(d.p*100)+'%';shot.src=d.img}
+function flip(el,n,t,noteText){document.getElementById('flipnote').textContent=n+'：'+t+'。'+noteText}
+show(0);
+</script></body></html>
