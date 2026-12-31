@@ -8,6 +8,19 @@
 
 **在线演示**: https://haik-d.github.io/pRoute/ （可上传自己的 DSN 本地试，不上传服务器）
 
+**演示视频**:
+- 主片（介绍加实机，P2 为 OBS 实机纯享）: https://www.bilibili.com/video/BV1Am2Sz7EnZ （P2: https://www.bilibili.com/video/BV1Am2Sz7EnZ?p=2 ）
+- 实际案例（HiFi 板 AI 改布局，提示词和复检全程）: https://www.bilibili.com/video/BV1qG2szPE9Y
+
+**参赛状态（2026-12-31 查）**
+
+| 项 | 状态 |
+|---|---|
+| 报名立项 | 已提交，审核中 |
+| 插件商城 | 已上架 https://jlc-ext.com/item/haikun/proute-predict |
+| 发作品赢京东 E 卡 | 实际案例视频已提交，作品审核中 |
+| 演示站 | 已上线 https://haik-d.github.io/pRoute/ |
+
 **一键演示** (不用装 EDA、不用账号): `cd delivery && python3 demo.py`
 三态实机记录 + 现场样本板预测 + 证据报告导出 (md/html/json)。
 
