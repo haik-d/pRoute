@@ -98,6 +98,11 @@ function handleDSNFile(file){
   drawHeat(document.getElementById('up-heat'),res.rudy64,res.cap);
   out.style.display='grid';
  }).catch(e=>{err.textContent='读不了: '+e.message;});}
+const upSample=document.getElementById('up-sample');
+if(upSample)upSample.addEventListener('click',()=>{
+ fetch('sample.dsn').then(r=>{if(!r.ok)throw new Error('示例没取到');return r.text();})
+  .then(t=>handleDSNFile(new File([t],'proute-sample.dsn',{type:'text/plain'})))
+  .catch(e=>{document.getElementById('up-err').textContent='示例直接试不了: '+e.message+'。先下载示例, 再拖进来。';});});
 const upInput=document.getElementById('up-file'),upDrop=document.getElementById('up-drop');
 upInput.addEventListener('change',()=>handleDSNFile(upInput.files[0]));
 upDrop.addEventListener('click',()=>upInput.click());

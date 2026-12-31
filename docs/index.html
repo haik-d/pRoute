@@ -36,6 +36,9 @@ footer{color:#8e8e93;margin-top:48px;line-height:1.7}
 #up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none}#up-heat{width:100%;aspect-ratio:1;border-radius:14px;background:#000}
 #up-err{color:#ff453a;min-height:24px}</style>
 <div id="up-drop">把 .dsn 文件拖到这里, 或点这里选文件<input type="file" id="up-file" accept=".dsn" hidden></div>
+<p class="note">手边没板子? 先下载示例, 再拖回来试; 也可以直接点按钮用示例跑一遍。示例是合成板, p 约 0.067, 判定布不通。</p>
+<p><a href="sample.dsn" download="proute-sample.dsn"><button type="button">下载示例 DSN</button></a>
+<button type="button" id="up-sample">用示例直接试</button></p>
 <p id="up-err"></p>
 <section class="panel" id="up-result"><div>
 <div class="note" id="up-name"></div>
@@ -451,6 +454,11 @@ function handleDSNFile(file){
   drawHeat(document.getElementById('up-heat'),res.rudy64,res.cap);
   out.style.display='grid';
  }).catch(e=>{err.textContent='读不了: '+e.message;});}
+const upSample=document.getElementById('up-sample');
+if(upSample)upSample.addEventListener('click',()=>{
+ fetch('sample.dsn').then(r=>{if(!r.ok)throw new Error('示例没取到');return r.text();})
+  .then(t=>handleDSNFile(new File([t],'proute-sample.dsn',{type:'text/plain'})))
+  .catch(e=>{document.getElementById('up-err').textContent='示例直接试不了: '+e.message+'。先下载示例, 再拖进来。';});});
 const upInput=document.getElementById('up-file'),upDrop=document.getElementById('up-drop');
 upInput.addEventListener('change',()=>handleDSNFile(upInput.files[0]));
 upDrop.addEventListener('click',()=>upInput.click());

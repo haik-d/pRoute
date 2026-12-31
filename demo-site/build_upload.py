@@ -10,6 +10,9 @@ section = '''<!--UPLOAD-START-->
 #up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none}#up-heat{width:100%;aspect-ratio:1;border-radius:14px;background:#000}
 #up-err{color:#ff453a;min-height:24px}</style>
 <div id="up-drop">把 .dsn 文件拖到这里, 或点这里选文件<input type="file" id="up-file" accept=".dsn" hidden></div>
+<p class="note">手边没板子? 先下载示例, 再拖回来试; 也可以直接点按钮用示例跑一遍。示例是合成板, p 约 0.067, 判定布不通。</p>
+<p><a href="sample.dsn" download="proute-sample.dsn"><button type="button">下载示例 DSN</button></a>
+<button type="button" id="up-sample">用示例直接试</button></p>
 <p id="up-err"></p>
 <section class="panel" id="up-result"><div>
 <div class="note" id="up-name"></div>
@@ -31,4 +34,5 @@ assert '<h2>AI 改完，再验一遍</h2>' in s and '</body></html>' in s
 s = s.replace('<h2>AI 改完，再验一遍</h2>', section + '<h2>AI 改完，再验一遍</h2>', 1)
 s = s.replace('</body></html>', script + '</body></html>', 1)
 html_p.write_text(s)
+(root / "docs/sample.dsn").write_bytes((root / "delivery/examples/sample.dsn").read_bytes())
 print(len(s))
