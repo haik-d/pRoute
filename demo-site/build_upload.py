@@ -10,9 +10,25 @@ section = '''<!--UPLOAD-START-->
 #up-drop.over{border-color:#ff9f0a;color:#fff}#up-result{display:none}#up-heat{width:100%;aspect-ratio:1;border-radius:14px;background:#000}
 #up-err{color:#ff453a;min-height:24px}</style>
 <div id="up-drop">把 .dsn 文件拖到这里, 或点这里选文件<input type="file" id="up-file" accept=".dsn" hidden></div>
-<p class="note">手边没板子? 先下载示例, 再拖回来试; 也可以直接点按钮用示例跑一遍。示例是合成板, p 约 0.067, 判定布不通。</p>
-<p><a href="sample.dsn" download="proute-sample.dsn"><button type="button">下载示例 DSN</button></a>
-<button type="button" id="up-sample">用示例直接试</button></p>
+<p class="note">手边没板子? 先拿示例练手: 三块合成演示板, 不是真实产品, 器件都用 SOIC-8 占位, 密度故意拉开。下载后拖回来, 或直接点「跑一遍」。</p>
+<style>.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.excard{background:#17171d;border:1px solid #2c2c34;border-radius:18px;padding:18px}
+.excard b{font-size:19px}.excard .exp{font-size:34px;font-weight:800;margin:8px 0 2px}
+.excard p{color:#c7c7cc;line-height:1.65;margin:8px 0}.excard button{padding:10px 14px;font-size:15px;margin:6px 6px 0 0}</style>
+<div class="exgrid">
+<div class="excard"><b>温湿度传感器板</b><div class="exp" style="color:#30d158">p 0.795 · 能布通</div>
+<p>10 个器件摊在 70×45mm 上: 主控、温湿度/气压传感器、存储、显示驱动。连线多是邻近短线 (I2C、SPI、串口), 不挤。</p>
+<a href="example-green.dsn" download="proute-example-green-sensor.dsn"><button type="button">下载 DSN</button></a>
+<button type="button" class="up-example" data-file="example-green.dsn" data-name="温湿度传感器板.dsn">跑一遍</button></div>
+<div class="excard"><b>电机驱动控制板</b><div class="exp" style="color:#ff9f0a">p 0.575 · 弃权</div>
+<p>15 个器件挤在 65×45mm: 三相 PWM、霍尔、电流采样加通信口, 交叉线明显变多。p 落在拿不准区间, pRoute 不硬判, 建议先跑快速档实测。</p>
+<a href="example-abstain.dsn" download="proute-example-abstain-motor.dsn"><button type="button">下载 DSN</button></a>
+<button type="button" class="up-example" data-file="example-abstain.dsn" data-name="电机驱动控制板.dsn">跑一遍</button></div>
+<div class="excard"><b>随机交叉压力板</b><div class="exp" style="color:#ff453a">p 0.067 · 布不通</div>
+<p>24 个器件塞进 60×40mm, 42 个网络全板乱连, 这是故意做难的压力测试, 不是正常设计。热图整片发亮, 快速档大概率失败。</p>
+<a href="example-red.dsn" download="proute-example-red-pressure.dsn"><button type="button">下载 DSN</button></a>
+<button type="button" class="up-example" data-file="example-red.dsn" data-name="随机交叉压力板.dsn">跑一遍</button></div>
+</div>
 <p id="up-err"></p>
 <section class="panel" id="up-result"><div>
 <div class="note" id="up-name"></div>
@@ -34,5 +50,6 @@ assert '<h2>AI 改完，再验一遍</h2>' in s and '</body></html>' in s
 s = s.replace('<h2>AI 改完，再验一遍</h2>', section + '<h2>AI 改完，再验一遍</h2>', 1)
 s = s.replace('</body></html>', script + '</body></html>', 1)
 html_p.write_text(s)
-(root / "docs/sample.dsn").write_bytes((root / "delivery/examples/sample.dsn").read_bytes())
+import subprocess, sys
+subprocess.run([sys.executable, str(root / "demo-site/make_examples.py")], check=True)
 print(len(s))
