@@ -19,7 +19,7 @@ section = '''<!--UPLOAD-START-->
 .excard b{font-size:19px}.excard .exp{font-size:34px;font-weight:800;margin:8px 0 2px}
 .excard p{color:#c7c7cc;line-height:1.65;margin:8px 0}.excard button{padding:10px 14px;font-size:15px;margin:6px 6px 0 0}</style>
 <div class="exgrid">
-<div class="excard"><b>温湿度传感器板</b><div class="exp" style="color:#30d158">p 0.795 · 能布通</div>
+<div class="excard"><b>温湿度传感器板</b><div class="exp" style="color:#30d158">p 0.795 · 大概率布通</div>
 <p>10 个器件摊在 70×45mm 上: 主控、温湿度/气压传感器、存储、显示驱动。连线多是邻近短线 (I2C、SPI、串口), 不挤。</p>
 <a href="example-green.dsn" download="proute-example-green-sensor.dsn"><button type="button">下载 DSN</button></a>
 <button type="button" class="up-example" data-file="example-green.dsn" data-name="温湿度传感器板.dsn">跑一遍</button></div>
@@ -27,7 +27,7 @@ section = '''<!--UPLOAD-START-->
 <p>15 个器件挤在 65×45mm: 三相 PWM、霍尔、电流采样加通信口, 交叉线明显变多。p 落在拿不准区间, pRoute 不硬判, 建议先跑快速档实测。</p>
 <a href="example-abstain.dsn" download="proute-example-abstain-motor.dsn"><button type="button">下载 DSN</button></a>
 <button type="button" class="up-example" data-file="example-abstain.dsn" data-name="电机驱动控制板.dsn">跑一遍</button></div>
-<div class="excard"><b>随机交叉压力板</b><div class="exp" style="color:#ff453a">p 0.067 · 布不通</div>
+<div class="excard"><b>随机交叉压力板</b><div class="exp" style="color:#ff453a">p 0.067 · 大概率布不通</div>
 <p>24 个器件塞进 60×40mm, 42 个网络全板乱连, 这是故意做难的压力测试, 不是正常设计。热图整片发亮, 快速档大概率失败。</p>
 <a href="example-red.dsn" download="proute-example-red-pressure.dsn"><button type="button">下载 DSN</button></a>
 <button type="button" class="up-example" data-file="example-red.dsn" data-name="随机交叉压力板.dsn">跑一遍</button></div>
@@ -38,7 +38,7 @@ section = '''<!--UPLOAD-START-->
 <div class="p" id="up-p"></div><div class="verdict" id="up-verdict"></div>
 <p class="note" id="up-meta"></p><p class="note" id="up-advice"></p>
 <div class="axis"><div class="dot" id="up-dot"></div></div>
-<div class="labels"><span>0 布不通</span><span>拿不准</span><span>1 布通</span></div>
+<div class="labels"><span>0 倾向布不通</span><span>拿不准</span><span>1 倾向布通</span></div>
 </div><div class="up-figs">
 <figure><canvas id="up-board" width="512" height="512"></canvas>
 <figcaption>板子布局: 白框器件 (带位号), 黄点焊盘, 彩线同网络飞线, 绿框板框。</figcaption></figure>
