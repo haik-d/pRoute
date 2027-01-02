@@ -18,6 +18,7 @@ button.active{border-color:#fff;background:#26262e}button b{display:block;font-s
 .card b{font-size:30px;display:block}.card span{color:#a1a1a6;line-height:1.5}
 code{background:#26262e;padding:3px 7px;border-radius:6px;word-break:break-all}a{color:#64d2ff}
 .flip{display:flex;gap:12px;flex-wrap:wrap}.flip button{flex:1;min-width:220px}
+.chain{margin-top:18px;background:#101014;border:1px solid #2c2c34;border-radius:14px;padding:14px 16px}.chain summary{cursor:pointer;font-weight:700}.chain ol{margin:12px 0 4px;padding-left:22px;color:#c7c7cc;line-height:1.8}
 footer{color:#8e8e93;margin-top:48px;line-height:1.7}
 </style></head><body><div class="wrap">
 <div class="tag">#嘉立创EDA AI生态热身赛</div>
@@ -27,7 +28,7 @@ footer{color:#8e8e93;margin-top:48px;line-height:1.7}
 <section class="panel"><div>
 <div class="p" id="p"></div><div class="verdict" id="verdict"></div><p class="note" id="note"></p>
 <div class="axis"><div class="dot" id="dot"></div></div><div class="labels"><span>0 倾向布不通</span><span>拿不准</span><span>1 倾向布通</span></div>
-<p class="note" id="set"></p></div><img id="shot" alt="嘉立创 EDA 实机截图"></section>
+<p class="note" id="set"></p><details class="chain" id="chain"><summary id="chainq">判定链</summary><ol id="chainlist"></ol></details></div><img id="shot" alt="嘉立创 EDA 实机截图"></section>
 
 <h2>AI 改完，再验一遍</h2>
 <p class="sub">AI 画完板，pRoute 标出最可能有问题处，让 AI 改，改完复检。复检变差可以不保留。</p>
@@ -52,15 +53,15 @@ footer{color:#8e8e93;margin-top:48px;line-height:1.7}
 <footer>布线之前，先测量。报数字之前，先审计。<br>演示板为重建板，画面与原板有差。p 是给定努力档下自动布线完成的估计，不是无条件保证。</footer>
 </div><script>
 const D=[
-{name:'denbit',p:.870,color:'#30d158',v:'大概率布通',set:'预测集 {1}',note:'大概率布通。直接布，省一轮试错。',img:'img/denbit.jpg'},
-{name:'USB-C',p:.138,color:'#ff453a',v:'大概率布不通',set:'预测集 {0}',note:'快速档大概率布不通。先改布局，别硬跑一晚上。',img:'img/usbc.jpg'},
-{name:'LoRaCatKitty',p:.613,color:'#ff9f0a',v:'弃权',set:'预测集 {0,1}',note:'拿不准，你自己留个心。先跑快速档实测，别把返工一周押在猜上。',img:'img/lora.jpg'},
-{name:'starfish',p:.142,color:'#8e8e93',v:'超出经验范围，不给判定',set:'OOD · p 只作参考',note:'单个特征都没越界，合起来的偏离分数超过参考上限。这种板模型没见过，明说。',img:'img/starfish.jpg'}];
+{name:'denbit',p:.870,color:'#30d158',v:'大概率布通',set:'预测集 {1}',note:'大概率布通。直接布，省一轮试错。',q:'这块为什么大概率布通？',chain:['读当前板器件、焊盘、网络和板框，本地算 44 个布局特征','模型给出 p 0.870，倾向布通','校准后预测集只剩 {1}，布不通已被排除','没触发超出经验范围检查','判定：大概率布通。直接布，省一轮试错'],img:'img/denbit.jpg'},
+{name:'USB-C',p:.138,color:'#ff453a',v:'大概率布不通',set:'预测集 {0}',note:'快速档大概率布不通。先改布局，别硬跑一晚上。',q:'这块为什么大概率布不通？',chain:['读当前板器件、焊盘、网络和板框，本地算 44 个布局特征','模型给出 p 0.138，倾向布不通','校准后预测集只剩 {0}，布通已被排除','没触发超出经验范围检查','判定：大概率布不通。先改布局，别硬跑'],img:'img/usbc.jpg'},
+{name:'LoRaCatKitty',p:.613,color:'#ff9f0a',v:'弃权',set:'预测集 {0,1}',note:'拿不准，你自己留个心。先跑快速档实测，别把返工一周押在猜上。',q:'这块为什么弃权？',chain:['读当前板器件、焊盘、网络和板框，本地算 44 个布局特征','模型给出 p 0.613，倾向布通但不够稳','校准后预测集是 {0,1}，布通和布不通都没法排除','没触发超出经验范围检查，是拿不准，不是没见过','判定：弃权。先跑快速档实测，别把返工一周押在猜上'],img:'img/lora.jpg'},
+{name:'starfish',p:.142,color:'#8e8e93',v:'超出经验范围，不给判定',set:'OOD · p 只作参考',note:'单个特征都没越界，合起来的偏离分数超过参考上限。这种板模型没见过，明说。',q:'这块为什么不给判定？',chain:['读当前板器件、焊盘、网络和板框，本地算 44 个布局特征','模型给出 p 0.142，但这块板先过经验范围检查','单个特征都没越界，合起来的偏离分数 2.548，超过参考上限 2.163','这种布局组合在参考板里没见过，p 不可信','判定：超出经验范围，不给判定，p 只作参考'],img:'img/starfish.jpg'}];
 const box=document.getElementById('boards');
-D.forEach((d,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+d.name+'</b>p '+d.p.toFixed(3)+' · '+d.v;b.onclick=()=>show(i);box.appendChild(b)});
+D.forEach((d,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+d.q+'</b>'+d.name+' · p '+d.p.toFixed(3)+' · '+d.v;b.onclick=()=>show(i);box.appendChild(b)});
 function show(i){let d=D[i];[...box.children].forEach((b,j)=>b.classList.toggle('active',i===j));
 p.textContent=d.p.toFixed(3);p.style.color=d.color;verdict.textContent=d.v;note.textContent=d.note;set.textContent=d.set;
-dot.style.left=(d.p*100)+'%';shot.src=d.img}
+dot.style.left=(d.p*100)+'%';shot.src=d.img;chainq.textContent=d.q+' 点开看判定链';chainlist.innerHTML=d.chain.map(x=>'<li>'+x+'</li>').join('');chain.open=false}
 function flip(el,n,t,noteText){document.getElementById('flipnote').textContent=n+'：'+t+'。'+noteText}
 show(0);
 </script></body></html>
